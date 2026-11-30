@@ -30,7 +30,7 @@ jobs:
       id-token: write
 
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Log in to GitHub Container Registry
@@ -59,7 +59,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./backend/core
-          file: ./backend/core/DockerFile
+          file: ./backend/core/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

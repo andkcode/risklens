@@ -1,8 +1,11 @@
 - name: Run Maven Verify & Tests
-  run: mvn clean verify
+  working-directory: backend/core
+  run: ./mvnw --batch-mode --no-transfer-progress clean verify
 
 - name: Upload JaCoCo Coverage Report
+  if: always()
   uses: actions/upload-artifact@v4
   with:
     name: jacoco-coverage-report
-    path: '**/target/site/jacoco/'
+    path: backend/core/target/site/jacoco
+    if-no-files-found: ignore
