@@ -25,23 +25,20 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: |
-          cd Z:\IdeaProjects\risklens\frontend
-          npm ci
+        working-directory: frontend
+        run: npm ci
 
       - name: Run Linter & Type Check
-        run: |
-          cd Z:\IdeaProjects\risklens\frontend
-          npm run typecheck || true
+        working-directory: frontend
+        run: npm run typecheck || true
 
       - name: Run Unit Tests
-        run: |
-          cd Z:\IdeaProjects\risklens\frontend
-          npm run test || true
+        working-directory: frontend
+        run: npm run test || true
 
       - name: Build Nuxt Application
-        run: |
-          cd Z:\IdeaProjects\risklens\frontend
-          npm run build
+        working-directory: frontend
+        run: npm run build
