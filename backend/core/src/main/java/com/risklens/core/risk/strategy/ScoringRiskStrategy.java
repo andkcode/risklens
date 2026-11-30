@@ -1,11 +1,14 @@
 package com.risklens.core.risk.strategy;
 
+import com.risklens.core.marketdata.MarketDataProvider;
 import com.risklens.core.portfolio.Portfolio;
 import com.risklens.core.portfolio.Position;
 import com.risklens.core.portfolio.PositionRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -16,11 +19,13 @@ public class ScoringRiskStrategy implements RiskStrategy {
 
   private final PositionRepository positionRepository;
   private final RiskScoringProperties scoringProperties;
+  private final MarketDataProvider marketDataProvider;
 
   @Override
   public RiskResult calculate(Portfolio portfolio, RiskParams params) {
     List<Position> positions = positionRepository.findAllByPortfolioId(portfolio.getId());
-    int positionCount = positions != null ? positions.size() : 0;
+    List<Position> safePositions = positions != null ? positions : List.of();
+    int positionCount = safePositions.size();
 
     int calculatedScore = scoringProperties.getBaseScore();
 
@@ -31,20 +36,26 @@ public class ScoringRiskStrategy implements RiskStrategy {
     }
 
     // Rule 2: Largest position concentration penalty (> max-concentration-threshold)
-    BigDecimal totalPortfolioValue =
-        positions.stream()
-            .map(
-                p ->
-                    p.getQuantity()
-                        .multiply(
-                            p.getAvgBuyPrice() != null ? p.getAvgBuyPrice() : BigDecimal.ZERO))
-            .reduce(BigDecimal.ZERO, BigDecimal::add);
+    Map<String, BigDecimal> positionValues = new LinkedHashMap<>();
+    BigDecimal totalPortfolioValue = BigDecimal.ZERO;
+
+    for (Position pos : safePositions) {
+      String symbol = normalizeTicker(pos.getAssetSymbol());
+      BigDecimal qty = pos.getQuantity() != null ? pos.getQuantity() : BigDecimal.ZERO;
+      BigDecimal fallbackPrice =
+          pos.getAvgBuyPrice() != null ? pos.getAvgBuyPrice() : BigDecimal.ZERO;
+
+      BigDecimal currentPrice =
+          marketDataProvider.getLastPrice(symbol).map(quote -> quote.price()).orElse(fallbackPrice);
+
+      BigDecimal posValue = qty.multiply(currentPrice);
+      positionValues.put(symbol, posValue);
+      totalPortfolioValue = totalPortfolioValue.add(posValue);
+    }
 
     boolean highConcentration = false;
     if (totalPortfolioValue.compareTo(BigDecimal.ZERO) > 0) {
-      for (Position pos : positions) {
-        BigDecimal buyPrice = pos.getAvgBuyPrice() != null ? pos.getAvgBuyPrice() : BigDecimal.ZERO;
-        BigDecimal posValue = pos.getQuantity().multiply(buyPrice);
+      for (BigDecimal posValue : positionValues.values()) {
         BigDecimal share = posValue.divide(totalPortfolioValue, 4, RoundingMode.HALF_UP);
         if (share.doubleValue() > scoringProperties.getMaxConcentrationThreshold()) {
           highConcentration = true;
@@ -90,6 +101,13 @@ public class ScoringRiskStrategy implements RiskStrategy {
         .sharpeRatio(sharpeRatio)
         .details(details)
         .build();
+  }
+
+  private String normalizeTicker(String ticker) {
+    if (ticker == null || ticker.isBlank()) {
+      return "";
+    }
+    return ticker.trim().toUpperCase(Locale.ROOT);
   }
 
   @Override

@@ -3,6 +3,7 @@ package com.risklens.core.portfolio;
 import com.risklens.core.user.User;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -31,6 +32,9 @@ public class Portfolio {
 
   @Column(name = "base_currency", length = 3, columnDefinition = "CHAR(3)", nullable = false)
   private String baseCurrency;
+
+  @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<Position> positions;
 
   @Column(name = "created_at", nullable = false)
   private OffsetDateTime createdAt;
