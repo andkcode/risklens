@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="ci(ci): update GitHub Actions CI/CD workflows and configurations">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/backend-ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/backend-ci.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="chore(core): remove spring-boot-starter-actuator dependency" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -39,7 +36,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="frontend" />
+        <entry key="$PROJECT_DIR$" value="docs" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -67,61 +64,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000468390738715" />
-      <entry key="MS500" value="1.2250289771036584" />
-      <entry key="S2" value="2.2110776311243594" />
-      <entry key="S5" value="3.312188926070465" />
-      <entry key="S10" value="4.004866423984078" />
-      <entry key="S30" value="4.6266479841335055" />
-      <entry key="S60" value="4.807539345113097" />
-      <entry key="M2" value="4.920469557430305" />
-      <entry key="M5" value="6.266201741514482" />
-      <entry key="M10" value="12.600727477357015" />
-      <entry key="M15" value="22.663188087112335" />
-      <entry key="M30" value="65.07590837024394" />
-      <entry key="H1" value="146.1503467474854" />
-      <entry key="H2" value="284.4742438032905" />
-      <entry key="H4" value="540.0947485225129" />
-      <entry key="D1" value="1311.5972749316368" />
-      <entry key="W1" value="1590.1582754865915" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000691209005294" />
+      <entry key="S2" value="1.4575198486310117" />
+      <entry key="S5" value="3.165469381119427" />
+      <entry key="S10" value="5.007492851692058" />
+      <entry key="S30" value="7.295367651957032" />
+      <entry key="S60" value="8.088293451492849" />
+      <entry key="M2" value="8.528129585234886" />
+      <entry key="M5" value="8.837364459699296" />
+      <entry key="M10" value="9.776613056006855" />
+      <entry key="M15" value="12.760072462713403" />
+      <entry key="M30" value="35.70196772108282" />
+      <entry key="H1" value="102.65912756430238" />
+      <entry key="H2" value="236.74050564055355" />
+      <entry key="H4" value="492.25095622003283" />
+      <entry key="D1" value="1296.5121848396523" />
+      <entry key="W1" value="1594.9536113366803" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.0507946986657972E-190" />
-      <entry key="S5" value="1.30522616709635E-76" />
-      <entry key="S10" value="1.752995521236025E-38" />
-      <entry key="S30" value="5.254487510160265E-13" />
-      <entry key="S60" value="1.3346506679332213E-6" />
-      <entry key="M2" value="0.0028021479617651264" />
-      <entry key="M5" value="0.39733468227347707" />
-      <entry key="M10" value="2.3934573895526117" />
-      <entry key="M15" value="4.729250224210611" />
-      <entry key="M30" value="10.823309816907503" />
-      <entry key="H1" value="19.426536133041406" />
-      <entry key="H2" value="35.09225395028122" />
-      <entry key="H4" value="63.37309559714565" />
-      <entry key="D1" value="134.30282030327126" />
-      <entry key="W1" value="156.78303082547495" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.0720000738923504E-215" />
+      <entry key="S10" value="5.023834548352063E-108" />
+      <entry key="S30" value="3.464297693103558E-36" />
+      <entry key="S60" value="3.426967836545138E-18" />
+      <entry key="M2" value="4.490164725317663E-9" />
+      <entry key="M5" value="0.0019101389443145628" />
+      <entry key="M10" value="0.16595102616093965" />
+      <entry key="M15" value="0.7981694867843897" />
+      <entry key="M30" value="4.446430457429653" />
+      <entry key="H1" value="12.451482920953685" />
+      <entry key="H2" value="28.094681760623388" />
+      <entry key="H4" value="56.70369350878383" />
+      <entry key="D1" value="131.8366636372371" />
+      <entry key="W1" value="156.3684778874329" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9399658738543937" />
-      <entry key="MS500" value="1.2101409719855403" />
-      <entry key="S2" value="2.2012139087024862" />
-      <entry key="S5" value="3.3032282639631845" />
-      <entry key="S10" value="3.998567555750035" />
-      <entry key="S30" value="4.6239751409088665" />
-      <entry key="S60" value="4.806118385074347" />
-      <entry key="M2" value="4.922341495779387" />
-      <entry key="M5" value="6.657869607827556" />
-      <entry key="M10" value="14.979986088141906" />
-      <entry key="M15" value="27.372848961993324" />
-      <entry key="M30" value="75.8710057350932" />
-      <entry key="H1" value="165.5447791204419" />
-      <entry key="H2" value="319.5307288452074" />
-      <entry key="H4" value="603.431859052523" />
-      <entry key="D1" value="1445.8868650946567" />
-      <entry key="W1" value="1746.9390972771323" />
+      <entry key="MS100" value="0.6551967019291817" />
+      <entry key="MS500" value="0.9196011409803414" />
+      <entry key="S2" value="1.4360837591441449" />
+      <entry key="S5" value="3.155965061796446" />
+      <entry key="S10" value="5.002195758192647" />
+      <entry key="S30" value="7.293360469498781" />
+      <entry key="S60" value="8.087246534838487" />
+      <entry key="M2" value="8.52759397980376" />
+      <entry key="M5" value="8.839030010128885" />
+      <entry key="M10" value="9.941470399497488" />
+      <entry key="M15" value="13.554862873245657" />
+      <entry key="M30" value="40.136771421094664" />
+      <entry key="H1" value="115.09001523031341" />
+      <entry key="H2" value="264.80654185139866" />
+      <entry key="H4" value="548.9224471681897" />
+      <entry key="D1" value="1428.3358605150556" />
+      <entry key="W1" value="1751.3198859212525" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -133,49 +130,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.CoreApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OfflineEngineSwapTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RiskCacheAndLoggingIntegrationTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RiskCalculationServiceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RiskExportIntegrationTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RiskExportServiceTest.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.core [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.core [compile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.core [spotless:apply...].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.core [verify].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;backend&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;24.15.0&quot;,
-    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;24.19.2&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/profi/Desktop/RiskLense&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;C:\\Program Files\\nodejs\\npm.cmd&quot;,
-    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\prettier&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.github.blarc.ai.commits.intellij.plugin.settings.AppSettingsConfigurable&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\typescript\\lib&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.CoreApplication.executor": "Run",
+    "Application.Unnamed.executor": "Run",
+    "JUnit.OfflineEngineSwapTest.executor": "Run",
+    "JUnit.RiskCacheAndLoggingIntegrationTest.executor": "Run",
+    "JUnit.RiskCalculationServiceTest.executor": "Run",
+    "JUnit.RiskExportIntegrationTest.executor": "Run",
+    "JUnit.RiskExportServiceTest.executor": "Run",
+    "Maven.core [clean].executor": "Run",
+    "Maven.core [compile].executor": "Run",
+    "Maven.core [spotless:apply...].executor": "Run",
+    "Maven.core [verify].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "feature/frontend-for-pull-requests",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.nodejs.core.library.configured.version": "24.15.0",
+    "javascript.nodejs.core.library.typings.version": "24.19.2",
+    "javascript.preferred.runtime.type.id": "node",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/profi/Desktop/RiskLense",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "node",
+    "nodejs_package_manager_path": "C:\\Program Files\\nodejs\\npm.cmd",
+    "prettierjs.PrettierConfiguration.Package": "Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\prettier",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "com.github.blarc.ai.commits.intellij.plugin.settings.AppSettingsConfigurable",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\typescript\\lib"
   }
 }</component>
   <component name="RecentsManager">
@@ -198,6 +195,10 @@
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
     </configuration>
   </component>
   <component name="SharedIndexes">
@@ -405,7 +406,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796066359972</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="ci(ci): update backend and frontend CI workflow triggers and execution">
+      <option name="closed" value="true" />
+      <created>1796067017921</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1796067017921</updated>
+    </task>
+    <task id="LOCAL-00025" summary="chore(core): remove spring-boot-starter-actuator dependency">
+      <option name="closed" value="true" />
+      <created>1796068302522</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1796068302522</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -439,17 +456,25 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/docs" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat(frontend): add OpenAPI generator configuration and generated API client" />
-    <MESSAGE value="feat(core): add CORS configuration for frontend integration" />
-    <MESSAGE value="feat(frontend): implement token refresh logic and strict types in API client" />
-    <MESSAGE value="feat(frontend): implement risk assessment service and dashboard view" />
     <MESSAGE value="feat(frontend): integrate toast notifications and backend error mapping for auth forms" />
     <MESSAGE value="feat(auth): update authentication endpoints to v1 and improve token handling" />
     <MESSAGE value="feat(frontend): update risk metrics" />
@@ -471,6 +496,10 @@
     <MESSAGE value="test(risk): add offline tests for risk calculation and market data provider swap" />
     <MESSAGE value="ci(frontend): fix windows-specific paths in github actions workflow" />
     <MESSAGE value="ci(ci): update GitHub Actions CI/CD workflows and configurations" />
-    <option name="LAST_COMMIT_MESSAGE" value="ci(ci): update GitHub Actions CI/CD workflows and configurations" />
+    <MESSAGE value="ci(" />
+    <MESSAGE value="ci(ci): update backend and frontend CI workflow triggers and execution" />
+    <MESSAGE value="chore(" />
+    <MESSAGE value="chore(core): remove spring-boot-starter-actuator dependency" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore(core): remove spring-boot-starter-actuator dependency" />
   </component>
 </project>
