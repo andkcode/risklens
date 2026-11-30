@@ -42,7 +42,9 @@ defineProps<{
     </div>
 
     <div class="mt-4 text-center">
-      <button class="text-xs font-medium text-brand-accent hover:underline">View all alerts →</button>
+      <button class="text-xs font-medium text-brand-accent hover:underline">
+        View all alerts →
+      </button>
     </div>
   </BaseCard>
 </template>

@@ -85,7 +85,6 @@ export function generateLinePath(data?: number[]): string {
     .join(' ');
 }
 
-
 /**
  * Calculates stroke-dashoffset for circular risk score gauge
  */

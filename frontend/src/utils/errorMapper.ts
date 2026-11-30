@@ -45,7 +45,7 @@ export function parseProblemDetail(error: unknown): ParsedApiError {
 
     // Map RFC 7807 invalidParams array if provided
     if (Array.isArray(data.invalidParams)) {
-      data.invalidParams.forEach(param => {
+      data.invalidParams.forEach((param) => {
         if (param.name && param.reason) {
           result.fieldErrors[param.name] = param.reason;
         }

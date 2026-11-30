@@ -1,12 +1,11 @@
 # RiskAssessmentCreateRequestDto
 
-
 ## Properties
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
-**portfolioId** | **string** |  | [default to undefined]
-**riskMethod** | **string** |  | [optional] [default to undefined]
+| Name            | Type       | Description | Notes                             |
+| --------------- | ---------- | ----------- | --------------------------------- |
+| **portfolioId** | **string** |             | [default to undefined]            |
+| **riskMethod**  | **string** |             | [optional] [default to undefined] |
 
 ## Example
 
@@ -14,8 +13,8 @@ Name | Type | Description | Notes
 import { RiskAssessmentCreateRequestDto } from './api';
 
 const instance: RiskAssessmentCreateRequestDto = {
-    portfolioId,
-    riskMethod,
+  portfolioId,
+  riskMethod,
 };
 ```
 

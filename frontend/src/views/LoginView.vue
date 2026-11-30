@@ -3,7 +3,7 @@ import { useLoginForm } from '../composables/useLoginForm';
 import BaseButton from '../components/BaseButton.vue';
 import BaseInput from '../components/BaseInput.vue';
 import BaseCard from '../components/BaseCard.vue';
-import AuthIcon from '../../../../../WebstormProjects/risklens/frontend/src/components/icons/AuthIcons.vue';
+import AuthIcon from '../components/icons/AuthIcons.vue';
 
 const {
   email,

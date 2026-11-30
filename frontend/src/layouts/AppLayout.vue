@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAppLayout } from '../composables/useAppLayout';
-import Icon from '../../../../../WebstormProjects/risklens/frontend/src/components/icons/LayoutIcons.vue';
+import Icon from '../components/icons/LayoutIcons.vue';
 import BaseButton from '../components/BaseButton.vue';
 import BaseInput from '../components/BaseInput.vue';
 import BaseCard from '../components/BaseCard.vue';

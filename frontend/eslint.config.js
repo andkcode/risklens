@@ -30,7 +30,7 @@ export default [
     },
   },
   {
-    ignores: ['dist/**', 'node_modules/**', 'public/mockServiceWorker.js'],
+    ignores: ['dist/**', 'node_modules/**', 'public/mockServiceWorker.js', 'src/api/generated/**'],
   },
   prettier,
 ];

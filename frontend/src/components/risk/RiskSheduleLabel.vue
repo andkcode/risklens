@@ -57,7 +57,7 @@ defineEmits<{
     </div>
 
     <div class="schedule-table border border-brand-border rounded-lg overflow-x-auto">
-      <div min-w-[700px]>
+      <div class="min-w-[700px]">
         <!-- Шапка таблицы с адаптивной сеткой -->
         <div
           class="schedule-row schedule-head grid grid-cols-12 p-3 bg-brand-sidebar text-[10px] text-brand-secondary uppercase tracking-wider font-semibold gap-2"

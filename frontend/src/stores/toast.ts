@@ -18,7 +18,7 @@ export const useToastStore = defineStore('toast', () => {
     message: string,
     type: ToastType = 'info',
     title?: string,
-    duration = 4000
+    duration = 4000,
   ): void {
     const id = Math.random().toString(36).slice(2, 9);
     const newToast: ToastMessage = { id, message, type, title, duration };
@@ -33,7 +33,7 @@ export const useToastStore = defineStore('toast', () => {
   }
 
   function removeToast(id: string): void {
-    toasts.value = toasts.value.filter(t => t.id !== id);
+    toasts.value = toasts.value.filter((t) => t.id !== id);
   }
 
   // Helper shortcuts

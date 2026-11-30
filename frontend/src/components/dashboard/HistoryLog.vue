@@ -54,7 +54,7 @@ defineProps<{
           <td class="p-3 text-brand-secondary">{{ item.assetsAnalysed }}</td>
 
           <!-- Primary Risk Factor -->
-          <td class="p-3 text-brand-secondary ">{{ item.primaryRiskFactor }}</td>
+          <td class="p-3 text-brand-secondary">{{ item.primaryRiskFactor }}</td>
 
           <td class="p-3">
             <span

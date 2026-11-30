@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import type { MetricCardData } from '../../types/dashboard';
-import {
-  getTrendColorClass,
-  generateLinePath,
-  calculateCircleOffset,
-} from '../../utils/riskStyle';
+import { getTrendColorClass, generateLinePath, calculateCircleOffset } from '../../utils/riskStyle';
 import BaseCard from '../BaseCard.vue';
 
 defineProps<{

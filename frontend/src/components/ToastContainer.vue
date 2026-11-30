@@ -1,5 +1,6 @@
 <!-- frontend/src/components/ToastContainer.vue -->
-<script setup lang="ts">import { useToastStore, type ToastType } from '../stores/toast';
+<script setup lang="ts">
+import { useToastStore, type ToastType } from '../stores/toast';
 
 const toastStore = useToastStore();
 
@@ -36,7 +37,10 @@ const getBorderColor = (type: ToastType): string => {
         class="pointer-events-auto flex items-start justify-between rounded-xl border p-4 shadow-lg backdrop-blur-md bg-brand-card text-brand-primary border-brand-border"
       >
         <div class="space-y-1 pr-3">
-          <p v-if="toast.title" class="text-xs font-semibold uppercase tracking-wider text-brand-secondary">
+          <p
+            v-if="toast.title"
+            class="text-xs font-semibold uppercase tracking-wider text-brand-secondary"
+          >
             {{ toast.title }}
           </p>
           <p class="text-sm font-medium text-brand-primary">

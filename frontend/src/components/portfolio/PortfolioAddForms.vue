@@ -1,30 +1,52 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue';
 import BaseCard from '../BaseCard.vue';
 import BaseButton from '../BaseButton.vue';
 import BaseInput from '../BaseInput.vue';
 import BaseIcon from '../icons/PortfolioIcons.vue';
 
-// Принимаем стейт форм через пропсы
-defineProps<{
-  stockForm: {
-    ticker: string;
-    quantity: string | number;
-    price: string | number;
-    date: string;
-  };
-  cryptoForm: {
-    search: string;
-    quantity: string | number;
-    price: string | number;
-    network: string;
-  };
+export interface StockFormModel {
+  ticker: string;
+  quantity: string | number;
+  price: string | number;
+  date: string;
+}
+
+export interface CryptoFormModel {
+  search: string;
+  quantity: string | number;
+  price: string | number;
+  network: string;
+}
+
+const props = defineProps<{
+  stockForm: StockFormModel;
+  cryptoForm: CryptoFormModel;
 }>();
 
-// Пробрасываем события клика наверх родителям
-defineEmits<{
-  (e: 'add-stock'): void;
-  (e: 'add-crypto'): void;
+const emit = defineEmits<{
+  (e: 'add-stock', form: StockFormModel): void;
+  (e: 'add-crypto', form: CryptoFormModel): void;
 }>();
+
+const localStockForm = ref<StockFormModel>({ ...props.stockForm });
+const localCryptoForm = ref<CryptoFormModel>({ ...props.cryptoForm });
+
+watch(
+  () => props.stockForm,
+  (next) => {
+    localStockForm.value = { ...next };
+  },
+  { deep: true },
+);
+
+watch(
+  () => props.cryptoForm,
+  (next) => {
+    localCryptoForm.value = { ...next };
+  },
+  { deep: true },
+);
 </script>
 
 <template>
@@ -48,9 +70,14 @@ defineEmits<{
 
         <div class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <BaseInput v-model="stockForm.ticker" label="Ticker symbol" placeholder="AAPL" mono />
             <BaseInput
-              v-model="stockForm.quantity"
+              v-model="localStockForm.ticker"
+              label="Ticker symbol"
+              placeholder="AAPL"
+              mono
+            />
+            <BaseInput
+              v-model="localStockForm.quantity"
               type="number"
               label="Quantity"
               placeholder="0"
@@ -58,8 +85,13 @@ defineEmits<{
             />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <BaseInput v-model="stockForm.price" label="Purchase price" placeholder="$ 0.00" mono />
-            <BaseInput v-model="stockForm.date" type="date" label="Date purchased" mono />
+            <BaseInput
+              v-model="localStockForm.price"
+              label="Purchase price"
+              placeholder="$ 0.00"
+              mono
+            />
+            <BaseInput v-model="localStockForm.date" type="date" label="Date purchased" mono />
           </div>
         </div>
       </div>
@@ -68,7 +100,7 @@ defineEmits<{
         <BaseButton
           variant="primary"
           class="w-full py-2 bg-brand-accent hover:bg-blue-600 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(47,112,223,0.3)] transition-colors"
-          @click="$emit('add-stock')"
+          @click="emit('add-stock', { ...localStockForm })"
         >
           <BaseIcon name="plus" />
           Add stock
@@ -96,12 +128,12 @@ defineEmits<{
         <div class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
-              v-model="cryptoForm.search"
+              v-model="localCryptoForm.search"
               label="Coin / token search"
               placeholder="Search BTC, ETH..."
             />
             <BaseInput
-              v-model="cryptoForm.quantity"
+              v-model="localCryptoForm.quantity"
               type="number"
               label="Quantity"
               placeholder="0.00"
@@ -110,7 +142,7 @@ defineEmits<{
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
-              v-model="cryptoForm.price"
+              v-model="localCryptoForm.price"
               label="Price per coin"
               placeholder="$ 0.00"
               mono
@@ -124,10 +156,10 @@ defineEmits<{
                 class="relative flex items-center h-10 px-3 bg-brand-surface border border-brand-border rounded-md transition-all focus-within:border-brand-accent"
               >
                 <select
-                  v-model="cryptoForm.network"
+                  v-model="localCryptoForm.network"
                   class="w-full bg-transparent border-0 outline-0 text-[11px] text-white appearance-none cursor-pointer"
                 >
-                  <option value="" disabled selected class="bg-brand-surface text-brand-muted">
+                  <option value="" disabled class="bg-brand-surface text-brand-muted">
                     Choose network
                   </option>
                   <option value="ethereum" class="bg-brand-surface text-white">
@@ -163,7 +195,7 @@ defineEmits<{
         <BaseButton
           variant="primary"
           class="w-full py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(124,58,237,0.3)] transition-colors"
-          @click="$emit('add-crypto')"
+          @click="emit('add-crypto', { ...localCryptoForm })"
         >
           <BaseIcon name="plus" />
           Add crypto

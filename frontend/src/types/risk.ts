@@ -7,7 +7,6 @@ export interface HeatmapStat {
   count: number;
 }
 
-
 export interface RiskMetricsData {
   overallScore: number;
   overallLevel: RiskLevel;
@@ -21,7 +20,6 @@ export interface RiskMetricsData {
   heatmapAssetsCount: number;
   heatmapStats: HeatmapStat[];
 }
-
 
 export interface RiskTimelineItem {
   id: string;
@@ -52,12 +50,10 @@ export interface RiskInsightsData {
   recommendedActions: string[];
 }
 
-
 export interface RiskChatMessage {
   id: string;
   sender: 'ai' | 'user';
   text: string;
 }
-
 
 export type ChatMessage = RiskChatMessage;

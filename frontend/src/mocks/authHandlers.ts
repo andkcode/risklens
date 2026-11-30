@@ -1,5 +1,8 @@
 import { http, HttpResponse } from 'msw';
-import type { RegisterData, LoginCredentials } from '../../../../../Desktop/RiskLense-local/RisksLens-app/src/types/auth';
+import type {
+  RegisterData,
+  LoginCredentials,
+} from '../../../../../Desktop/RiskLense-local/RisksLens-app/src/types/auth';
 
 // Key for browser localStorage to persist mock users between reloads
 const MOCK_USERS_STORAGE_KEY = 'risk_lens_mock_db_users';
