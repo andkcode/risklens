@@ -3,7 +3,7 @@ name: Qodana
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main]
+    branches: [main, backend, frontend]
 
 jobs:
   qodana:
