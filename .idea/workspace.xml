@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="refactor(risk): integrate MarketDataProvider into risk strategies and export service">
+    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="test(risk): add offline tests for risk calculation and market data provider swap">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/ci.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/core/src/test/java/com/risklens/core/risk/RiskCalculationServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/core/src/test/java/com/risklens/core/risk/RiskCalculationServiceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,60 +68,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000000007" />
-      <entry key="S2" value="1.0003213999843112" />
-      <entry key="S5" value="1.083458113867273" />
-      <entry key="S10" value="1.6173737419213874" />
-      <entry key="S30" value="4.080145011573492" />
-      <entry key="S60" value="6.333971994956252" />
-      <entry key="M2" value="9.163469165413138" />
-      <entry key="M5" value="15.721281279779701" />
-      <entry key="M10" value="26.443106876778483" />
-      <entry key="M15" value="40.514668209949335" />
-      <entry key="M30" value="90.96145491923102" />
-      <entry key="H1" value="173.6787779712216" />
-      <entry key="H2" value="310.00712434162995" />
-      <entry key="H4" value="563.566302462672" />
-      <entry key="D1" value="1317.9352383088433" />
-      <entry key="W1" value="1587.1160266923057" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.000000000073826" />
+      <entry key="S60" value="1.0000269428219255" />
+      <entry key="M2" value="1.0188991988161977" />
+      <entry key="M5" value="2.325077642581509" />
+      <entry key="M10" value="8.676958174704591" />
+      <entry key="M15" value="18.76356308958197" />
+      <entry key="M30" value="61.23047612351623" />
+      <entry key="H1" value="142.3273461151704" />
+      <entry key="H2" value="280.6477948582421" />
+      <entry key="H4" value="536.2601106533334" />
+      <entry key="D1" value="1307.6643645117454" />
+      <entry key="W1" value="1586.1698985734909" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.7662793507861372E-112" />
-      <entry key="S2" value="1.31779819458423E-28" />
-      <entry key="S5" value="9.016088914584644E-12" />
-      <entry key="S10" value="4.607305534422756E-6" />
-      <entry key="S30" value="0.0336578031739404" />
-      <entry key="S60" value="0.3377888495137239" />
-      <entry key="M2" value="1.4097104339687032" />
-      <entry key="M5" value="4.78422961794119" />
-      <entry key="M10" value="8.305264542222101" />
-      <entry key="M15" value="10.839538856297176" />
-      <entry key="M30" value="16.385864038923028" />
-      <entry key="H1" value="23.90286719680288" />
-      <entry key="H2" value="38.92589238999683" />
-      <entry key="H4" value="66.74497562493539" />
-      <entry key="D1" value="135.46821518643682" />
-      <entry key="W1" value="156.97666390309482" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="9.612960642585528E-190" />
+      <entry key="S5" value="3.1638908199013406E-76" />
+      <entry key="S10" value="2.729283594728909E-38" />
+      <entry key="S30" value="6.090033058804654E-13" />
+      <entry key="S60" value="1.4368527091914636E-6" />
+      <entry key="M2" value="0.0029074575669881335" />
+      <entry key="M5" value="0.4032416691038926" />
+      <entry key="M10" value="2.4111829528052717" />
+      <entry key="M15" value="4.752570879712282" />
+      <entry key="M30" value="10.84996269723123" />
+      <entry key="H1" value="19.450440778822536" />
+      <entry key="H2" value="35.11383808636573" />
+      <entry key="H4" value="63.39258199512963" />
+      <entry key="D1" value="134.30970214838825" />
+      <entry key="W1" value="156.78417848017574" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.024180703024099838" />
-      <entry key="MS500" value="0.4750001914374433" />
-      <entry key="S2" value="0.8304094265832711" />
-      <entry key="S5" value="0.9921443981737595" />
-      <entry key="S10" value="1.4886061766670982" />
-      <entry key="S30" value="3.9402603804324623" />
-      <entry key="S60" value="6.532485670704275" />
-      <entry key="M2" value="10.474153377779293" />
-      <entry key="M5" value="20.440876912482327" />
-      <entry key="M10" value="34.699623705388575" />
-      <entry key="M15" value="51.309538154818455" />
-      <entry key="M30" value="107.30468315254258" />
-      <entry key="H1" value="197.5421749485286" />
-      <entry key="H2" value="348.8933542458448" />
-      <entry key="H4" value="630.273385009457" />
-      <entry key="D1" value="1453.3901096122697" />
-      <entry key="W1" value="1744.0904789825436" />
+      <entry key="MS100" value="0.9460576467255959" />
+      <entry key="MS500" value="0.9889709163809315" />
+      <entry key="S2" value="0.9972312513520695" />
+      <entry key="S5" value="0.9988915792636801" />
+      <entry key="S10" value="0.9994456359721023" />
+      <entry key="S30" value="0.9998151779048668" />
+      <entry key="S60" value="0.9999353718861999" />
+      <entry key="M2" value="1.0215562109882204" />
+      <entry key="M5" value="2.7228531136346965" />
+      <entry key="M10" value="11.073979457879766" />
+      <entry key="M15" value="23.496542826531506" />
+      <entry key="M30" value="72.05220427794558" />
+      <entry key="H1" value="161.7456673169265" />
+      <entry key="H2" value="315.7258538783455" />
+      <entry key="H4" value="599.6167024373128" />
+      <entry key="D1" value="1441.9608368287334" />
+      <entry key="W1" value="1742.95186814353" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -133,50 +133,51 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.CoreApplication.executor": "Run",
-    "Application.Unnamed.executor": "Run",
-    "JUnit.RiskCacheAndLoggingIntegrationTest.executor": "Run",
-    "JUnit.RiskCalculationServiceTest.executor": "Run",
-    "JUnit.RiskExportIntegrationTest.executor": "Run",
-    "JUnit.RiskExportServiceTest.executor": "Run",
-    "Maven.core [clean].executor": "Run",
-    "Maven.core [compile].executor": "Run",
-    "Maven.core [spotless:apply...].executor": "Run",
-    "Maven.core [verify].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "backend",
-    "ignore.virus.scanning.warn.message": "true",
-    "javascript.nodejs.core.library.configured.version": "24.15.0",
-    "javascript.nodejs.core.library.typings.version": "24.19.2",
-    "javascript.preferred.runtime.type.id": "node",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/profi/Desktop/RiskLense",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "node",
-    "nodejs_package_manager_path": "C:\\Program Files\\nodejs\\npm.cmd",
-    "prettierjs.PrettierConfiguration.Package": "Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\prettier",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "com.github.blarc.ai.commits.intellij.plugin.settings.AppSettingsConfigurable",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.CoreApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OfflineEngineSwapTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RiskCacheAndLoggingIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RiskCalculationServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RiskExportIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RiskExportServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.core [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.core [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.core [spotless:apply...].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.core [verify].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;backend&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;24.15.0&quot;,
+    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;24.19.2&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/profi/Desktop/RiskLense&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;C:\\Program Files\\nodejs\\npm.cmd&quot;,
+    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\prettier&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.github.blarc.ai.commits.intellij.plugin.settings.AppSettingsConfigurable&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;Z:\\IdeaProjects\\risklens\\frontend\\node_modules\\typescript\\lib&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\profi\Desktop\RiskLense" />
@@ -372,7 +373,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795824078181</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="test(risk): add offline tests for risk calculation and market data provider swap">
+      <option name="closed" value="true" />
+      <created>1795824874273</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1795824874273</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -413,7 +422,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ci(ci): add CI workflows, Docker configuration, and project documentation" />
     <MESSAGE value="frontend(merge): Resolve merge conflicts" />
     <MESSAGE value="chore(" />
     <MESSAGE value="chore(frontend): update IDE workspace configuration and metadata" />
@@ -438,6 +446,7 @@
     <MESSAGE value="feat(marketdata): add SeededMarketDataProvider and price history seed migration" />
     <MESSAGE value="refactor(risk): integrate MarketDataProvider into risk strategies and export" />
     <MESSAGE value="refactor(risk): integrate MarketDataProvider into risk strategies and export service" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor(risk): integrate MarketDataProvider into risk strategies and export service" />
+    <MESSAGE value="test(risk): add offline tests for risk calculation and market data provider swap" />
+    <option name="LAST_COMMIT_MESSAGE" value="test(risk): add offline tests for risk calculation and market data provider swap" />
   </component>
 </project>
