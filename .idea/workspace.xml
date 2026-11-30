@@ -4,13 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="ci(frontend): fix windows-specific paths in github actions workflow">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/backend-cd.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/backend-cd.yml" afterDir="false" />
+    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="ci(ci): update GitHub Actions CI/CD workflows and configurations">
       <change beforePath="$PROJECT_DIR$/.github/workflows/backend-ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/backend-ci.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/frontend-cd.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/frontend-ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/frontend-ci.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/jacoco-ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/jacoco-ci.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/qodana_code_quality.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/qodana_code_quality.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -196,7 +191,7 @@
       <option name="ALTERNATIVE_JRE_PATH" value="ms-21" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="envFilePaths">
-        <option value="$USER_HOME$/OneDrive/Робочий стіл/config.env.txt" />
+        <option value="$USER_HOME$/Desktop/config.env.txt" />
       </option>
       <option name="MAIN_CLASS_NAME" value="com.risklens.core.CoreApplication" />
       <module name="core" />
@@ -402,7 +397,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796065454970</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="ci(ci): update GitHub Actions CI/CD workflows and configurations">
+      <option name="closed" value="true" />
+      <created>1796066359972</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1796066359972</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
