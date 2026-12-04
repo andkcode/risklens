@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useLoginForm } from '../composables/useLoginForm';
+import { useLoginForm } from '../composables/auth/useLoginForm';
 import BaseButton from '../components/BaseButton.vue';
 import BaseInput from '../components/BaseInput.vue';
 import BaseCard from '../components/BaseCard.vue';
@@ -14,6 +14,7 @@ const {
   passwordError,
   generalError,
   isLoading,
+  togglePasswordVisibility,
   handleSubmit,
   register,
 } = useLoginForm();
@@ -95,7 +96,7 @@ const {
                   type="button"
                   class="text-brand-secondary hover:text-brand-primary transition-colors"
                   :aria-label="showPassword ? 'Hide password' : 'Show password'"
-                  @click="showPassword = !showPassword"
+                  @click="togglePasswordVisibility"
                 >
                   <AuthIcon :name="showPassword ? 'eye-off' : 'eye'" :size="16" />
                 </button>

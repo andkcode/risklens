@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { toRef } from 'vue';
+import { useRiskCoreGrid } from '../../composables/risk/useRiskCoreGrid';
 import type { RiskMetricsData } from '../../types/risk';
 import BaseCard from '../BaseCard.vue';
 import { getRiskBadgeClass, getRiskDotClass, getTrendColorClass } from '../../utils/riskStyle';
@@ -8,12 +9,7 @@ const props = defineProps<{
   metrics: RiskMetricsData;
 }>();
 
-const dialDashOffset = computed(() => {
-  const maxScore = 100;
-  const totalLength = 120;
-  const clampedScore = Math.max(0, Math.min(props.metrics.overallScore, maxScore));
-  return totalLength - (clampedScore / maxScore) * totalLength;
-});
+const { dialDashOffset } = useRiskCoreGrid(toRef(props, 'metrics'));
 </script>
 
 <template>
@@ -30,7 +26,7 @@ const dialDashOffset = computed(() => {
         <small class="font-semibold" :class="getTrendColorClass('+live')">LIVE</small>
       </div>
 
-      <!-- Увеличен отступ и область для предотвращения наложения -->
+      <!-- Extra spacing prevents content from overlapping the gauge. -->
       <div class="risk-dial flex items-center justify-center pt-4 pb-2 relative">
         <svg viewBox="0 0 100 60" class="w-40">
           <path d="M12 52 A38 38 0 0 1 88 52" stroke="#2228" stroke-width="8" fill="none" />

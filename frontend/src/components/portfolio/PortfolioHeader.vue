@@ -1,11 +1,16 @@
 <script setup lang="ts">
+import { toRef } from 'vue';
+import { usePortfolioHeader } from '../../composables/portfolio/usePortfolioHeader';
 import type { PortfolioDetailData } from '../../types/portfolios';
 import BaseButton from '../BaseButton.vue';
 import BaseIcon from '../icons/PortfolioIcons.vue';
 
-defineProps<{
+const props = defineProps<{
   portfolio: PortfolioDetailData;
+  isExporting: boolean;
 }>();
+
+const { portfolioName } = usePortfolioHeader(toRef(props, 'portfolio'));
 
 defineEmits<{
   (e: 'export'): void;
@@ -22,7 +27,7 @@ defineEmits<{
         Portfolios / {{ portfolio.code || 'PORTFOLIO' }}
       </div>
       <h1 class="text-2xl font-bold text-white tracking-tight">
-        {{ portfolio.name }}
+        {{ portfolioName }}
       </h1>
       <p class="text-xs text-brand-secondary mt-1">
         {{ portfolio.description }}
@@ -31,6 +36,8 @@ defineEmits<{
     <div class="flex items-center gap-3">
       <BaseButton
         variant="secondary"
+        :loading="isExporting"
+        :disabled="portfolio.positions.length === 0"
         class="bg-brand-sidebar border-brand-border text-white hover:border-brand-accent hover:text-brand-accent px-4 py-2 text-xs font-medium rounded-lg flex items-center gap-2 transition-colors"
         @click="$emit('export')"
       >

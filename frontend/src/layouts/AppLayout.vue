@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import { useAppLayout } from '../composables/useAppLayout';
+import { useAppLayout } from '../composables/layout/useAppLayout';
 import Icon from '../components/icons/LayoutIcons.vue';
 import BaseButton from '../components/BaseButton.vue';
 import BaseInput from '../components/BaseInput.vue';
 import BaseCard from '../components/BaseCard.vue';
 
 const {
-  auth,
   isFullWidth,
   isMobileMenuOpen,
   searchQuery,
+  userDisplayName,
+  userInitials,
+  userEmail,
   toggleMobileMenu,
   closeMobileMenu,
   handleLogout,
@@ -77,15 +79,13 @@ const {
             <div
               class="grid size-8 place-items-center rounded-lg bg-brand-surface-hover border border-brand-border-light text-[11px] font-bold text-brand-primary"
             >
-              {{ auth.user?.fullName ? auth.user.fullName.slice(0, 2).toUpperCase() : 'Us' }}
+              {{ userInitials }}
             </div>
             <div class="hidden sm:flex flex-col text-left">
               <span class="text-[11px] font-semibold text-brand-primary leading-tight">
-                {{ auth.user?.fullName || 'User' }}
+                {{ userDisplayName }}
               </span>
-              <span class="text-[9px] font-semibold text-brand-primary">{{
-                auth.user?.email || 'no data'
-              }}</span>
+              <span class="text-[9px] font-semibold text-brand-primary">{{ userEmail }}</span>
             </div>
           </div>
 

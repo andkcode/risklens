@@ -60,6 +60,10 @@ withDefaults(
     </g>
 
     <!-- Default fallback (circle) -->
+    <g v-else-if="name === 'portfolio'">
+      <rect x="3" y="7" width="18" height="14" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
+    </g>
     <g v-else>
       <circle cx="12" cy="12" r="10" />
       <line x1="12" y1="8" x2="12" y2="12" />

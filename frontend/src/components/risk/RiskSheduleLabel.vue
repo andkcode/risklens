@@ -18,11 +18,6 @@ interface RiskTimelineItem {
 
 defineProps<{
   items: RiskTimelineItem[];
-  modelValue: string;
-}>();
-
-defineEmits<{
-  (e: 'update:modelValue', range: string): void;
 }>();
 </script>
 
@@ -37,28 +32,12 @@ defineEmits<{
           Forward-looking liquidity, volatility, and lockup risk by position
         </p>
       </div>
-      <div
-        class="range-toggle flex items-center bg-brand-sidebar border border-brand-border rounded-lg p-1 gap-1 self-start sm:self-auto"
-      >
-        <button
-          v-for="range in ['1M', '3M', '6M', '1Y']"
-          :key="range"
-          :class="[
-            'px-2.5 py-1 text-xs font-medium rounded transition-colors',
-            modelValue === range
-              ? 'bg-brand-accent text-white'
-              : 'text-brand-secondary hover:text-white',
-          ]"
-          @click="$emit('update:modelValue', range)"
-        >
-          {{ range }}
-        </button>
-      </div>
+      <span class="text-xs text-brand-secondary">Volatility period: 3M</span>
     </div>
 
     <div class="schedule-table border border-brand-border rounded-lg overflow-x-auto">
       <div class="min-w-[700px]">
-        <!-- Шапка таблицы с адаптивной сеткой -->
+        <!-- Table header with a responsive grid -->
         <div
           class="schedule-row schedule-head grid grid-cols-12 p-3 bg-brand-sidebar text-[10px] text-brand-secondary uppercase tracking-wider font-semibold gap-2"
         >
@@ -69,13 +48,13 @@ defineEmits<{
           <span class="col-span-2 text-right">Risk level</span>
         </div>
 
-        <!-- Строки таблицы -->
+        <!-- Table rows -->
         <div
           v-for="asset in items"
           :key="asset.id || asset.ticker"
           class="schedule-row grid grid-cols-12 p-3 items-center border-t border-brand-border hover:bg-[#141a21] text-xs transition-colors gap-2"
         >
-          <!-- Имя и тикер -->
+          <!-- Asset name and ticker -->
           <span class="col-span-3 flex items-center gap-2 min-w-0">
             <span
               class="size-6 shrink-0 rounded bg-brand-sidebar border border-brand-border flex items-center justify-center font-bold text-xs text-brand-accent"
@@ -90,22 +69,22 @@ defineEmits<{
             </div>
           </span>
 
-          <!-- Ликвидность -->
+          <!-- Liquidity -->
           <span class="col-span-2 font-mono font-semibold text-white flex items-center gap-1.5">
             {{ asset.liquidityScore }}/100
           </span>
 
-          <!-- Волатильность -->
+          <!-- Volatility -->
           <span class="col-span-2 font-mono text-brand-secondary truncate">
             {{ asset.volatility }} · 3M
           </span>
 
-          <!-- Расписание / Локап -->
+          <!-- Expiry and lockup schedule -->
           <span class="col-span-3 text-brand-secondary text-[11px] truncate">
             {{ asset.scheduleLabel }}
           </span>
 
-          <!-- Уровень риска -->
+          <!-- Risk level -->
           <span class="col-span-2 flex justify-end">
             <span
               class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider inline-block text-center"

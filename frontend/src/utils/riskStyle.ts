@@ -13,7 +13,7 @@ export function getRiskBadgeClass(level?: string): string {
   if (normalized.includes('low') || normalized.includes('protective')) {
     return 'bg-[#43d6a0]/20 text-[#43d6a0] border border-[#43d6a0]/30';
   }
-  // Нейтральный цвет для остальных случаев
+  // Use a neutral color for all other cases.
   return 'bg-[#222830] text-[#8994a2] border border-[#2b333d]';
 }
 
@@ -43,8 +43,9 @@ export function isPositiveChange(change?: string): boolean {
 /**
  * Returns the appropriate text color class based on the trend sign (+/-)
  */
-export function getTrendColorClass(change?: string): string {
-  return isPositiveChange(change) ? 'text-emerald-400' : 'text-rose-400';
+export function getTrendColorClass(change?: string, isPositive?: boolean): string {
+  const positive = isPositive ?? isPositiveChange(change);
+  return positive ? 'text-emerald-400' : 'text-rose-400';
 }
 
 /**

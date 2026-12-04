@@ -28,7 +28,7 @@ defineEmits<{
       </div>
       <div class="flex items-center gap-1.5 text-xs text-brand-secondary">
         <span class="size-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-        <span class="text-[10px] uppercase font-semibold">AI analysis complete</span>
+        <span class="text-[10px] uppercase font-semibold">Sample insights</span>
       </div>
     </div>
 
@@ -62,7 +62,7 @@ defineEmits<{
             <p class="text-[11px] text-brand-secondary truncate mt-0.5">{{ item.description }}</p>
           </div>
         </div>
-        <!-- Динамический вызов утилиты без хардкода прямо в шаблоне -->
+        <!-- Use the utility to resolve the badge class dynamically. -->
         <span
           class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider shrink-0 ml-3"
           :class="getRiskBadgeClass(item.impact)"

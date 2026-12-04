@@ -1,66 +1,79 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { portfolioService } from '../services/portfoliosService';
-import type { PortfolioSummary, PortfolioDetailData } from '../types/portfolios';
+import { usePortfoliosListStore } from './portfoliosList';
+import type { NewPortfolioPosition, PortfolioDetailData } from '../types/portfolios';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export const usePortfoliosStore = defineStore('portfolios', () => {
-  const portfolios = ref<PortfolioSummary[]>([]);
-  const activeCount = ref(0);
-  const combinedValue = ref('$0');
-  const combinedChange = ref('');
-
   const currentPortfolio = ref<PortfolioDetailData | null>(null);
-  const selectedId = ref<string>('1');
-
-  const isLoadingList = ref(false);
+  const selectedId = ref<string>('');
   const isLoadingDetails = ref(false);
+  const isSavingPosition = ref(false);
   const error = ref<string | null>(null);
 
-  // Fetch all portfolios list for sidebar/overview
-  async function fetchPortfolios() {
-    isLoadingList.value = true;
-    error.value = null;
-    try {
-      const response = await portfolioService.getPortfolios();
-      portfolios.value = response.items;
-      activeCount.value = response.activeCount;
-      combinedValue.value = response.combinedValue;
-      combinedChange.value = response.combinedChange;
-    } catch (err: unknown) {
-      const errorResponse = err as { response?: { data?: { message?: string } } };
-      error.value = errorResponse.response?.data?.message || 'Failed to load portfolios list.';
-    } finally {
-      isLoadingList.value = false;
-    }
-  }
-
-  // Fetch specific portfolio details by ID
+  // Fetch portfolio details by ID with empty fallback for newly created pools
   async function fetchPortfolioById(id: string) {
     isLoadingDetails.value = true;
     error.value = null;
+    selectedId.value = id;
+    currentPortfolio.value = null;
+
     try {
-      selectedId.value = id;
       currentPortfolio.value = await portfolioService.getPortfolioById(id);
     } catch (err: unknown) {
-      const errorResponse = err as { response?: { data?: { message?: string } } };
-      error.value = errorResponse.response?.data?.message || 'Portfolio not found or unavailable.';
-      currentPortfolio.value = null;
+      error.value = getApiErrorMessage(err, 'Failed to load portfolio details.');
     } finally {
       isLoadingDetails.value = false;
     }
   }
 
+  async function addPosition(position: NewPortfolioPosition): Promise<void> {
+    if (!currentPortfolio.value) throw new Error('Load a portfolio before adding a position.');
+    isSavingPosition.value = true;
+    try {
+      currentPortfolio.value = await portfolioService.addPosition(selectedId.value, position);
+      await usePortfoliosListStore().fetchPortfolios();
+    } finally {
+      isSavingPosition.value = false;
+    }
+  }
+
+  async function updatePosition(positionId: string, position: NewPortfolioPosition): Promise<void> {
+    if (!currentPortfolio.value) throw new Error('Load a portfolio before editing a position.');
+    isSavingPosition.value = true;
+    try {
+      currentPortfolio.value = await portfolioService.updatePosition(
+        selectedId.value,
+        positionId,
+        position,
+      );
+      await usePortfoliosListStore().fetchPortfolios();
+    } finally {
+      isSavingPosition.value = false;
+    }
+  }
+
+  async function deletePosition(positionId: string): Promise<void> {
+    if (!currentPortfolio.value) throw new Error('Load a portfolio before deleting a position.');
+    isSavingPosition.value = true;
+    try {
+      currentPortfolio.value = await portfolioService.deletePosition(selectedId.value, positionId);
+      await usePortfoliosListStore().fetchPortfolios();
+    } finally {
+      isSavingPosition.value = false;
+    }
+  }
+
   return {
-    portfolios,
-    activeCount,
-    combinedValue,
-    combinedChange,
     currentPortfolio,
     selectedId,
-    isLoadingList,
     isLoadingDetails,
+    isSavingPosition,
     error,
-    fetchPortfolios,
     fetchPortfolioById,
+    addPosition,
+    updatePosition,
+    deletePosition,
   };
 });

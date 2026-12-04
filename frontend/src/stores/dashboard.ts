@@ -8,6 +8,7 @@ import type {
   HistoryLogItem,
   PortfolioAllocationData,
 } from '../types/dashboard';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export const useDashboardStore = defineStore('dashboard', () => {
   const metrics = ref<MetricCardData[]>([]);
@@ -42,14 +43,21 @@ export const useDashboardStore = defineStore('dashboard', () => {
           dashboardService.getAllocationData(),
         ]);
 
+      if (
+        !watchlistData ||
+        !Array.isArray(watchlistData.stocks) ||
+        !Array.isArray(watchlistData.crypto)
+      ) {
+        throw new Error('Dashboard API returned an invalid watchlist response.');
+      }
+
       metrics.value = metricsData;
       watchlist.value = watchlistData;
       alerts.value = alertsData;
       history.value = historyData;
       allocation.value = allocationData;
     } catch (err: unknown) {
-      const errorResponse = err as { response?: { data?: { message?: string } } };
-      error.value = errorResponse.response?.data?.message || 'Failed to load dashboard data.';
+      error.value = getApiErrorMessage(err, 'Failed to load dashboard data.');
     } finally {
       isLoading.value = false;
     }

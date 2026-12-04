@@ -1,5 +1,26 @@
 export type RiskLevel = 'High' | 'Medium' | 'Low';
 export type ImpactType = 'danger' | 'warning' | 'success';
+export type RiskMethod = 'SCORING' | 'HISTORICAL_VAR';
+
+export interface RiskAssessment {
+  id: string;
+  portfolioId: string;
+  calculatedAt: string;
+  method?: RiskMethod;
+  volatility: number;
+  var95: number;
+  maxDrawdown: number;
+  sharpeRatio: number;
+  riskScore: number;
+}
+
+export interface RiskAssessmentPage {
+  items: RiskAssessment[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
 
 export interface HeatmapStat {
   level: RiskLevel;
@@ -19,6 +40,11 @@ export interface RiskMetricsData {
   stressRecoveryMonths: string;
   heatmapAssetsCount: number;
   heatmapStats: HeatmapStat[];
+}
+
+export interface RiskHeaderData {
+  portfolioName: string;
+  lastAnalyzedTime: string;
 }
 
 export interface RiskTimelineItem {
