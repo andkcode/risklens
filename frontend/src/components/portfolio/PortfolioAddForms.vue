@@ -1,51 +1,30 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { toRef } from 'vue';
+import { usePortfolioAddForms } from '../../composables/portfolio/usePortfolioAddForms';
+import type { CryptoFormModel, StockFormModel } from '../../types/portfolios';
 import BaseCard from '../BaseCard.vue';
 import BaseButton from '../BaseButton.vue';
 import BaseInput from '../BaseInput.vue';
 import BaseIcon from '../icons/PortfolioIcons.vue';
 
-export interface StockFormModel {
-  ticker: string;
-  quantity: string | number;
-  price: string | number;
-  date: string;
-}
-
-export interface CryptoFormModel {
-  search: string;
-  quantity: string | number;
-  price: string | number;
-  network: string;
-}
-
 const props = defineProps<{
   stockForm: StockFormModel;
   cryptoForm: CryptoFormModel;
+  editingAssetType: 'stock' | 'crypto' | null;
+  isSaving: boolean;
 }>();
 
 const emit = defineEmits<{
   (e: 'add-stock', form: StockFormModel): void;
   (e: 'add-crypto', form: CryptoFormModel): void;
+  (e: 'cancel-edit'): void;
 }>();
 
-const localStockForm = ref<StockFormModel>({ ...props.stockForm });
-const localCryptoForm = ref<CryptoFormModel>({ ...props.cryptoForm });
-
-watch(
-  () => props.stockForm,
-  (next) => {
-    localStockForm.value = { ...next };
-  },
-  { deep: true },
-);
-
-watch(
-  () => props.cryptoForm,
-  (next) => {
-    localCryptoForm.value = { ...next };
-  },
-  { deep: true },
+const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = usePortfolioAddForms(
+  toRef(props, 'stockForm'),
+  toRef(props, 'cryptoForm'),
+  (form) => emit('add-stock', form),
+  (form) => emit('add-crypto', form),
 );
 </script>
 
@@ -74,24 +53,38 @@ watch(
               v-model="localStockForm.ticker"
               label="Ticker symbol"
               placeholder="AAPL"
+              :disabled="isSaving || editingAssetType === 'crypto'"
               mono
             />
             <BaseInput
               v-model="localStockForm.quantity"
               type="number"
+              min="0.00000001"
+              step="any"
               label="Quantity"
               placeholder="0"
+              :disabled="isSaving || editingAssetType === 'crypto'"
               mono
             />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
               v-model="localStockForm.price"
+              type="number"
+              min="0.00000001"
+              step="any"
               label="Purchase price"
               placeholder="$ 0.00"
+              :disabled="isSaving || editingAssetType === 'crypto'"
               mono
             />
-            <BaseInput v-model="localStockForm.date" type="date" label="Date purchased" mono />
+            <BaseInput
+              v-model="localStockForm.date"
+              type="date"
+              label="Date purchased"
+              :disabled="isSaving || editingAssetType === 'crypto'"
+              mono
+            />
           </div>
         </div>
       </div>
@@ -100,10 +93,12 @@ watch(
         <BaseButton
           variant="primary"
           class="w-full py-2 bg-brand-accent hover:bg-blue-600 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(47,112,223,0.3)] transition-colors"
-          @click="emit('add-stock', { ...localStockForm })"
+          :disabled="editingAssetType === 'crypto'"
+          :loading="isSaving && editingAssetType !== 'crypto'"
+          @click="handleAddStock"
         >
           <BaseIcon name="plus" />
-          Add stock
+          {{ editingAssetType === 'stock' ? 'Save stock changes' : 'Add stock' }}
         </BaseButton>
       </div>
     </BaseCard>
@@ -131,20 +126,28 @@ watch(
               v-model="localCryptoForm.search"
               label="Coin / token search"
               placeholder="Search BTC, ETH..."
+              :disabled="isSaving || editingAssetType === 'stock'"
             />
             <BaseInput
               v-model="localCryptoForm.quantity"
               type="number"
+              min="0.00000001"
+              step="any"
               label="Quantity"
               placeholder="0.00"
+              :disabled="isSaving || editingAssetType === 'stock'"
               mono
             />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
               v-model="localCryptoForm.price"
+              type="number"
+              min="0.00000001"
+              step="any"
               label="Price per coin"
               placeholder="$ 0.00"
+              :disabled="isSaving || editingAssetType === 'stock'"
               mono
             />
             <!-- Network Select -->
@@ -157,6 +160,7 @@ watch(
               >
                 <select
                   v-model="localCryptoForm.network"
+                  :disabled="isSaving || editingAssetType === 'stock'"
                   class="w-full bg-transparent border-0 outline-0 text-[11px] text-white appearance-none cursor-pointer"
                 >
                   <option value="" disabled class="bg-brand-surface text-brand-muted">
@@ -195,12 +199,19 @@ watch(
         <BaseButton
           variant="primary"
           class="w-full py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(124,58,237,0.3)] transition-colors"
-          @click="emit('add-crypto', { ...localCryptoForm })"
+          :disabled="editingAssetType === 'stock'"
+          :loading="isSaving && editingAssetType !== 'stock'"
+          @click="handleAddCrypto"
         >
           <BaseIcon name="plus" />
-          Add crypto
+          {{ editingAssetType === 'crypto' ? 'Save crypto changes' : 'Add crypto' }}
         </BaseButton>
       </div>
     </BaseCard>
+    <div v-if="editingAssetType" class="lg:col-span-2 flex justify-end">
+      <BaseButton variant="secondary" size="sm" @click="$emit('cancel-edit')"
+        >Cancel edit</BaseButton
+      >
+    </div>
   </div>
 </template>

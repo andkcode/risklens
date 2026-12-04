@@ -5,6 +5,8 @@ import RiskIcons from '../icons/RiskIcons.vue';
 defineProps<{
   portfolioName: string;
   lastAnalyzedTime: string;
+  isExporting: boolean;
+  canExport: boolean;
 }>();
 
 defineEmits<{
@@ -31,11 +33,23 @@ defineEmits<{
       </p>
     </div>
     <div class="risk-export-actions flex items-center gap-2 flex-wrap shrink-0">
-      <BaseButton variant="secondary" size="sm" @click="$emit('export-pdf')">
+      <BaseButton
+        variant="secondary"
+        size="sm"
+        :loading="isExporting"
+        :disabled="!canExport"
+        @click="$emit('export-pdf')"
+      >
         <RiskIcons name="download" :size="14" class="mr-1.5" />
         Export PDF
       </BaseButton>
-      <BaseButton variant="secondary" size="sm" @click="$emit('export-csv')">
+      <BaseButton
+        variant="secondary"
+        size="sm"
+        :loading="isExporting"
+        :disabled="!canExport"
+        @click="$emit('export-csv')"
+      >
         <RiskIcons name="download" :size="14" class="mr-1.5" />
         Export CSV
       </BaseButton>

@@ -28,8 +28,11 @@ defineProps<{
       </button>
     </template>
 
+    <p v-if="allocation.items.length === 0" class="py-12 text-center text-xs text-brand-secondary">
+      No allocation data is available.
+    </p>
     <!-- Donut Chart Container -->
-    <div class="relative flex items-center justify-center py-4">
+    <div v-else class="relative flex items-center justify-center py-4">
       <div class="relative size-44 flex items-center justify-center">
         <svg class="size-full -rotate-90" viewBox="0 0 36 36">
           <!-- Background track -->
@@ -68,7 +71,7 @@ defineProps<{
     </div>
 
     <!-- Legend -->
-    <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 pt-2 text-xs">
+    <div v-if="allocation.items.length" class="grid grid-cols-2 gap-y-2.5 gap-x-4 pt-2 text-xs">
       <div
         v-for="item in allocation.items"
         :key="item.label"

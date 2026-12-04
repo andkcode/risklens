@@ -75,7 +75,7 @@ defineProps<{
           <span
             v-if="metric.change"
             class="text-xs font-medium"
-            :class="getTrendColorClass(metric.change)"
+            :class="getTrendColorClass(metric.change, metric.isPositive)"
           >
             {{ metric.change }}
           </span>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PortfolioDetailData } from '../../types/portfolios';
 import BaseCard from '../BaseCard.vue';
-import { getRiskBadgeClass } from '../../utils/riskStyle';
+import { getRiskBadgeClass, isPositiveChange } from '../../utils/riskStyle';
 
 defineProps<{
   portfolio: PortfolioDetailData;
@@ -18,8 +18,12 @@ defineProps<{
       <div class="text-2xl font-bold text-white mt-2 font-mono tracking-tight">
         {{ portfolio.totalValue }}
       </div>
-      <div class="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1">
-        <span>↗</span> {{ portfolio.valueChangeToday }}
+      <div
+        class="text-[11px] mt-1 font-semibold flex items-center gap-1"
+        :class="isPositiveChange(portfolio.valueChangeToday) ? 'text-emerald-400' : 'text-rose-400'"
+      >
+        <span>{{ isPositiveChange(portfolio.valueChangeToday) ? '↗' : '↘' }}</span>
+        {{ portfolio.valueChangeToday }}
       </div>
     </BaseCard>
 
@@ -28,7 +32,10 @@ defineProps<{
       <div class="text-[10px] text-brand-secondary font-semibold uppercase tracking-wider">
         Performance YTD
       </div>
-      <div class="text-2xl font-bold text-emerald-400 mt-2 font-mono tracking-tight">
+      <div
+        class="text-2xl font-bold mt-2 font-mono tracking-tight"
+        :class="isPositiveChange(portfolio.performanceYtd) ? 'text-emerald-400' : 'text-rose-400'"
+      >
         {{ portfolio.performanceYtd }}
       </div>
       <div class="text-[11px] text-brand-secondary mt-1 font-medium">
@@ -65,10 +72,6 @@ defineProps<{
       </div>
       <div class="text-2xl font-bold text-white mt-2 tracking-tight">
         {{ portfolio.lastAnalyzed }}
-      </div>
-      <div class="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1.5">
-        <span class="size-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Real-time data
-        active
       </div>
     </BaseCard>
   </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { useRiskAssistantChat } from '../../composables/risk/useRiskAssistantChat';
 import type { ChatMessage } from '../../types/risk';
 import BaseCard from '../BaseCard.vue';
 import BaseButton from '../BaseButton.vue';
@@ -14,13 +14,7 @@ const emit = defineEmits<{
   (e: 'suggest-click', suggestion: string): void;
 }>();
 
-const inputMessage = ref('');
-
-const handleSend = () => {
-  if (!inputMessage.value.trim()) return;
-  emit('send', inputMessage.value);
-  inputMessage.value = '';
-};
+const { inputMessage, handleSend } = useRiskAssistantChat((text) => emit('send', text));
 </script>
 
 <template>
@@ -29,12 +23,14 @@ const handleSend = () => {
     <div>
       <div class="flex items-center justify-between mb-3">
         <div>
-          <h2 class="text-sm font-bold text-white tracking-tight">Ask AI Risk Assistant</h2>
-          <p class="text-[11px] text-brand-secondary mt-0.5">Context-aware portfolio guidance</p>
+          <h2 class="text-sm font-bold text-white tracking-tight">Risk Assistant Demo</h2>
+          <p class="text-[11px] text-brand-secondary mt-0.5">
+            Sample conversation only; no AI analysis is connected.
+          </p>
         </div>
         <div class="flex items-center gap-1.5 text-xs text-brand-secondary">
           <span class="size-2 rounded-full bg-emerald-400 inline-block"></span>
-          <span class="text-[10px] uppercase font-semibold">Online</span>
+          <span class="text-[10px] uppercase font-semibold">Demo</span>
         </div>
       </div>
 
@@ -74,7 +70,7 @@ const handleSend = () => {
           v-for="suggestion in ['How can I lower my VaR?', 'Model a 20% crash']"
           :key="suggestion"
           class="text-[11px] px-2.5 py-1 bg-brand-sidebar border border-brand-border rounded-lg text-brand-secondary hover:text-white hover:border-brand-accent transition-colors"
-          @click="$emit('suggest-click', suggestion)"
+          @click="emit('suggest-click', suggestion)"
         >
           {{ suggestion }}
         </button>

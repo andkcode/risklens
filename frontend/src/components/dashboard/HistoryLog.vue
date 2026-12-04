@@ -40,6 +40,11 @@ defineProps<{
         <th class="p-3">Action Recommended / Taken</th>
       </template>
       <template #body>
+        <tr v-if="history.length === 0">
+          <td colspan="6" class="py-8 text-center text-brand-secondary text-xs">
+            No analysis history is available.
+          </td>
+        </tr>
         <tr v-for="item in history" :key="item.id" class="hover:bg-[#141a21] text-xs">
           <!-- Date and Time -->
           <td class="p-3 font-medium text-white">

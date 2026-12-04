@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useRegisterForm } from '../composables/useRegisterForm';
+import { useRegisterForm } from '../composables/auth/useRegisterForm';
 import BaseButton from '../components/BaseButton.vue';
 import BaseInput from '../components/BaseInput.vue';
 import BaseCard from '../components/BaseCard.vue';
@@ -23,6 +23,9 @@ const {
   termsError,
   generalError,
   isLoading,
+  togglePasswordVisibility,
+  toggleConfirmPasswordVisibility,
+  setPasswordFocus,
   hasMinLength,
   hasUpperCase,
   hasNumber,
@@ -110,7 +113,7 @@ const {
           <!-- Password field -->
           <div class="space-y-1">
             <!-- Wrapper to track password field focus -->
-            <div @focusin="isPasswordFocused = true" @focusout="isPasswordFocused = false">
+            <div @focusin="setPasswordFocus(true)" @focusout="setPasswordFocus(false)">
               <BaseInput
                 v-model="password"
                 label="Password"
@@ -125,7 +128,7 @@ const {
                     type="button"
                     class="text-brand-secondary hover:text-brand-primary transition-colors"
                     :aria-label="showPassword ? 'Hide password' : 'Show password'"
-                    @click="showPassword = !showPassword"
+                    @click="togglePasswordVisibility"
                   >
                     <AuthIcon :name="showPassword ? 'eye-off' : 'eye'" :size="16" />
                   </button>
@@ -162,7 +165,7 @@ const {
                   type="button"
                   class="text-brand-secondary hover:text-brand-primary transition-colors"
                   :aria-label="showConfirmPassword ? 'Hide password' : 'Show password'"
-                  @click="showConfirmPassword = !showConfirmPassword"
+                  @click="toggleConfirmPasswordVisibility"
                 >
                   <AuthIcon :name="showConfirmPassword ? 'eye-off' : 'eye'" :size="16" />
                 </button>

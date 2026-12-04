@@ -42,6 +42,11 @@ defineProps<{
               </tr>
             </thead>
             <tbody class="divide-y divide-brand-border">
+              <tr v-if="stocks.length === 0">
+                <td colspan="4" class="py-4 text-center text-brand-secondary">
+                  No stocks to display.
+                </td>
+              </tr>
               <tr v-for="stock in stocks" :key="stock.id" class="hover:bg-brand-surface-hover">
                 <td
                   class="py-2 px-2 font-semibold text-brand-primary flex items-center gap-1.5 whitespace-nowrap"
@@ -93,6 +98,11 @@ defineProps<{
               </tr>
             </thead>
             <tbody class="divide-y divide-brand-border">
+              <tr v-if="crypto.length === 0">
+                <td colspan="4" class="py-4 text-center text-brand-secondary">
+                  No crypto assets to display.
+                </td>
+              </tr>
               <tr
                 v-for="cryptoItem in crypto"
                 :key="cryptoItem.id"

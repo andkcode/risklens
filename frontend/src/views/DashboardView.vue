@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDashboard } from '../composables/useDashboard';
+import { useDashboard } from '../composables/dashboard/useDashboard';
 import BaseButton from '../components/BaseButton.vue';
 import DashboardIcon from '../components/icons/DashboardIcons.vue';
 
@@ -18,7 +18,7 @@ const {
   isLoading,
   error,
   handleExportReport,
-  handleAddPosition,
+  handleManagePositions,
 } = useDashboard();
 </script>
 
@@ -36,7 +36,7 @@ const {
             </div>
             <h1 class="text-xl font-bold tracking-tight text-white mt-0.5">Dashboard</h1>
             <p class="text-xs text-brand-secondary mt-0.5">
-              Real-time portfolio health, market exposure, and historical risk intelligence.
+              Portfolio health, market exposure, and historical risk intelligence.
             </p>
           </div>
           <div class="flex items-center gap-3">
@@ -44,9 +44,9 @@ const {
               <DashboardIcon name="download" :size="14" class="mr-2" />
               <span>Export report</span>
             </BaseButton>
-            <BaseButton variant="primary" size="md" @click="handleAddPosition">
+            <BaseButton variant="primary" size="md" @click="handleManagePositions">
               <DashboardIcon name="plus" :size="14" class="mr-2" />
-              <span>Add position</span>
+              <span>Manage positions</span>
             </BaseButton>
           </div>
         </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { toRef } from 'vue';
+import { usePortfolioPositionsTable } from '../../composables/portfolio/usePortfolioPositionsTable';
 import type { PortfolioDetailData } from '../../types/portfolios';
 import BaseCard from '../BaseCard.vue';
 import BaseTable from '../BaseTable.vue';
@@ -8,25 +9,21 @@ import { getRiskBadgeClass } from '../../utils/riskStyle';
 
 const props = defineProps<{
   portfolio: PortfolioDetailData;
+  isSaving: boolean;
 }>();
 
-const searchQuery = ref('');
-
-const filteredPositions = computed(() => {
-  if (!props.portfolio?.positions) return [];
-  if (!searchQuery.value.trim()) return props.portfolio.positions;
-  const q = searchQuery.value.toLowerCase();
-  return props.portfolio.positions.filter(
-    (p) => p.name.toLowerCase().includes(q) || p.ticker.toLowerCase().includes(q),
-  );
-});
+const { searchQuery, filteredPositions } = usePortfolioPositionsTable(toRef(props, 'portfolio'));
+defineEmits<{
+  (event: 'edit', position: PortfolioDetailData['positions'][number]): void;
+  (event: 'delete', position: PortfolioDetailData['positions'][number]): void;
+}>();
 </script>
 
 <template>
   <BaseCard
     variant="standard"
     :title="`Comprehensive positions`"
-    :subtitle="`${portfolio.positions?.length || 0} active positions · Market values update in real time`"
+    :subtitle="`${portfolio.positions?.length || 0} positions · Market values and allocation`"
     class="my-6"
   >
     <!-- Header Actions (Search Input) -->
@@ -57,6 +54,7 @@ const filteredPositions = computed(() => {
         <th class="p-3">Allocation</th>
         <th class="p-3">Risk rating</th>
         <th class="p-3 text-right">P/L</th>
+        <th class="p-3 text-right">Actions</th>
       </template>
       <template #body>
         <tr
@@ -122,10 +120,30 @@ const filteredPositions = computed(() => {
           >
             {{ pos.profitLoss }}
           </td>
+          <td class="p-3 text-right whitespace-nowrap">
+            <button
+              class="mr-3 text-brand-accent hover:text-blue-300 disabled:opacity-50"
+              :disabled="isSaving"
+              @click="$emit('edit', pos)"
+            >
+              Edit
+            </button>
+            <button
+              class="text-rose-400 hover:text-rose-300 disabled:opacity-50"
+              :disabled="isSaving"
+              @click="$emit('delete', pos)"
+            >
+              Delete
+            </button>
+          </td>
         </tr>
         <tr v-if="filteredPositions.length === 0">
-          <td colspan="8" class="py-8 text-center text-brand-secondary text-xs">
-            No matching positions found.
+          <td colspan="9" class="py-8 text-center text-brand-secondary text-xs">
+            {{
+              portfolio.positions.length
+                ? 'No matching positions found.'
+                : 'No positions yet. Add your first position below.'
+            }}
           </td>
         </tr>
       </template>
@@ -141,9 +159,11 @@ const filteredPositions = computed(() => {
       </div>
       <div>
         Unrealized profit:
-        <span class="font-mono font-semibold text-emerald-400">{{
-          portfolio.unrealizedProfit
-        }}</span>
+        <span
+          class="font-mono font-semibold"
+          :class="portfolio.unrealizedProfit.startsWith('+') ? 'text-emerald-400' : 'text-rose-400'"
+          >{{ portfolio.unrealizedProfit }}</span
+        >
       </div>
     </div>
   </BaseCard>

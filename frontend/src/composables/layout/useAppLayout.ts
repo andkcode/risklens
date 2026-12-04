@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { useAuthStore } from '../stores/auth';
+import { useAuthStore } from '../../stores/auth';
 
 export function useAppLayout() {
   const auth = useAuthStore();
@@ -9,6 +9,11 @@ export function useAppLayout() {
 
   const isMobileMenuOpen = ref(false);
   const searchQuery = ref('');
+  const userDisplayName = computed(() => auth.user?.fullName || 'User');
+  const userInitials = computed(() =>
+    auth.user?.fullName ? auth.user.fullName.slice(0, 2).toUpperCase() : 'Us',
+  );
+  const userEmail = computed(() => auth.user?.email || 'no data');
 
   // Check if current route requires full-width layout (e.g., portfolios master-detail view)
   const isFullWidth = computed(() => {
@@ -33,6 +38,9 @@ export function useAppLayout() {
     isFullWidth,
     isMobileMenuOpen,
     searchQuery,
+    userDisplayName,
+    userInitials,
+    userEmail,
     toggleMobileMenu,
     closeMobileMenu,
     handleLogout,
