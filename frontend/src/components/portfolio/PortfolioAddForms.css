@@ -1,0 +1,101 @@
+.portfolio-add-forms-grid > .base-card > div:last-child {
+  padding: 1.25rem;
+}
+
+.portfolio-add-forms-grid .portfolio-add-form-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .portfolio-add-forms-grid .portfolio-add-form-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-add-forms-grid .portfolio-add-form-icon svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .portfolio-add-forms-grid {
+    gap: 0.75rem;
+  }
+
+  .portfolio-add-forms-grid > .base-card > div:last-child {
+    padding: 0.75rem;
+  }
+
+  .portfolio-add-forms-grid h3 {
+    font-size: 0.8125rem;
+  }
+
+  .portfolio-add-forms-grid > .base-card > div:last-child > div:first-child {
+    margin-bottom: 0.75rem;
+  }
+
+  .portfolio-add-forms-grid > .base-card > div:last-child > div:first-child p,
+  .portfolio-add-forms-grid label {
+    font-size: 0.625rem;
+  }
+
+  .portfolio-add-forms-grid > .base-card > div:last-child > div:nth-child(2) {
+    gap: 0.75rem;
+  }
+
+  .portfolio-add-forms-grid > .base-card > div:last-child > div:last-child {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  .portfolio-add-forms-grid > .base-card > div:last-child > div:last-child button {
+    min-height: 2.5rem;
+    padding-inline: 0.625rem;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-details-screen .portfolio-add-forms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.portfolio-add-forms-grid .portfolio-add-form-control .base-input-shell,
+.portfolio-add-forms-grid .portfolio-add-form-control .base-date-picker-control,
+.portfolio-add-forms-grid .portfolio-add-form-control .base-select-control {
+  box-sizing: border-box;
+  height: 2.5rem;
+  min-height: 2.5rem;
+}
+
+.portfolio-add-forms-grid .portfolio-add-form-control .base-input-shell {
+  padding-block: 0.375rem;
+}
+
+.portfolio-add-forms-grid .portfolio-add-form-control .base-input-shell-number {
+  padding-block: 0;
+}
+
+.portfolio-add-forms-grid .base-input-number-controls {
+  gap: 0;
+}
+
+@media (max-width: 639px) {
+  .portfolio-add-forms-grid .base-input-shell {
+    padding-inline: 0.5rem;
+  }
+
+  .portfolio-add-forms-grid .base-input-control {
+    font-size: 0.6875rem;
+  }
+
+  .portfolio-add-forms-grid .base-input-number-stepper svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}

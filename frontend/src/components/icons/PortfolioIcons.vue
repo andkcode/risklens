@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  name: 'export' | 'analysis' | 'search' | 'stock' | 'crypto' | 'plus';
+  name: 'export' | 'analysis' | 'search' | 'stock' | 'crypto' | 'plus' | 'warning';
   class?: string;
 }>();
 </script>
@@ -62,6 +62,14 @@ defineProps<{
       stroke-linejoin="round"
       stroke-width="2.5"
       d="M12 4v16m8-8H4"
+    />
+
+    <!-- Warning Icon -->
+    <path
+      v-else-if="name === 'warning'"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M12 9v4m0 4h.01M10.3 3.9 1.8 18.6A1.6 1.6 0 0 0 3.2 21h17.6a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a2 2 0 0 0-3.4 0Z"
     />
   </svg>
 </template>

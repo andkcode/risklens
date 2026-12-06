@@ -1,0 +1,50 @@
+.metric-card {
+  --metric-index: 0;
+  animation: metric-card-enter 420ms var(--app-easing-standard) both;
+  animation-delay: calc(var(--metric-index, 0) * 100ms);
+}
+
+.metric-gauge {
+  --risk-offset: 100;
+  animation: metric-gauge-fill 700ms var(--app-easing-standard) both;
+  animation-delay: 380ms;
+}
+
+.metric-line {
+  --line-length: 1;
+  stroke-dasharray: var(--line-length);
+  stroke-dashoffset: var(--line-length);
+  animation: metric-line-draw 900ms var(--app-easing-standard) forwards;
+  animation-delay: 260ms;
+}
+
+.metric-line-point {
+  cursor: crosshair;
+}
+
+.metric-line-point:hover,
+.metric-line-point:focus-visible {
+  stroke: var(--color-focus);
+}
+
+.metric-line-tooltip rect {
+  fill: rgb(0 0 0 / 80%);
+  stroke: none;
+  rx: 6px;
+}
+
+.metric-line-tooltip text {
+  fill: var(--color-on-primary);
+  font-family: var(--app-font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-bar {
+  --bar-index: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: metric-bar-rise 480ms var(--app-easing-standard) both;
+  animation-delay: calc(300ms + var(--bar-index, 0) * 45ms);
+}

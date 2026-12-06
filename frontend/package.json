@@ -11,7 +11,12 @@
     "format:check": "prettier --check src",
     "typecheck": "vue-tsc --noEmit",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audit:responsive": "node src/tools/responsive-audit.mjs --phase spotcheck --cdp http://127.0.0.1:9222 --base-url http://127.0.0.1:5173",
+    "audit:zoom": "node src/tools/responsive-audit.mjs --phase zoom --viewport 640x900,320x568 --cdp http://127.0.0.1:9222 --base-url http://127.0.0.1:5173",
+    "audit:text": "node src/tools/responsive-audit.mjs --phase zoom --viewport 320x568 --root-font-scale 200 --cdp http://127.0.0.1:9222 --base-url http://127.0.0.1:5173",
+    "audit:text400": "node src/tools/responsive-audit.mjs --phase zoom --viewport 320x568 --root-font-scale 400 --cdp http://127.0.0.1:9222 --base-url http://127.0.0.1:5173",
+    "audit:continuous": "node src/tools/continuous-resize.mjs http://127.0.0.1:9222 http://127.0.0.1:5173"
   },
 
   "dependencies": {

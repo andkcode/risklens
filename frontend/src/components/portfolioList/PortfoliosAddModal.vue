@@ -4,6 +4,7 @@ import { usePortfolioAddModal } from '../../composables/portfolio/usePortfolioAd
 import type { PortfolioCreationFormData } from '../../types/portfolios';
 import BaseButton from '../BaseButton.vue';
 import BaseCard from '../BaseCard.vue';
+import BaseInput from '../BaseInput.vue';
 
 const props = defineProps<{
   isOpen: boolean;
@@ -30,52 +31,59 @@ watch(
 <template>
   <div
     v-if="isOpen"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-overlay backdrop-blur-sm p-4"
   >
     <BaseCard
+      id="create-portfolio-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="create-portfolio-title"
       variant="standard"
-      class="w-full max-w-md p-6 bg-[#0c1014] border-[#222c38] shadow-2xl space-y-4"
+      class="portfolio-create-modal w-full max-w-md space-y-4"
     >
-      <h3 class="text-base font-bold text-[#f0f3f6]">Create New Portfolio</h3>
-      <p class="text-xs text-[#717d8a]">Enter the details for the new investment portfolio pool.</p>
+      <h3 id="create-portfolio-title" class="text-base font-bold text-brand-primary">
+        Create New Portfolio
+      </h3>
+      <p class="text-xs text-brand-secondary">
+        Enter the details for the new investment portfolio pool.
+      </p>
 
       <div class="space-y-3">
         <div>
           <label
             for="portfolio-name"
-            class="mb-1 block text-[10px] font-semibold uppercase text-[#717d8a]"
+            class="mb-1 block text-[10px] font-semibold uppercase text-brand-secondary"
           >
             Portfolio name
           </label>
-          <input
+          <BaseInput
             id="portfolio-name"
             v-model="newName"
             type="text"
-            maxlength="100"
+            :max-length="100"
             required
             placeholder="e.g. Global Tech Growth"
-            class="w-full bg-[#131922] border border-[#222c38] rounded-lg px-3 py-2 text-xs text-[#f0f3f6] focus:outline-none"
           />
         </div>
         <div>
           <label
             for="portfolio-ticker"
-            class="mb-1 block text-[10px] font-semibold uppercase text-[#717d8a]"
+            class="mb-1 block text-[10px] font-semibold uppercase text-brand-secondary"
           >
             Portfolio ticker
           </label>
-          <input
+          <BaseInput
             id="portfolio-ticker"
             v-model="ticker"
             type="text"
-            maxlength="5"
+            :max-length="5"
             required
             placeholder="e.g. GTF"
-            autocomplete="off"
-            class="w-full rounded-lg border border-[#222c38] bg-[#131922] px-3 py-2 text-xs uppercase text-[#f0f3f6] focus:border-brand-accent focus:outline-none"
+            auto-complete="off"
+            input-class="uppercase"
           />
         </div>
-        <p v-if="validationError" class="text-xs text-rose-400" role="alert">
+        <p v-if="validationError" class="text-xs text-market-danger" role="alert">
           {{ validationError }}
         </p>
       </div>
@@ -89,3 +97,5 @@ watch(
     </BaseCard>
   </div>
 </template>
+
+<style src="./PortfoliosAddModal.css"></style>

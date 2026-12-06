@@ -24,8 +24,20 @@ export function usePortfolioDetails() {
     error: errorMessage,
   } = storeToRefs(store);
 
-  const stockForm = ref<StockFormModel>({ ticker: '', quantity: '', price: '', date: '' });
-  const cryptoForm = ref<CryptoFormModel>({ search: '', quantity: '', price: '', network: '' });
+  const stockForm = ref<StockFormModel>({
+    ticker: '',
+    name: '',
+    quantity: '',
+    price: '',
+    date: '',
+  });
+  const cryptoForm = ref<CryptoFormModel>({
+    search: '',
+    name: '',
+    quantity: '',
+    price: '',
+    network: '',
+  });
   const actionError = ref<string | null>(null);
   const isExporting = ref(false);
   const editingPositionId = ref<string | null>(null);
@@ -71,12 +83,18 @@ export function usePortfolioDetails() {
     priceInput: string | number,
     date?: string,
     network?: string,
+    nameInput?: string,
   ) => {
     const ticker = tickerInput.trim().toUpperCase();
     const quantity = Number(quantityInput);
     const price = Number(priceInput);
+    const name = nameInput?.trim();
     if (!/^[A-Z]{1,5}$/.test(ticker)) {
       actionError.value = 'Asset symbol must contain 1 to 5 letters.';
+      return;
+    }
+    if (!name) {
+      actionError.value = `${assetType === 'stock' ? 'Stock' : 'Cryptocurrency'} name is required.`;
       return;
     }
     if (!Number.isFinite(quantity) || quantity < 0.00000001) {
@@ -88,21 +106,37 @@ export function usePortfolioDetails() {
       return;
     }
 
-    const saved = await savePosition({ assetType, ticker, quantity, price, date, network });
+    const saved = await savePosition({ assetType, ticker, name, quantity, price, date, network });
     if (!saved) return;
     actionError.value = null;
     if (assetType === 'stock') {
-      stockForm.value = { ticker: '', quantity: '', price: '', date: '' };
+      stockForm.value = { ticker: '', name: '', quantity: '', price: '', date: '' };
     } else {
-      cryptoForm.value = { search: '', quantity: '', price: '', network: '' };
+      cryptoForm.value = { search: '', name: '', quantity: '', price: '', network: '' };
     }
   };
 
   const handleAddStock = (form: StockFormModel = stockForm.value) =>
-    submitPosition('stock', form.ticker, form.quantity, form.price, form.date);
+    submitPosition(
+      'stock',
+      form.ticker,
+      form.quantity,
+      form.price,
+      form.date,
+      undefined,
+      form.name,
+    );
 
   const handleAddCrypto = (form: CryptoFormModel = cryptoForm.value) =>
-    submitPosition('crypto', form.search, form.quantity, form.price, undefined, form.network);
+    submitPosition(
+      'crypto',
+      form.search,
+      form.quantity,
+      form.price,
+      undefined,
+      form.network,
+      form.name,
+    );
 
   const handleEditPosition = (position: PortfolioPosition) => {
     editingPositionId.value = position.id;
@@ -111,6 +145,7 @@ export function usePortfolioDetails() {
     if (position.assetType === 'crypto') {
       cryptoForm.value = {
         search: position.ticker,
+        name: position.name,
         quantity: position.quantity,
         price,
         network: position.status.split(' - ')[0],
@@ -119,6 +154,7 @@ export function usePortfolioDetails() {
     }
     stockForm.value = {
       ticker: position.ticker,
+      name: position.name,
       quantity: position.quantity,
       price,
       date: position.purchaseDate || '',
@@ -132,14 +168,15 @@ export function usePortfolioDetails() {
     actionError.value = null;
   };
 
-  const handleDeletePosition = async (position: PortfolioPosition) => {
-    if (!window.confirm(`Delete ${position.ticker} from this portfolio?`)) return;
+  const handleDeletePosition = async (position: PortfolioPosition): Promise<boolean> => {
     try {
       await store.deletePosition(position.id);
       actionError.value = null;
       if (editingPositionId.value === position.id) cancelEditPosition();
+      return true;
     } catch (error: unknown) {
       actionError.value = getApiErrorMessage(error, 'Failed to delete portfolio position.');
+      return false;
     }
   };
 

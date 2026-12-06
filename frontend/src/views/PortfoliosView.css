@@ -1,0 +1,22 @@
+.portfolio-list-open .portfolio-list-item-enter {
+  animation: metric-card-enter 360ms var(--app-easing-standard) both;
+  animation-delay: calc(var(--portfolio-item-index, 0) * 55ms);
+}
+
+@media (hover: none) {
+  .portfolio-item-action {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-sidebar-pagination {
+    font-size: 0.875rem;
+  }
+
+  .portfolio-sidebar-pagination .portfolio-sidebar-pagination-button {
+    min-height: 2.25rem;
+    padding-inline: 0.75rem;
+    font-size: 0.75rem;
+  }
+}

@@ -17,7 +17,9 @@ export const usePortfoliosStore = defineStore('portfolios', () => {
     isLoadingDetails.value = true;
     error.value = null;
     selectedId.value = id;
-    currentPortfolio.value = null;
+    if (String(currentPortfolio.value?.id ?? '') !== String(id)) {
+      currentPortfolio.value = null;
+    }
 
     try {
       currentPortfolio.value = await portfolioService.getPortfolioById(id);

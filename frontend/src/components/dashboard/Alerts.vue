@@ -18,26 +18,33 @@ defineProps<{
   >
     <template #header-actions>
       <span
-        class="size-5 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold grid place-items-center"
+        class="size-5 rounded-full bg-market-danger/10 text-market-danger text-[10px] font-bold grid place-items-center"
       >
         {{ alerts.length }}
       </span>
     </template>
 
-    <div v-if="alerts.length" class="space-y-3">
+    <div
+      v-if="alerts.length"
+      class="alerts-list space-y-3"
+      role="region"
+      aria-label="Recent risk alerts"
+      tabindex="0"
+    >
       <div
-        v-for="alert in alerts"
+        v-for="(alert, index) in alerts"
         :key="alert.id"
-        class="p-3 bg-[#0c1014] border border-brand-border rounded-lg space-y-1"
+        class="dashboard-item-enter p-3 bg-brand-surface border border-brand-border rounded-lg space-y-2"
+        :style="{ '--dashboard-item-index': Math.min(index, 8) }"
       >
-        <div class="flex items-center">
-          <span class="text-xs font-semibold text-white flex items-center gap-2">
+        <div class="flex items-start justify-between gap-3">
+          <span class="min-w-0 text-xs font-semibold text-white flex items-center gap-2">
             <span class="size-2 rounded-full" :class="getRiskDotClass(alert.severity)"></span>
             {{ alert.title }}
           </span>
-          <span class="text-[9px] text-brand-muted-2">{{ alert.timeAgo }}</span>
+          <span class="shrink-0 text-[9px] text-brand-muted-2">{{ alert.timeAgo }}</span>
         </div>
-        <p class="text-[11px] text-brand-secondary pl-4">{{ alert.description }}</p>
+        <p class="pl-4 text-[11px] leading-relaxed text-brand-secondary">{{ alert.description }}</p>
       </div>
     </div>
     <p v-else class="py-8 text-center text-xs text-brand-secondary">No risk alerts to display.</p>
@@ -49,3 +56,5 @@ defineProps<{
     </div>
   </BaseCard>
 </template>
+
+<style src="./Alerts.css"></style>

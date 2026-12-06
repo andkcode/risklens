@@ -8,7 +8,7 @@ const { toasts, getToastClass, removeToast } = useToastContainer();
 <template>
   <aside
     aria-label="Notifications"
-    class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full px-4 pointer-events-none"
+    class="toast-container fixed z-50 flex flex-col gap-3 pointer-events-none"
   >
     <transition-group
       enter-active-class="transform transition duration-300 ease-out"
@@ -48,3 +48,5 @@ const { toasts, getToastClass, removeToast } = useToastContainer();
     </transition-group>
   </aside>
 </template>
+
+<style src="./ToastContainer.css"></style>
