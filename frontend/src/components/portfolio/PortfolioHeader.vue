@@ -23,10 +23,14 @@ defineEmits<{
     class="portfolio-details-header flex min-w-0 flex-col gap-3 border-b border-brand-border pb-4 sm:gap-4 sm:pb-5"
   >
     <div class="min-w-0">
-      <div class="portfolio-header-breadcrumb text-[11px] font-semibold text-brand-accent tracking-[0.08em] uppercase mb-1">
+      <div
+        class="portfolio-header-breadcrumb text-[11px] font-semibold text-brand-accent tracking-[0.08em] uppercase mb-1"
+      >
         Portfolios / {{ portfolio.code || 'PORTFOLIO' }}
       </div>
-      <h1 class="portfolio-header-title break-words text-xl font-bold text-white tracking-tight sm:text-2xl">
+      <h1
+        class="portfolio-header-title break-words text-xl font-bold text-white tracking-tight sm:text-2xl"
+      >
         {{ portfolioName }}
       </h1>
       <p class="portfolio-header-description mt-1 break-words text-xs text-brand-secondary">

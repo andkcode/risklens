@@ -25,9 +25,13 @@ defineProps<{
     </template>
 
     <!-- Mobile cards -->
-    <div class="watchlist-mobile-view flex flex-col space-y-3 xl:hidden min-[768px]:max-[1024px]:hidden">
+    <div
+      class="watchlist-mobile-view flex flex-col space-y-3 xl:hidden min-[768px]:max-[1024px]:hidden"
+    >
       <div>
-        <div class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-brand-secondary">
+        <div
+          class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-brand-secondary"
+        >
           <span>Stocks</span>
           <span class="shrink-0 whitespace-nowrap">{{ stocks.length }} monitored</span>
         </div>
@@ -58,14 +62,13 @@ defineProps<{
             <dl class="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-3 text-xs">
               <div class="min-w-0">
                 <dt class="text-brand-muted-2">Price</dt>
-                <dd class="mt-1 whitespace-nowrap font-medium text-brand-secondary">{{ stock.price }}</dd>
+                <dd class="mt-1 whitespace-nowrap font-medium text-brand-secondary">
+                  {{ stock.price }}
+                </dd>
               </div>
               <div class="min-w-0 text-right">
                 <dt class="text-brand-muted-2">24h</dt>
-                <dd
-                  class="mt-1 font-medium"
-                  :class="getTrendColorClass(stock.change24h)"
-                >
+                <dd class="mt-1 font-medium" :class="getTrendColorClass(stock.change24h)">
                   {{ stock.change24h }}
                 </dd>
               </div>
@@ -76,7 +79,9 @@ defineProps<{
       </div>
 
       <div>
-        <div class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-brand-secondary">
+        <div
+          class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-brand-secondary"
+        >
           <span>Crypto assets</span>
           <span class="shrink-0 whitespace-nowrap">{{ crypto.length }} monitored</span>
         </div>
@@ -113,10 +118,7 @@ defineProps<{
               </div>
               <div class="min-w-0 text-right">
                 <dt class="text-brand-muted-2">24h</dt>
-                <dd
-                  class="mt-1 font-medium"
-                  :class="getTrendColorClass(cryptoItem.change24h)"
-                >
+                <dd class="mt-1 font-medium" :class="getTrendColorClass(cryptoItem.change24h)">
                   {{ cryptoItem.change24h }}
                 </dd>
               </div>
@@ -130,7 +132,9 @@ defineProps<{
     </div>
 
     <!-- Desktop tables -->
-    <div class="watchlist-table-view hidden flex-col space-y-3 xl:flex min-[768px]:max-[1024px]:flex">
+    <div
+      class="watchlist-table-view hidden flex-col space-y-3 xl:flex min-[768px]:max-[1024px]:flex"
+    >
       <!-- Stocks Table -->
       <div>
         <div class="text-[10px] font-semibold text-brand-secondary mb-2 flex justify-between">

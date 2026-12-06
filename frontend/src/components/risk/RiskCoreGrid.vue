@@ -106,7 +106,7 @@ onBeforeUnmount(() => heatmapObserver?.disconnect());
         class="risk-module-item-enter risk-dial flex items-center justify-center pt-4 pb-2 relative"
         style="--risk-item-delay: 100ms"
       >
-          <svg viewBox="0 0 100 60" class="risk-dial-chart w-full max-w-40">
+        <svg viewBox="0 0 100 60" class="risk-dial-chart w-full max-w-40">
           <path
             d="M12 52 A38 38 0 0 1 88 52"
             stroke="var(--color-border-strong)"
@@ -171,7 +171,9 @@ onBeforeUnmount(() => heatmapObserver?.disconnect());
         <small class="text-[10px] text-brand-secondary">95% CONF. · 1 DAY</small>
       </div>
       <div class="risk-module-item-enter my-2" style="--risk-item-delay: 100ms">
-        <strong class="risk-metric-value text-2xl font-bold text-white font-mono">{{ metrics.varAmount }}</strong>
+        <strong class="risk-metric-value text-2xl font-bold text-white font-mono">{{
+          metrics.varAmount
+        }}</strong>
         <div class="var-rate flex items-center gap-2 mt-1 flex-wrap">
           <span class="text-xs font-semibold" :class="getTrendColorClass('-loss')">
             {{ metrics.varPercentage }}
@@ -211,7 +213,9 @@ onBeforeUnmount(() => heatmapObserver?.disconnect());
           <span class="size-2 rounded-full shrink-0" :class="getRiskDotClass('Medium')"></span>
           <span>{{ metrics.stressCrashPercent }} Market Crash</span>
         </div>
-        <strong class="risk-metric-value text-2xl font-bold text-white font-mono">{{ metrics.stressAmount }}</strong>
+        <strong class="risk-metric-value text-2xl font-bold text-white font-mono">{{
+          metrics.stressAmount
+        }}</strong>
         <div
           class="scenario-stats flex items-center justify-between text-[11px] text-brand-secondary mt-1"
         >

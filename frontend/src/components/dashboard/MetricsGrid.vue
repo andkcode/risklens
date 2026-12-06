@@ -123,7 +123,10 @@ function handleChartPointerup(event: PointerEvent, metricIndex: number, pointCou
         </div>
 
         <!-- Risk Score Card Layout (Added justify-between for proper spacing) -->
-        <div v-if="metric.riskLevel" class="metric-risk-layout mt-3 flex items-center justify-between">
+        <div
+          v-if="metric.riskLevel"
+          class="metric-risk-layout mt-3 flex items-center justify-between"
+        >
           <div>
             <div class="metric-risk-label text-[11px] font-medium text-white">Risk evaluation</div>
             <div class="text-[9px] text-brand-secondary mt-0.5">Score out of 100</div>
@@ -157,7 +160,9 @@ function handleChartPointerup(event: PointerEvent, metricIndex: number, pointCou
 
         <!-- Standard Metric Value and Change Layout (For other cards) -->
         <div v-else class="mt-2 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span class="metric-value min-w-0 text-2xl font-bold text-white break-words">{{ metric.value }}</span>
+          <span class="metric-value min-w-0 text-2xl font-bold text-white break-words">{{
+            metric.value
+          }}</span>
 
           <!-- Dynamic trend color based on utility function -->
           <span
@@ -174,7 +179,10 @@ function handleChartPointerup(event: PointerEvent, metricIndex: number, pointCou
       </div>
 
       <!-- Dynamic Line & Bar Charts Rendered from Mocks -->
-      <div v-if="metric.chartData && metric.chartData.length > 0" class="metric-chart-container pt-2">
+      <div
+        v-if="metric.chartData && metric.chartData.length > 0"
+        class="metric-chart-container pt-2"
+      >
         <!-- Line Chart (Overall portfolio value & Max drawdown) -->
         <svg
           v-if="metric.chartType === 'line'"
@@ -241,7 +249,10 @@ function handleChartPointerup(event: PointerEvent, metricIndex: number, pointCou
         </svg>
 
         <!-- Bar Chart (Annualized volatility) -->
-        <div v-else-if="metric.chartType === 'bars'" class="metric-chart-bars flex items-end gap-1 h-10 w-full pt-2">
+        <div
+          v-else-if="metric.chartType === 'bars'"
+          class="metric-chart-bars flex items-end gap-1 h-10 w-full pt-2"
+        >
           <div
             v-for="(val, vIdx) in metric.chartData"
             :key="vIdx"

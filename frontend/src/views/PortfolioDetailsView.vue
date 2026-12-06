@@ -130,7 +130,6 @@ async function confirmDeletePosition() {
         @confirm="confirmDeletePosition"
       />
     </template>
-
   </div>
 </template>
 

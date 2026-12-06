@@ -107,7 +107,6 @@ const { inputMessage, handleSend } = useRiskAssistantChat((text) => emit('send',
               <RiskIcons name="send" :size="18" />
             </BaseButton>
           </template>
-
         </BaseInput>
       </div>
     </div>

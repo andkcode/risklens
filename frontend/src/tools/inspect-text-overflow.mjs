@@ -3,7 +3,9 @@ const baseUrl = process.argv[3] || 'http://127.0.0.1:5173';
 const pageName = process.argv[4] || 'login';
 
 const target = await (
-  await fetch(`${cdpUrl}/json/new?${encodeURIComponent(`${baseUrl}/${pageName}`)}`, { method: 'PUT' })
+  await fetch(`${cdpUrl}/json/new?${encodeURIComponent(`${baseUrl}/${pageName}`)}`, {
+    method: 'PUT',
+  })
 ).json();
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => {

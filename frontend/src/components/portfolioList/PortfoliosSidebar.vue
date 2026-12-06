@@ -179,11 +179,15 @@ defineEmits<{
         </div>
       </div>
 
-      <div class="mt-auto flex items-center justify-between gap-2 rounded-lg border border-brand-border bg-brand-surface px-2.5 py-2 shadow-lg">
+      <div
+        class="mt-auto flex items-center justify-between gap-2 rounded-lg border border-brand-border bg-brand-surface px-2.5 py-2 shadow-lg"
+      >
         <span class="flex shrink-0 items-center gap-1 text-[9px] text-market-success font-semibold">
           <span aria-hidden="true">↗</span>{{ combinedChange }}
         </span>
-        <span class="min-w-0 truncate text-sm font-bold text-brand-primary font-mono tabular-nums tracking-tight">
+        <span
+          class="min-w-0 truncate text-sm font-bold text-brand-primary font-mono tabular-nums tracking-tight"
+        >
           {{ combinedValue }}
         </span>
       </div>

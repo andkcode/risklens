@@ -53,7 +53,9 @@ const route = useRoute();
           class="group flex min-w-0 items-center gap-2 max-[425px]:gap-1.5"
           aria-label="Risk Lens"
         >
-          <span class="grid size-8 shrink-0 place-items-center rounded-sm bg-brand-action text-white max-[425px]:size-7">
+          <span
+            class="grid size-8 shrink-0 place-items-center rounded-sm bg-brand-action text-white max-[425px]:size-7"
+          >
             <Icon name="logo" :size="18" class="max-[425px]:size-4" />
           </span>
           <span
@@ -74,10 +76,8 @@ const route = useRoute();
           <template #prefix>
             <Icon name="search" :size="15" class="text-brand-secondary mr-2 shrink-0" />
           </template>
-
         </BaseInput>
       </div>
-
     </header>
 
     <!-- Mobile Sidebar Backdrop -->
@@ -91,9 +91,7 @@ const route = useRoute();
     <aside
       class="app-sidebar fixed bottom-0 z-40 w-64 border-r border-brand-border bg-brand-sidebar flex flex-col justify-between transition-transform duration-300 min-[1440px]:translate-x-0"
       :class="
-        isMobileMenuOpen
-          ? 'left-0 translate-x-0'
-          : '-left-64 -translate-x-full min-[1440px]:left-0'
+        isMobileMenuOpen ? 'left-0 translate-x-0' : '-left-64 -translate-x-full min-[1440px]:left-0'
       "
     >
       <nav class="p-3 space-y-2 overflow-y-auto" @click="closeMobileMenu">
@@ -139,7 +137,6 @@ const route = useRoute();
           <Icon name="reports" :size="16" />
           <span>Reports</span>
         </RouterLink>
-
       </nav>
 
       <div class="p-3 border-t border-brand-border space-y-2 bg-brand-sidebar">
@@ -163,7 +160,9 @@ const route = useRoute();
           <span>Notifications</span>
         </button>
 
-        <div class="flex min-h-11 items-center gap-3 rounded-lg border border-brand-border bg-brand-surface px-3 py-2">
+        <div
+          class="flex min-h-11 items-center gap-3 rounded-lg border border-brand-border bg-brand-surface px-3 py-2"
+        >
           <span
             class="grid size-9 shrink-0 place-items-center rounded-lg border border-brand-border-light bg-brand-surface-hover text-xs font-bold"
           >

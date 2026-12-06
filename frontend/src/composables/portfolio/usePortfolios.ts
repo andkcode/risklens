@@ -9,7 +9,11 @@ export function usePortfolios() {
   const router = useRouter();
   const route = useRoute();
   const store = usePortfoliosListStore();
-  const { selectPortfolio, clearSelectedPortfolio, close: closePortfolioSidebar } = usePortfolioSidebar();
+  const {
+    selectPortfolio,
+    clearSelectedPortfolio,
+    close: closePortfolioSidebar,
+  } = usePortfolioSidebar();
 
   const {
     portfolios,

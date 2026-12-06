@@ -27,7 +27,9 @@ const {
     <!-- Main Content Area -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Dashboard Body -->
-      <main class="dashboard-screen flex-1 px-0 py-2 space-y-4 overflow-y-auto sm:space-y-6 sm:p-6 min-[768px]:max-[1024px]:space-y-4 min-[768px]:max-[1024px]:px-3">
+      <main
+        class="dashboard-screen flex-1 px-0 py-2 space-y-4 overflow-y-auto sm:space-y-6 sm:p-6 min-[768px]:max-[1024px]:space-y-4 min-[768px]:max-[1024px]:px-3"
+      >
         <!-- Title & Action Buttons -->
         <div
           class="dashboard-page-header dashboard-content-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-[425px]:px-4"
@@ -55,7 +57,10 @@ const {
                 :size="14"
                 class="dashboard-header-action-icon mr-2 max-[425px]:mr-0 min-[640px]:max-[900px]:mr-0"
               />
-              <span class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden">Export report</span>
+              <span
+                class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden"
+                >Export report</span
+              >
             </BaseButton>
             <BaseButton
               variant="primary"
@@ -69,7 +74,10 @@ const {
                 :size="14"
                 class="dashboard-header-action-icon mr-2 max-[425px]:mr-0 min-[640px]:max-[900px]:mr-0"
               />
-              <span class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden">Manage positions</span>
+              <span
+                class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden"
+                >Manage positions</span
+              >
             </BaseButton>
           </div>
         </div>
@@ -95,8 +103,13 @@ const {
           <DashboardMetricsGrid :metrics="metrics" />
 
           <!-- 2. Watchlist, Portfolio Allocation & Alerts Row -->
-          <div class="dashboard-modules-row grid grid-cols-1 gap-6 xl:grid-cols-12 min-[768px]:max-[1024px]:gap-3">
-            <div class="dashboard-full-width-card dashboard-content-enter" style="--dashboard-enter-delay: 420ms">
+          <div
+            class="dashboard-modules-row grid grid-cols-1 gap-6 xl:grid-cols-12 min-[768px]:max-[1024px]:gap-3"
+          >
+            <div
+              class="dashboard-full-width-card dashboard-content-enter"
+              style="--dashboard-enter-delay: 420ms"
+            >
               <DashboardWatchlist :stocks="watchlist.stocks" :crypto="watchlist.crypto" />
             </div>
             <DashboardPortfolioAllocation
@@ -112,11 +125,13 @@ const {
           </div>
 
           <!-- 3. Analysis History Log -->
-          <div class="dashboard-full-width-card dashboard-content-enter" style="--dashboard-enter-delay: 720ms">
+          <div
+            class="dashboard-full-width-card dashboard-content-enter"
+            style="--dashboard-enter-delay: 720ms"
+          >
             <DashboardHistoryLog :history="history" />
           </div>
         </template>
-
       </main>
     </div>
   </div>

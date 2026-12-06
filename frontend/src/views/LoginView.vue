@@ -37,7 +37,9 @@ const {
     </header>
 
     <!-- 2. MAIN CONTENT -->
-    <main class="auth-main relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+    <main
+      class="auth-main relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8"
+    >
       <BaseCard variant="auth" class="auth-panel w-full">
         <!-- Card header -->
         <div class="auth-intro mb-6 text-center">
@@ -77,7 +79,6 @@ const {
               <template #prefix>
                 <AuthIcon name="mail" :size="16" class="text-brand-secondary mr-2.5 shrink-0" />
               </template>
-
             </BaseInput>
           </div>
 

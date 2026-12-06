@@ -63,8 +63,6 @@ function formatCompactProfitLoss(value: string): string {
       </div>
     </template>
 
-
-
     <!-- BaseTable Component -->
     <BaseTable class="portfolio-table-desktop portfolio-positions-table">
       <template #header>
@@ -100,7 +98,9 @@ function formatCompactProfitLoss(value: string): string {
               </span>
               <span class="min-w-0">
                 <strong class="block truncate text-white">{{ pos.ticker }}</strong>
-                <small class="block whitespace-normal break-words text-[10px] leading-snug text-brand-secondary">
+                <small
+                  class="block whitespace-normal break-words text-[10px] leading-snug text-brand-secondary"
+                >
                   {{ pos.name }} · {{ pos.assetType === 'crypto' ? 'Crypto' : 'Stock' }}
                 </small>
               </span>
@@ -119,7 +119,9 @@ function formatCompactProfitLoss(value: string): string {
           <!-- Allocation Progress Bar -->
           <td class="p-3">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="min-w-[3.5rem] shrink-0 whitespace-nowrap font-mono text-[11px] text-white">
+              <span
+                class="min-w-[3.5rem] shrink-0 whitespace-nowrap font-mono text-[11px] text-white"
+              >
                 {{ formatPercentage(pos.allocationPercent) }}%
               </span>
               <div class="h-1.5 min-w-[3rem] flex-1 overflow-hidden rounded-full bg-brand-border">
@@ -151,24 +153,24 @@ function formatCompactProfitLoss(value: string): string {
           </td>
           <td class="p-3 text-right whitespace-nowrap">
             <div class="inline-flex gap-2">
-            <button
-              type="button"
-              class="inline-flex min-h-8 items-center justify-center rounded-md border border-brand-border bg-brand-surface-raised px-2.5 text-[11px] font-medium text-brand-accent transition-colors hover:border-brand-accent hover:bg-brand-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-50"
-              :aria-label="`Edit ${pos.name}`"
-              :disabled="isSaving"
-              @click="$emit('edit', pos)"
-            >
-              Edit
-            </button>
-            <button
-              type="button"
-              class="inline-flex min-h-8 items-center justify-center rounded-md border border-market-danger/30 bg-market-danger/10 px-2.5 text-[11px] font-medium text-market-danger transition-colors hover:border-market-danger hover:bg-market-danger/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-market-danger disabled:cursor-not-allowed disabled:opacity-50"
-              :aria-label="`Delete ${pos.name}`"
-              :disabled="isSaving"
-              @click="$emit('delete', pos)"
-            >
-              Delete
-            </button>
+              <button
+                type="button"
+                class="inline-flex min-h-8 items-center justify-center rounded-md border border-brand-border bg-brand-surface-raised px-2.5 text-[11px] font-medium text-brand-accent transition-colors hover:border-brand-accent hover:bg-brand-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-50"
+                :aria-label="`Edit ${pos.name}`"
+                :disabled="isSaving"
+                @click="$emit('edit', pos)"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="inline-flex min-h-8 items-center justify-center rounded-md border border-market-danger/30 bg-market-danger/10 px-2.5 text-[11px] font-medium text-market-danger transition-colors hover:border-market-danger hover:bg-market-danger/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-market-danger disabled:cursor-not-allowed disabled:opacity-50"
+                :aria-label="`Delete ${pos.name}`"
+                :disabled="isSaving"
+                @click="$emit('delete', pos)"
+              >
+                Delete
+              </button>
             </div>
           </td>
         </tr>
@@ -182,7 +184,6 @@ function formatCompactProfitLoss(value: string): string {
           </td>
         </tr>
       </template>
-
     </BaseTable>
 
     <div class="portfolio-position-cards space-y-3">
@@ -218,23 +219,35 @@ function formatCompactProfitLoss(value: string): string {
 
         <dl class="mt-3 grid min-w-0 grid-cols-2 gap-x-3 gap-y-3 min-[480px]:gap-x-5">
           <div class="min-w-0">
-            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">Quantity</dt>
+            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">
+              Quantity
+            </dt>
             <dd class="mt-0.5 truncate font-mono text-xs text-brand-primary">{{ pos.quantity }}</dd>
           </div>
           <div class="min-w-0">
-            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">Avg. purchase price</dt>
-            <dd class="mt-0.5 truncate font-mono text-xs text-brand-secondary">{{ pos.avgPurchasePrice }}</dd>
+            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">
+              Avg. purchase price
+            </dt>
+            <dd class="mt-0.5 truncate font-mono text-xs text-brand-secondary">
+              {{ pos.avgPurchasePrice }}
+            </dd>
           </div>
           <div class="min-w-0">
-            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">Market value</dt>
+            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">
+              Market value
+            </dt>
             <dd class="mt-0.5 truncate font-mono text-xs font-semibold text-brand-primary">
               {{ pos.currentMarketValue }}
             </dd>
           </div>
           <div class="min-w-0">
-            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">Allocation</dt>
+            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">
+              Allocation
+            </dt>
             <dd class="mt-1 flex min-w-0 flex-wrap items-center gap-2">
-              <span class="min-w-[3.5rem] shrink-0 whitespace-nowrap font-mono text-[11px] text-brand-primary">
+              <span
+                class="min-w-[3.5rem] shrink-0 whitespace-nowrap font-mono text-[11px] text-brand-primary"
+              >
                 {{ formatPercentage(pos.allocationPercent) }}%
               </span>
               <span class="h-1.5 min-w-[3rem] flex-1 overflow-hidden rounded-full bg-brand-border">
@@ -246,7 +259,9 @@ function formatCompactProfitLoss(value: string): string {
             </dd>
           </div>
           <div class="col-span-2 min-w-0">
-            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">Profit / loss</dt>
+            <dt class="text-[9px] font-semibold uppercase tracking-wide text-brand-muted-2">
+              Profit / loss
+            </dt>
             <dd
               class="mt-0.5 truncate font-mono text-xs font-semibold"
               :class="pos.isPositive ? 'text-market-success' : 'text-market-danger'"

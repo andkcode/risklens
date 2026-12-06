@@ -52,7 +52,9 @@ const {
     </header>
 
     <!-- 2. MAIN CONTENT -->
-    <main class="auth-main auth-register-main relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+    <main
+      class="auth-main auth-register-main relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8"
+    >
       <BaseCard variant="auth" class="auth-panel auth-register-panel w-full">
         <!-- Card header -->
         <div class="auth-intro mb-6 text-center">
@@ -82,7 +84,11 @@ const {
         </div>
 
         <!-- Registration form -->
-        <form class="auth-form auth-register-form space-y-4" novalidate @submit.prevent="handleRegister">
+        <form
+          class="auth-form auth-register-form space-y-4"
+          novalidate
+          @submit.prevent="handleRegister"
+        >
           <!-- Full name field -->
           <div class="auth-register-field space-y-1">
             <BaseInput
@@ -95,7 +101,6 @@ const {
               <template #prefix>
                 <AuthIcon name="user" :size="16" class="text-brand-secondary mr-2.5 shrink-0" />
               </template>
-
             </BaseInput>
           </div>
 
@@ -111,7 +116,6 @@ const {
               <template #prefix>
                 <AuthIcon name="mail" :size="16" class="text-brand-secondary mr-2.5 shrink-0" />
               </template>
-
             </BaseInput>
           </div>
 

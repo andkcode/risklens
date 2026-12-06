@@ -289,7 +289,6 @@ function formatRiskAmount(amount: number): string {
         </div>
       </div>
     </template>
-
   </div>
 </template>
 

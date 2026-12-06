@@ -4,8 +4,19 @@ import { fileURLToPath } from 'node:url';
 
 const cdpUrl = process.argv[2] || 'http://127.0.0.1:9222';
 const baseUrl = (process.argv[3] || 'http://127.0.0.1:5173').replace(/\/$/, '');
-const pages = ['/login', '/register', '/dashboard', '/portfolios', '/portfolios/1', '/risk/', '/responsive-audit-not-found'];
-const widths = [320, 360, 375, 390, 430, 600, 767, 768, 820, 1023, 1024, 1025, 1280, 1440, 1536, 1920, 2560, 3440, 3840];
+const pages = [
+  '/login',
+  '/register',
+  '/dashboard',
+  '/portfolios',
+  '/portfolios/1',
+  '/risk/',
+  '/responsive-audit-not-found',
+];
+const widths = [
+  320, 360, 375, 390, 430, 600, 767, 768, 820, 1023, 1024, 1025, 1280, 1440, 1536, 1920, 2560, 3440,
+  3840,
+];
 
 const target = await (
   await fetch(`${cdpUrl}/json/new?${encodeURIComponent(`${baseUrl}/`)}`, { method: 'PUT' })
@@ -88,13 +99,19 @@ const output = path.join(root, 'audit', 'spotcheck', 'continuous-resize.json');
 await mkdir(path.dirname(output), { recursive: true });
 await writeFile(
   output,
-  JSON.stringify({
-    generatedAt: new Date().toISOString(),
-    stepWidths: widths,
-    checkedPageCount: pages.length,
-    checkedCaseCount: pages.length * widths.length,
-    failures: results,
-  }, null, 2),
+  JSON.stringify(
+    {
+      generatedAt: new Date().toISOString(),
+      stepWidths: widths,
+      checkedPageCount: pages.length,
+      checkedCaseCount: pages.length * widths.length,
+      failures: results,
+    },
+    null,
+    2,
+  ),
 );
-console.log(JSON.stringify({ checkedCases: pages.length * widths.length, failures: results.length }));
+console.log(
+  JSON.stringify({ checkedCases: pages.length * widths.length, failures: results.length }),
+);
 socket.close();

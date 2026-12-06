@@ -120,7 +120,8 @@ defineProps<{
         <path d="M15 7h5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
     </span>
-    <span class="min-w-0 max-w-full overflow-wrap-anywhere text-lg font-bold tracking-tight text-white"
+    <span
+      class="min-w-0 max-w-full overflow-wrap-anywhere text-lg font-bold tracking-tight text-white"
       >RiskLens</span
     >
   </div>
