@@ -1,21 +1,36 @@
 <script setup lang="ts">
-import { usePortfolioDetails } from '../composables/usePortfolioDetails';
+import { computed } from 'vue';
+import { usePortfolioDetails } from '../composables/portfolio/usePortfolioDetails';
 import PortfolioHeader from '../components/portfolio/PortfolioHeader.vue';
 import PortfolioMetrics from '../components/portfolio/PortfolioMetrics.vue';
 import PortfolioPositionsTable from '../components/portfolio/PortfolioPositionsTable.vue';
 import PortfolioAddForms from '../components/portfolio/PortfolioAddForms.vue';
+import PortfolioCharts from '../components/portfolio/PortfolioCharts.vue';
 
 const {
   portfolio,
   isLoading,
   errorMessage,
+  actionError,
+  isSavingPosition,
+  isExporting,
+  editingPositionId,
   stockForm,
   cryptoForm,
   handleAddStock,
   handleAddCrypto,
+  handleEditPosition,
+  cancelEditPosition,
+  handleDeletePosition,
   handleExport,
   handleRunAnalysis,
 } = usePortfolioDetails();
+
+const editingAssetType = computed(() => {
+  if (!editingPositionId.value || !portfolio.value) return null;
+  const position = portfolio.value.positions.find((item) => item.id === editingPositionId.value);
+  return position?.assetType ?? 'stock';
+});
 </script>
 
 <template>
@@ -28,24 +43,45 @@ const {
     </div>
 
     <!-- Error State -->
-    <div v-else-if="errorMessage" class="text-rose-400 text-xs">
+    <div
+      v-else-if="errorMessage"
+      class="rounded-lg border border-rose-500/20 bg-rose-500/10 p-4 text-xs text-rose-400"
+      role="alert"
+    >
       {{ errorMessage }}
     </div>
 
     <!-- Content Components -->
     <template v-else-if="portfolio">
+      <div
+        v-if="actionError"
+        class="rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-400"
+        role="alert"
+      >
+        {{ actionError }}
+      </div>
       <PortfolioHeader
         :portfolio="portfolio"
+        :is-exporting="isExporting"
         @export="handleExport"
         @run-analysis="handleRunAnalysis"
       />
       <PortfolioMetrics :portfolio="portfolio" />
-      <PortfolioPositionsTable :portfolio="portfolio" />
+      <PortfolioCharts :positions="portfolio.positions" />
+      <PortfolioPositionsTable
+        :portfolio="portfolio"
+        :is-saving="isSavingPosition"
+        @edit="handleEditPosition"
+        @delete="handleDeletePosition"
+      />
       <PortfolioAddForms
-        v-model:stock-form="stockForm"
-        v-model:crypto-form="cryptoForm"
+        :stock-form="stockForm"
+        :crypto-form="cryptoForm"
+        :editing-asset-type="editingAssetType"
+        :is-saving="isSavingPosition"
         @add-stock="handleAddStock"
         @add-crypto="handleAddCrypto"
+        @cancel-edit="cancelEditPosition"
       />
     </template>
   </div>

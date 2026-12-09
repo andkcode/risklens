@@ -1,12 +1,12 @@
-import { apiClient } from '../api/client';
 import type { LoginCredentials, RegisterData, AuthResponse, User } from '../types/auth';
+import { axiosInstance } from '../api/client';
 
 export const authService = {
   /**
    * Authenticate user with email and password
    */
   async login(credentials: LoginCredentials): Promise<AuthResponse> {
-    const response = await apiClient.post<AuthResponse>('/auth/login', credentials);
+    const response = await axiosInstance.post<AuthResponse>('/api/v1/auth/login', credentials);
     return response.data;
   },
 
@@ -14,7 +14,7 @@ export const authService = {
    * Register a new user account
    */
   async register(data: RegisterData): Promise<AuthResponse> {
-    const response = await apiClient.post<AuthResponse>('/auth/register', data);
+    const response = await axiosInstance.post<AuthResponse>('/api/v1/auth/register', data);
     return response.data;
   },
 
@@ -22,7 +22,7 @@ export const authService = {
    * Get current authenticated user profile
    */
   async getMe(): Promise<User> {
-    const response = await apiClient.get<User>('/auth/me');
+    const response = await axiosInstance.get<User>('/api/v1/auth/me');
     return response.data;
   },
 };

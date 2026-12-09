@@ -34,13 +34,37 @@ body {
   font-family: var(--font-sans);
 }
 
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: var(--color-brand-surface);
+  color: var(--color-brand-primary);
+}
+
+select option:hover:not(:checked) {
+  background-color: var(--color-brand-surface-hover);
+}
+
+select option:checked {
+  background-color: var(--color-brand-accent);
+  color: #fff;
+}
+
+select option:disabled {
+  color: var(--color-brand-secondary);
+}
+
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
+
 *::-webkit-scrollbar-track {
   background: #0b0e12;
 }
+
 *::-webkit-scrollbar-thumb {
   background: #343d48;
   border: 2px solid #0b0e12;

@@ -1,8 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import type {
-  RegisterData,
-  LoginCredentials,
-} from '../../../../../Desktop/RiskLense-local/RisksLens-app/src/types/auth';
+import type { RegisterData, LoginCredentials, AuthResponse, User } from '../types/auth';
 
 // Key for browser localStorage to persist mock users between reloads
 const MOCK_USERS_STORAGE_KEY = 'risk_lens_mock_db_users';
@@ -17,8 +14,8 @@ const getInitialUsers = (): MockUser[] => {
   if (stored) {
     try {
       return JSON.parse(stored) as MockUser[];
-    } catch {
-      // Fallback if JSON is corrupted
+    } catch (error) {
+      console.warn('Unable to restore mock users from local storage.', error);
     }
   }
   return [
@@ -41,7 +38,7 @@ const saveMockUsers = (users: MockUser[]) => {
 
 export const authHandlers = [
   // 1. Register handler (Adds user to mock database)
-  http.post('/api/auth/register', async ({ request }) => {
+  http.post('/api/v1/auth/register', async ({ request }) => {
     const body = (await request.json()) as RegisterData;
 
     // Check if user already exists
@@ -65,18 +62,15 @@ export const authHandlers = [
     saveMockUsers([...mockUsers, newUser]);
 
     // Return token and safe user object (excluding password)
-    return HttpResponse.json({
-      token: `mock-jwt-token-${newUser.id}`,
-      user: {
-        id: newUser.id,
-        email: newUser.email,
-        fullName: newUser.fullName,
-      },
+    return HttpResponse.json<AuthResponse>({
+      accessToken: `mock-jwt-token-${newUser.id}`,
+      refreshToken: `mock-refresh-token-${newUser.id}`,
+      user: { id: newUser.id, email: newUser.email, fullName: newUser.fullName },
     });
   }),
 
   // 2. Login handler (Validates credentials against mock database)
-  http.post('/api/auth/login', async ({ request }) => {
+  http.post('/api/v1/auth/login', async ({ request }) => {
     const body = (await request.json()) as LoginCredentials;
 
     // Find user matching email and password
@@ -86,29 +80,45 @@ export const authHandlers = [
       return HttpResponse.json({ message: 'Invalid email or password.' }, { status: 401 });
     }
 
+    return HttpResponse.json<AuthResponse>({
+      accessToken: `mock-jwt-token-${user.id}`,
+      refreshToken: `mock-refresh-token-${user.id}`,
+      user: { id: user.id, email: user.email, fullName: user.fullName },
+    });
+  }),
+
+  http.post('/api/v1/auth/refresh', async ({ request }) => {
+    const body = (await request.json()) as { refreshToken?: string };
+    const user = mockUsers.find(
+      (candidate) => body.refreshToken === `mock-refresh-token-${candidate.id}`,
+    );
+    if (!user) return HttpResponse.json({ message: 'Invalid refresh token.' }, { status: 401 });
+
     return HttpResponse.json({
-      token: `mock-jwt-token-${user.id}`,
-      user: {
-        id: user.id,
-        email: user.email,
-        fullName: user.fullName,
-      },
+      accessToken: `mock-jwt-token-${user.id}`,
+      refreshToken: `mock-refresh-token-${user.id}`,
     });
   }),
 
   // 3. Get current user handler
-  http.get('/api/auth/me', ({ request }) => {
+  http.get('/api/v1/auth/me', ({ request }) => {
     const authHeader = request.headers.get('Authorization');
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return HttpResponse.json({ message: 'Unauthorized' }, { status: 401 });
     }
 
     // For mock purposes, return the most recently active or first user
-    const user = mockUsers[0];
-    return HttpResponse.json({
+    const token = authHeader.slice('Bearer '.length);
+    const matchingId = token.startsWith('mock-jwt-token-')
+      ? token.slice('mock-jwt-token-'.length)
+      : undefined;
+    const user = mockUsers.find((candidate) => candidate.id === matchingId) || mockUsers[0];
+    if (!user) return HttpResponse.json({ message: 'User not found.' }, { status: 404 });
+    const currentUser: User = {
       id: user.id,
       email: user.email,
       fullName: user.fullName,
-    });
+    };
+    return HttpResponse.json(currentUser);
   }),
 ];

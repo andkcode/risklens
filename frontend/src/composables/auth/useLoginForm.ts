@@ -1,6 +1,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { useAuthStore } from '../stores/auth';
+import { useAuthStore } from '../../stores/auth';
+import { getApiErrorMessage } from '../../utils/apiError';
 
 export function useLoginForm() {
   const router = useRouter();
@@ -15,6 +16,10 @@ export function useLoginForm() {
   const passwordError = ref('');
   const generalError = ref('');
   const isLoading = ref(false);
+
+  const togglePasswordVisibility = () => {
+    showPassword.value = !showPassword.value;
+  };
 
   /**
    * Handle login form submission
@@ -35,14 +40,11 @@ export function useLoginForm() {
 
     isLoading.value = true;
     try {
-      await authStore.login({
-        email: email.value,
-        password: password.value,
-      });
+      await authStore.login(email.value, password.value);
       // Redirect to main dashboard after successful authentication
       router.push('/');
     } catch (err: unknown) {
-      generalError.value = err.response?.data?.message || 'Invalid email or password.';
+      generalError.value = getApiErrorMessage(err, 'Invalid email or password.');
     } finally {
       isLoading.value = false;
     }
@@ -64,6 +66,7 @@ export function useLoginForm() {
     passwordError,
     generalError,
     isLoading,
+    togglePasswordVisibility,
     handleSubmit,
     register,
   };

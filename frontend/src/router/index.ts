@@ -37,10 +37,6 @@ const routes: RouteRecordRaw[] = [
         meta: { requiresAuth: true },
         children: [
           {
-            path: '',
-            redirect: { name: 'portfolio-detail', params: { id: '1' } },
-          },
-          {
             path: ':id',
             name: 'portfolio-detail',
             component: () => import('../views/PortfolioDetailsView.vue'),

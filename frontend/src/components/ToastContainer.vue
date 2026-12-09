@@ -1,21 +1,8 @@
 <!-- frontend/src/components/ToastContainer.vue -->
 <script setup lang="ts">
-import { useToastStore, type ToastType } from '../stores/toast';
+import { useToastContainer } from '../composables/ui/useToastContainer';
 
-const toastStore = useToastStore();
-
-const getBorderColor = (type: ToastType): string => {
-  switch (type) {
-    case 'success':
-      return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-500';
-    case 'error':
-      return 'border-rose-500/30 bg-rose-500/10 text-rose-500';
-    case 'warning':
-      return 'border-amber-500/30 bg-amber-500/10 text-amber-500';
-    default:
-      return 'border-brand-border bg-brand-card text-brand-primary';
-  }
-};
+const { toasts, getToastClass, removeToast } = useToastContainer();
 </script>
 
 <template>
@@ -32,9 +19,10 @@ const getBorderColor = (type: ToastType): string => {
       leave-to-class="opacity-0 translate-x-2"
     >
       <div
-        v-for="toast in toastStore.toasts"
+        v-for="toast in toasts"
         :key="toast.id"
-        class="pointer-events-auto flex items-start justify-between rounded-xl border p-4 shadow-lg backdrop-blur-md bg-brand-card text-brand-primary border-brand-border"
+        class="pointer-events-auto flex items-start justify-between rounded-xl border p-4 shadow-lg backdrop-blur-md"
+        :class="getToastClass(toast.type)"
       >
         <div class="space-y-1 pr-3">
           <p
@@ -52,7 +40,7 @@ const getBorderColor = (type: ToastType): string => {
           type="button"
           class="text-brand-secondary hover:text-brand-primary transition-colors text-lg leading-none"
           aria-label="Close notification"
-          @click="toastStore.removeToast(toast.id)"
+          @click="removeToast(toast.id)"
         >
           &times;
         </button>

@@ -1,22 +1,12 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { axiosInstance as apiClient } from '../api/client';
+import { authService } from '../services/authService';
+import type { User } from '../types/auth';
 
-// 1. Describe the user interface
-export interface User {
-  id: number | string;
-  fullName: string;
-  email: string;
-  role: string;
-}
-
-interface AuthResponse {
-  accessToken: string;
-  refreshToken: string;
-}
+export type { User } from '../types/auth';
 
 export const useAuthStore = defineStore('auth', () => {
-  const mocksEnabled = import.meta.env.DEV && import.meta.env.VITE_ENABLE_MOCKS === 'true';
+  const mocksEnabled = import.meta.env.DEV;
   const storedToken = localStorage.getItem('access_token');
 
   if (!mocksEnabled && storedToken?.startsWith('mock-jwt-token-')) {
@@ -26,23 +16,23 @@ export const useAuthStore = defineStore('auth', () => {
 
   const token = ref<string | null>(localStorage.getItem('access_token'));
 
-  // 2. Use the strict interface instead of 'any'
   const user = ref<User | null>(null);
 
   const isAuthenticated = computed(() => !!token.value);
 
-  async function login(email: string, password?: string): Promise<void> {
+  async function login(email: string, password: string): Promise<void> {
     try {
-      const response = await apiClient.post<AuthResponse>('/api/v1/auth/login', {
-        email,
-        password,
-      });
-      token.value = response.data.accessToken;
-      user.value = null;
+      const response = await authService.login({ email, password });
+      token.value = response.accessToken;
+      user.value = response.user;
 
       if (token.value) {
         localStorage.setItem('access_token', token.value);
-        localStorage.setItem('refresh_token', response.data.refreshToken);
+        if (response.refreshToken) {
+          localStorage.setItem('refresh_token', response.refreshToken);
+        } else {
+          localStorage.removeItem('refresh_token');
+        }
       }
     } catch (error) {
       console.error('Login action error:', error);
@@ -52,17 +42,17 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function register(fullName: string, email: string, password: string): Promise<void> {
     try {
-      const response = await apiClient.post<AuthResponse>('/api/v1/auth/register', {
-        fullName,
-        email,
-        password,
-      });
-      token.value = response.data.accessToken;
-      user.value = null;
+      const response = await authService.register({ fullName, email, password });
+      token.value = response.accessToken;
+      user.value = response.user;
 
       if (token.value) {
         localStorage.setItem('access_token', token.value);
-        localStorage.setItem('refresh_token', response.data.refreshToken);
+        if (response.refreshToken) {
+          localStorage.setItem('refresh_token', response.refreshToken);
+        } else {
+          localStorage.removeItem('refresh_token');
+        }
       }
     } catch (error) {
       console.error('Register action error:', error);

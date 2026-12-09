@@ -1,6 +1,7 @@
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { useAuthStore } from '../stores/auth';
+import { useAuthStore } from '../../stores/auth';
+import { getApiErrorMessage } from '../../utils/apiError';
 
 export function useRegisterForm() {
   const router = useRouter();
@@ -28,7 +29,19 @@ export function useRegisterForm() {
   const hasMinLength = computed(() => password.value.length >= 8);
   const hasUpperCase = computed(() => /[A-Z]/.test(password.value));
   const hasNumber = computed(() => /\d/.test(password.value));
-  const hasSpecialChar = computed(() => /[@$!%*?&]/.test(password.value));
+  const hasSpecialChar = computed(() => /[!@#$%^&*]/.test(password.value));
+
+  const togglePasswordVisibility = () => {
+    showPassword.value = !showPassword.value;
+  };
+
+  const toggleConfirmPasswordVisibility = () => {
+    showConfirmPassword.value = !showConfirmPassword.value;
+  };
+
+  const setPasswordFocus = (focused: boolean) => {
+    isPasswordFocused.value = focused;
+  };
 
   /**
    * Handle registration form submission
@@ -49,7 +62,7 @@ export function useRegisterForm() {
       emailError.value = 'Email address is required';
       return;
     }
-    if (!hasMinLength.value || !hasUpperCase.value || !hasNumber.value) {
+    if (!hasMinLength.value || !hasUpperCase.value || !hasNumber.value || !hasSpecialChar.value) {
       passwordError.value = 'Password does not meet security requirements';
       return;
     }
@@ -65,16 +78,11 @@ export function useRegisterForm() {
     isLoading.value = true;
     try {
       // Register user via store -> authService -> MSW mock database
-      await authStore.register({
-        fullName: fullName.value,
-        email: email.value,
-        password: password.value,
-      });
+      await authStore.register(fullName.value, email.value, password.value);
 
-      // Redirect to login view so the user can sign in with their newly created credentials
-      router.push('/login');
+      await router.push('/');
     } catch (err: unknown) {
-      generalError.value = err.response?.data?.message || 'Registration failed. Try another email.';
+      generalError.value = getApiErrorMessage(err, 'Registration failed. Try another email.');
     } finally {
       isLoading.value = false;
     }
@@ -104,6 +112,9 @@ export function useRegisterForm() {
     termsError,
     generalError,
     isLoading,
+    togglePasswordVisibility,
+    toggleConfirmPasswordVisibility,
+    setPasswordFocus,
     hasMinLength,
     hasUpperCase,
     hasNumber,

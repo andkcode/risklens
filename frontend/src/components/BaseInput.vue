@@ -7,6 +7,7 @@ defineProps<{
   placeholder?: string;
   type?: string;
   mono?: boolean;
+  disabled?: boolean;
 }>();
 
 defineEmits(['update:modelValue']);
@@ -60,6 +61,7 @@ defineEmits(['update:modelValue']);
         :type="type || 'text'"
         :value="modelValue"
         :placeholder="placeholder"
+        :disabled="disabled"
         class="w-full bg-transparent border-0 outline-0 text-[11px] text-white placeholder:text-brand-muted-2"
         :class="{ 'font-mono': mono }"
         @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"

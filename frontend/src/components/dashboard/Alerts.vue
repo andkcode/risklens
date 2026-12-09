@@ -24,7 +24,7 @@ defineProps<{
       </span>
     </template>
 
-    <div class="space-y-3">
+    <div v-if="alerts.length" class="space-y-3">
       <div
         v-for="alert in alerts"
         :key="alert.id"
@@ -40,6 +40,7 @@ defineProps<{
         <p class="text-[11px] text-brand-secondary pl-4">{{ alert.description }}</p>
       </div>
     </div>
+    <p v-else class="py-8 text-center text-xs text-brand-secondary">No risk alerts to display.</p>
 
     <div class="mt-4 text-center">
       <button class="text-xs font-medium text-brand-accent hover:underline">
