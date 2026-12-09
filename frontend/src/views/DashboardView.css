@@ -1,0 +1,195 @@
+@media (max-width: 639px) {
+  .dashboard-screen .dashboard-page-header {
+    align-items: stretch;
+    gap: 1rem;
+    padding-inline: 1rem;
+  }
+
+  .dashboard-screen .dashboard-page-heading {
+    width: 100%;
+  }
+
+  .dashboard-screen .dashboard-page-heading h1 {
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  .dashboard-screen .dashboard-page-heading > p {
+    max-width: 38rem;
+    line-height: 1.45;
+  }
+
+  .dashboard-screen .dashboard-header-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .dashboard-screen .dashboard-header-action {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    height: auto;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .dashboard-screen .dashboard-header-action-icon {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .dashboard-screen .dashboard-header-action-label {
+    display: inline;
+    min-width: 0;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .dashboard-screen .dashboard-modules-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dashboard-screen .dashboard-modules-row > *,
+  .dashboard-screen .dashboard-full-width-card,
+  .dashboard-screen .dashboard-full-width-card > .base-card {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .dashboard-screen .dashboard-modules-row > * {
+    flex: 0 0 auto;
+  }
+
+  .dashboard-screen .dashboard-full-width-card > .base-card > div:last-child {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .dashboard-screen .dashboard-modules-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .dashboard-screen .dashboard-modules-row > * {
+    width: auto;
+  }
+
+  .dashboard-screen .dashboard-modules-row > :nth-child(1) {
+    grid-column: 1;
+  }
+
+  .dashboard-screen .dashboard-modules-row > :nth-child(2) {
+    grid-column: 2;
+  }
+
+  .dashboard-screen .dashboard-modules-row > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-screen .watchlist-mobile-view {
+    display: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .dashboard-screen .dashboard-modules-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .dashboard-screen .dashboard-modules-row > :first-child {
+    grid-column: span 6;
+    min-width: 0;
+  }
+
+  .dashboard-screen .dashboard-full-width-card > .watchlist-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-screen .dashboard-full-width-card > .watchlist-card {
+    height: 100%;
+  }
+}
+
+.dashboard-content-enter {
+  animation: metric-card-enter 420ms var(--app-easing-standard) both;
+  animation-delay: var(--dashboard-enter-delay, 0ms);
+}
+
+.dashboard-item-enter {
+  animation: metric-card-enter 360ms var(--app-easing-standard) both;
+  animation-delay: calc(
+    var(--dashboard-enter-delay, 0ms) + 160ms + var(--dashboard-item-index, 0) * 55ms
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-card,
+  .dashboard-content-enter,
+  .dashboard-item-enter,
+  .risk-module-item-enter,
+  .portfolio-list-item-enter,
+  .metric-gauge,
+  .risk-kpi-gauge,
+  .metric-line,
+  .metric-bar {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .dashboard-screen .dashboard-modules-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .dashboard-screen .dashboard-modules-row > * {
+    width: auto;
+  }
+
+  .dashboard-screen .dashboard-modules-row > :nth-child(1) {
+    grid-column: 1;
+  }
+
+  .dashboard-screen .dashboard-modules-row > :nth-child(2) {
+    grid-column: 2;
+  }
+
+  .dashboard-screen .dashboard-modules-row > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-screen .watchlist-mobile-view {
+    display: none;
+  }
+}
+
+@media (min-width: 320px) and (max-width: 1280px) {
+  .dashboard-screen {
+    overflow-y: visible;
+  }
+}
+.dashboard-item-enter:has(.date-picker-popover) {
+  position: relative;
+  z-index: 50;
+}

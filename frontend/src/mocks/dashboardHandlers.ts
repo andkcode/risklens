@@ -204,10 +204,25 @@ export const dashboardHandlers = [
     return HttpResponse.json({
       totalValue: '$1.24M',
       items: [
-        { label: 'Stocks', percentage: 55.1, amount: '$683,324', color: '#4c8dff' },
-        { label: 'Crypto', percentage: 34.7, amount: '$430,280', color: '#a78bfa' },
-        { label: 'ETFs', percentage: 6.4, amount: '$79,360', color: '#43d6a0' },
-        { label: 'Cash', percentage: 3.8, amount: '$47,036', color: '#606b78' },
+        { label: 'Stocks', percentage: 55.1, amount: '$683,324', color: 'var(--color-focus)' },
+        {
+          label: 'Crypto',
+          percentage: 34.7,
+          amount: '$430,280',
+          color: 'var(--color-data-violet)',
+        },
+        {
+          label: 'ETFs',
+          percentage: 6.4,
+          amount: '$79,360',
+          color: 'var(--color-market-success)',
+        },
+        {
+          label: 'Cash',
+          percentage: 3.8,
+          amount: '$47,036',
+          color: 'var(--color-text-muted)',
+        },
       ],
     });
   }),

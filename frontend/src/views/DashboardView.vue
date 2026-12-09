@@ -23,14 +23,19 @@ const {
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-[#090d12] text-[#e2e6eb]">
+  <div class="flex min-h-screen bg-brand-bg text-brand-primary">
     <!-- Main Content Area -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Dashboard Body -->
-      <main class="flex-1 p-6 space-y-6 overflow-y-auto">
+      <main
+        class="dashboard-screen flex-1 px-0 py-2 space-y-4 overflow-y-auto sm:space-y-6 sm:p-6 min-[768px]:max-[1024px]:space-y-4 min-[768px]:max-[1024px]:px-3"
+      >
         <!-- Title & Action Buttons -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div
+          class="dashboard-page-header dashboard-content-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-[425px]:px-4"
+          style="--dashboard-enter-delay: 0ms"
+        >
+          <div class="dashboard-page-heading min-w-0">
             <div class="text-[9px] font-semibold uppercase tracking-wider text-brand-accent">
               Risk Intelligence / Overview
             </div>
@@ -39,14 +44,40 @@ const {
               Portfolio health, market exposure, and historical risk intelligence.
             </p>
           </div>
-          <div class="flex items-center gap-3">
-            <BaseButton variant="secondary" size="md" @click="handleExportReport">
-              <DashboardIcon name="download" :size="14" class="mr-2" />
-              <span>Export report</span>
+          <div class="dashboard-header-actions flex shrink-0 items-center gap-2 sm:gap-3">
+            <BaseButton
+              variant="secondary"
+              size="md"
+              class="dashboard-header-action max-[425px]:size-11 max-[425px]:p-0 min-[640px]:max-[900px]:size-11 min-[640px]:max-[900px]:p-0"
+              aria-label="Export report"
+              @click="handleExportReport"
+            >
+              <DashboardIcon
+                name="download"
+                :size="14"
+                class="dashboard-header-action-icon mr-2 max-[425px]:mr-0 min-[640px]:max-[900px]:mr-0"
+              />
+              <span
+                class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden"
+                >Export report</span
+              >
             </BaseButton>
-            <BaseButton variant="primary" size="md" @click="handleManagePositions">
-              <DashboardIcon name="plus" :size="14" class="mr-2" />
-              <span>Manage positions</span>
+            <BaseButton
+              variant="primary"
+              size="md"
+              class="dashboard-header-action max-[425px]:size-11 max-[425px]:p-0 min-[640px]:max-[900px]:size-11 min-[640px]:max-[900px]:p-0"
+              aria-label="Manage positions"
+              @click="handleManagePositions"
+            >
+              <DashboardIcon
+                name="plus"
+                :size="14"
+                class="dashboard-header-action-icon mr-2 max-[425px]:mr-0 min-[640px]:max-[900px]:mr-0"
+              />
+              <span
+                class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden"
+                >Manage positions</span
+              >
             </BaseButton>
           </div>
         </div>
@@ -61,7 +92,7 @@ const {
         <!-- Error State -->
         <div
           v-else-if="error"
-          class="p-4 text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg"
+          class="p-4 text-xs text-market-danger bg-market-danger/10 border border-market-danger/20 rounded-lg"
         >
           {{ error }}
         </div>
@@ -72,20 +103,38 @@ const {
           <DashboardMetricsGrid :metrics="metrics" />
 
           <!-- 2. Watchlist, Portfolio Allocation & Alerts Row -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <DashboardWatchlist
-              :stocks="watchlist.stocks"
-              :crypto="watchlist.crypto"
-              class="lg:col-span-6"
+          <div
+            class="dashboard-modules-row grid grid-cols-1 gap-6 xl:grid-cols-12 min-[768px]:max-[1024px]:gap-3"
+          >
+            <div
+              class="dashboard-full-width-card dashboard-content-enter"
+              style="--dashboard-enter-delay: 420ms"
+            >
+              <DashboardWatchlist :stocks="watchlist.stocks" :crypto="watchlist.crypto" />
+            </div>
+            <DashboardPortfolioAllocation
+              :allocation="allocation"
+              class="dashboard-content-enter xl:col-span-3"
+              style="--dashboard-enter-delay: 520ms"
             />
-            <DashboardPortfolioAllocation :allocation="allocation" class="lg:col-span-3" />
-            <DashboardAlerts :alerts="alerts" class="lg:col-span-3" />
+            <DashboardAlerts
+              :alerts="alerts"
+              class="dashboard-content-enter xl:col-span-3"
+              style="--dashboard-enter-delay: 620ms"
+            />
           </div>
 
           <!-- 3. Analysis History Log -->
-          <DashboardHistoryLog :history="history" />
+          <div
+            class="dashboard-full-width-card dashboard-content-enter"
+            style="--dashboard-enter-delay: 720ms"
+          >
+            <DashboardHistoryLog :history="history" />
+          </div>
         </template>
       </main>
     </div>
   </div>
 </template>
+
+<style src="./DashboardView.css"></style>

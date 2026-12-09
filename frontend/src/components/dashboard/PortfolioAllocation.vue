@@ -1,11 +1,70 @@
 <script setup lang="ts">
+import {
+  ArcElement,
+  Chart as ChartJS,
+  Legend,
+  Tooltip,
+  type ChartData,
+  type ChartOptions,
+} from 'chart.js';
+import { computed } from 'vue';
+import { Doughnut as DoughnutChart } from 'vue-chartjs';
 import type { PortfolioAllocationData } from '../../types/dashboard';
-import { getCumulativeOffset } from '../../utils/riskStyle';
 import BaseCard from '../BaseCard.vue';
 
-defineProps<{
+ChartJS.register(ArcElement, Legend, Tooltip);
+
+const props = defineProps<{
   allocation: PortfolioAllocationData;
 }>();
+
+const chartSurfaceColor = getComputedStyle(document.documentElement)
+  .getPropertyValue('--color-bg-app')
+  .trim();
+
+function resolveChartColor(color: string): string {
+  const tokenMatch = color.match(/^var\((--[^)]+)\)$/);
+  return tokenMatch
+    ? getComputedStyle(document.documentElement).getPropertyValue(tokenMatch[1]).trim()
+    : color;
+}
+
+const chartData = computed<ChartData<'doughnut'>>(() => ({
+  labels: props.allocation.items.map((item) => item.label),
+  datasets: [
+    {
+      data: props.allocation.items.map((item) => item.percentage),
+      backgroundColor: props.allocation.items.map((item) => resolveChartColor(item.color)),
+      borderColor: chartSurfaceColor,
+      borderWidth: 3,
+      hoverOffset: 8,
+      hoverBorderWidth: 3,
+      spacing: 2,
+    },
+  ],
+}));
+
+const chartOptions: ChartOptions<'doughnut'> = {
+  responsive: true,
+  maintainAspectRatio: false,
+  cutout: '72%',
+  animation: {
+    delay: 520,
+    duration: 700,
+    easing: 'easeOutQuart',
+  },
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      callbacks: {
+        label: (context) => {
+          const item = props.allocation.items[context.dataIndex];
+          return item ? ` ${item.label}: ${item.percentage}% (${item.amount})` : '';
+        },
+      },
+    },
+  },
+};
 </script>
 
 <template>
@@ -16,8 +75,11 @@ defineProps<{
     class="lg:col-span-3 flex flex-col"
   >
     <template #header-actions>
-      <button class="text-brand-secondary hover:text-white transition-colors">
-        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <button
+        class="inline-flex size-9 shrink-0 items-center justify-center text-brand-secondary transition-colors hover:text-brand-accent"
+        aria-label="Portfolio allocation details"
+      >
+        <svg class="block size-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -31,60 +93,34 @@ defineProps<{
     <p v-if="allocation.items.length === 0" class="py-12 text-center text-xs text-brand-secondary">
       No allocation data is available.
     </p>
-    <!-- Donut Chart Container -->
-    <div v-else class="relative flex items-center justify-center py-4">
-      <div class="relative size-44 flex items-center justify-center">
-        <svg class="size-full -rotate-90" viewBox="0 0 36 36">
-          <!-- Background track -->
-          <path
-            class="text-brand-border"
-            stroke-width="4.5"
-            stroke="currentColor"
-            fill="none"
-            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-          />
-          <!-- Allocation Slices -->
-          <path
-            v-for="(item, idx) in allocation.items"
-            :key="item.label"
-            :stroke="item.color"
-            :stroke-dasharray="`${item.percentage} ${100 - item.percentage}`"
-            :stroke-dashoffset="getCumulativeOffset(allocation.items, idx)"
-            stroke-width="4.5"
-            stroke-linecap="butt"
-            fill="none"
-            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-            class="transition-all duration-500"
-          />
-        </svg>
-
-        <!-- Center Value -->
+    <div v-else>
+      <div class="relative mx-auto h-52 w-full max-w-56">
+        <DoughnutChart :data="chartData" :options="chartOptions" />
         <div
-          class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none"
+          class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
         >
-          <span class="text-xl font-bold text-white tracking-tight">{{
-            allocation.totalValue
-          }}</span>
-          <span class="text-[10px] text-brand-secondary">Total value</span>
+          <span class="text-lg font-bold text-brand-primary tracking-tight">
+            {{ allocation.totalValue }}
+          </span>
+          <span class="text-xs text-brand-secondary">Total value</span>
         </div>
       </div>
-    </div>
 
-    <!-- Legend -->
-    <div v-if="allocation.items.length" class="grid grid-cols-2 gap-y-2.5 gap-x-4 pt-2 text-xs">
-      <div
-        v-for="item in allocation.items"
-        :key="item.label"
-        class="flex items-center justify-between"
-      >
-        <div class="flex items-center gap-2">
-          <span
-            class="size-2 rounded-full shrink-0"
-            :style="{ backgroundColor: item.color }"
-          ></span>
-          <span class="text-brand-secondary text-[11px]">{{ item.label }}</span>
+      <div class="grid grid-cols-1 gap-x-4 gap-y-2.5 pt-4 text-xs">
+        <div
+          v-for="item in allocation.items"
+          :key="item.label"
+          class="flex items-center justify-between gap-1"
+        >
+          <div class="flex min-w-0 items-center gap-1">
+            <span
+              class="size-2 shrink-0 rounded-full"
+              :style="{ backgroundColor: item.color }"
+            ></span>
+            <span class="min-w-0 break-words text-brand-secondary">{{ item.label }}</span>
+          </div>
+          <span class="shrink-0 font-semibold text-brand-primary">{{ item.percentage }}%</span>
         </div>
-        <span class="font-semibold text-white text-[11px]">{{ item.percentage }}%</span>
       </div>
     </div>
   </BaseCard>

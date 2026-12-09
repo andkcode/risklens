@@ -12,18 +12,18 @@ withDefaults(
 
 <template>
   <button
-    class="inline-flex items-center justify-center font-semibold transition-all rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+    class="inline-flex items-center justify-center font-semibold transition-colors duration-150 rounded-md disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
     :class="[
-      size === 'sm' && 'h-8 px-3 text-[10px]',
-      size === 'md' && 'h-9 px-3.5 text-[11px]',
-      size === 'lg' && 'h-10 px-4 text-xs',
+      size === 'sm' && 'min-h-8 px-3 py-1.5 text-xs',
+      size === 'md' && 'min-h-9 px-3.5 py-2 text-xs',
+      size === 'lg' && 'min-h-10 px-4 py-2.5 text-xs',
       size === 'icon' && 'size-9 p-0 rounded-lg',
       variant === 'primary' &&
-        'text-white bg-linear-to-b from-[#4386f5] to-[#2f70df] border border-[#5593f8] shadow-[0_8px_24px_rgba(38,105,220,.2)] hover:brightness-108',
+        'text-brand-on-accent bg-brand-action border border-brand-action shadow-card hover:bg-brand-action-hover',
       variant === 'secondary' &&
-        'text-[#bac2cc] bg-brand-surface border border-brand-border-light hover:text-brand-primary hover:bg-brand-surface-hover',
+        'text-brand-secondary bg-brand-surface border border-brand-border-light hover:text-brand-primary hover:bg-brand-surface-hover',
       variant === 'danger' &&
-        'text-white bg-market-danger/20 border border-market-danger/40 hover:bg-market-danger/30',
+        'text-market-danger bg-market-danger/10 border border-market-danger/40 hover:bg-market-danger/20',
       variant === 'outline' &&
         'text-brand-secondary bg-transparent border border-brand-border hover:border-brand-accent hover:text-brand-accent',
       variant === 'ghost' &&

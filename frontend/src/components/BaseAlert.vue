@@ -12,7 +12,7 @@ defineProps<{
   <BaseCard variant="standard" title="Recent risk alerts" subtitle="Last 24 hours">
     <template #header-actions>
       <span
-        class="size-5 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold grid place-items-center"
+        class="size-5 rounded-full bg-market-danger/10 text-market-danger text-[10px] font-bold grid place-items-center"
       >
         {{ alerts.length }}
       </span>
@@ -22,7 +22,7 @@ defineProps<{
       <div
         v-for="alert in alerts"
         :key="alert.id"
-        class="p-3 bg-[#0c1014] border border-brand-border rounded-lg space-y-1"
+        class="p-3 bg-brand-surface border border-brand-border rounded-lg space-y-1"
       >
         <div class="flex items-center">
           <span class="text-xs font-semibold text-white flex items-center gap-2">

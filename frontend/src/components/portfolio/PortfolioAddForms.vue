@@ -5,6 +5,8 @@ import type { CryptoFormModel, StockFormModel } from '../../types/portfolios';
 import BaseCard from '../BaseCard.vue';
 import BaseButton from '../BaseButton.vue';
 import BaseInput from '../BaseInput.vue';
+import BaseSelect from '../BaseSelect.vue';
+import BaseDatePicker from '../BaseDatePicker.vue';
 import BaseIcon from '../icons/PortfolioIcons.vue';
 
 const props = defineProps<{
@@ -26,12 +28,23 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
   (form) => emit('add-stock', form),
   (form) => emit('add-crypto', form),
 );
+
+const networkOptions = [
+  { label: 'Ethereum (ERC-20)', value: 'ethereum' },
+  { label: 'Solana (SPL)', value: 'solana' },
+  { label: 'Bitcoin Network', value: 'bitcoin' },
+  { label: 'Binance Smart Chain', value: 'bsc' },
+];
 </script>
 
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+  <div class="portfolio-add-forms-grid my-4 grid min-w-0 grid-cols-1 gap-4 sm:my-5 sm:gap-5">
     <!-- Add New Stock Card -->
-    <BaseCard variant="standard" class="p-5 flex flex-col justify-between">
+    <BaseCard
+      variant="standard"
+      class="dashboard-item-enter flex min-w-0 flex-col justify-between"
+      style="--dashboard-item-index: 0"
+    >
       <div>
         <div class="flex items-center justify-between mb-4">
           <div>
@@ -41,7 +54,7 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
             </p>
           </div>
           <div
-            class="size-8 rounded-lg bg-brand-sidebar border border-brand-border flex items-center justify-center text-brand-accent"
+            class="portfolio-add-form-icon size-9 sm:size-10 lg:size-12 rounded-lg bg-brand-sidebar border border-brand-border flex items-center justify-center text-brand-accent"
           >
             <BaseIcon name="stock" />
           </div>
@@ -51,6 +64,7 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
               v-model="localStockForm.ticker"
+              class="portfolio-add-form-control"
               label="Ticker symbol"
               placeholder="AAPL"
               :disabled="isSaving || editingAssetType === 'crypto'"
@@ -58,6 +72,7 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
             />
             <BaseInput
               v-model="localStockForm.quantity"
+              class="portfolio-add-form-control"
               type="number"
               min="0.00000001"
               step="any"
@@ -69,7 +84,18 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
+              v-model="localStockForm.name"
+              class="portfolio-add-form-control sm:col-span-2"
+              label="Stock name"
+              placeholder="Apple Inc."
+              :max-length="100"
+              :disabled="isSaving || editingAssetType === 'crypto'"
+            />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <BaseInput
               v-model="localStockForm.price"
+              class="portfolio-add-form-control"
               type="number"
               min="0.00000001"
               step="any"
@@ -78,21 +104,20 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
               :disabled="isSaving || editingAssetType === 'crypto'"
               mono
             />
-            <BaseInput
+            <BaseDatePicker
               v-model="localStockForm.date"
-              type="date"
+              class="portfolio-add-form-control"
               label="Date purchased"
               :disabled="isSaving || editingAssetType === 'crypto'"
-              mono
             />
           </div>
         </div>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-brand-border">
+      <div class="mt-6 flex gap-2 border-t border-brand-border pt-4">
         <BaseButton
           variant="primary"
-          class="w-full py-2 bg-brand-accent hover:bg-blue-600 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(47,112,223,0.3)] transition-colors"
+          class="flex-1 gap-2"
           :disabled="editingAssetType === 'crypto'"
           :loading="isSaving && editingAssetType !== 'crypto'"
           @click="handleAddStock"
@@ -100,11 +125,23 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
           <BaseIcon name="plus" />
           {{ editingAssetType === 'stock' ? 'Save stock changes' : 'Add stock' }}
         </BaseButton>
+        <BaseButton
+          v-if="editingAssetType === 'stock'"
+          variant="secondary"
+          :disabled="isSaving"
+          @click="$emit('cancel-edit')"
+        >
+          Cancel edit
+        </BaseButton>
       </div>
     </BaseCard>
 
     <!-- Add New Cryptocurrency Card -->
-    <BaseCard variant="standard" class="p-5 flex flex-col justify-between">
+    <BaseCard
+      variant="standard"
+      class="dashboard-item-enter flex min-w-0 flex-col justify-between"
+      style="--dashboard-item-index: 1"
+    >
       <div>
         <div class="flex items-center justify-between mb-4">
           <div>
@@ -114,7 +151,7 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
             </p>
           </div>
           <div
-            class="size-8 rounded-lg bg-brand-sidebar border border-brand-border flex items-center justify-center text-purple-400"
+            class="portfolio-add-form-icon size-9 sm:size-10 lg:size-12 rounded-lg bg-brand-sidebar border border-brand-border flex items-center justify-center text-data-violet"
           >
             <BaseIcon name="crypto" />
           </div>
@@ -124,12 +161,14 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
               v-model="localCryptoForm.search"
+              class="portfolio-add-form-control"
               label="Coin / token search"
               placeholder="Search BTC, ETH..."
               :disabled="isSaving || editingAssetType === 'stock'"
             />
             <BaseInput
               v-model="localCryptoForm.quantity"
+              class="portfolio-add-form-control"
               type="number"
               min="0.00000001"
               step="any"
@@ -141,7 +180,18 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <BaseInput
+              v-model="localCryptoForm.name"
+              class="portfolio-add-form-control sm:col-span-2"
+              label="Cryptocurrency name"
+              placeholder="Bitcoin"
+              :max-length="100"
+              :disabled="isSaving || editingAssetType === 'stock'"
+            />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <BaseInput
               v-model="localCryptoForm.price"
+              class="portfolio-add-form-control"
               type="number"
               min="0.00000001"
               step="any"
@@ -152,53 +202,29 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
             />
             <!-- Network Select -->
             <div class="flex flex-col gap-1.5">
-              <label class="text-[9px] font-medium text-[#aeb6c0] uppercase tracking-wider">
+              <label
+                id="crypto-network-label"
+                class="text-xs font-medium text-brand-secondary uppercase tracking-wider"
+              >
                 Select network
               </label>
-              <div
-                class="relative flex items-center h-10 px-3 bg-brand-surface border border-brand-border rounded-md transition-all focus-within:border-brand-accent"
-              >
-                <select
-                  v-model="localCryptoForm.network"
-                  :disabled="isSaving || editingAssetType === 'stock'"
-                  class="w-full bg-transparent border-0 outline-0 text-[11px] text-white appearance-none cursor-pointer"
-                >
-                  <option value="" disabled class="bg-brand-surface text-brand-muted">
-                    Choose network
-                  </option>
-                  <option value="ethereum" class="bg-brand-surface text-white">
-                    Ethereum (ERC-20)
-                  </option>
-                  <option value="solana" class="bg-brand-surface text-white">Solana (SPL)</option>
-                  <option value="bitcoin" class="bg-brand-surface text-white">
-                    Bitcoin Network
-                  </option>
-                  <option value="bsc" class="bg-brand-surface text-white">
-                    Binance Smart Chain
-                  </option>
-                </select>
-                <div
-                  class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-brand-muted"
-                >
-                  <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </div>
-              </div>
+              <BaseSelect
+                v-model="localCryptoForm.network"
+                class="portfolio-add-form-control"
+                :options="networkOptions"
+                aria-labelledby="crypto-network-label"
+                placeholder="Choose network"
+                :disabled="isSaving || editingAssetType === 'stock'"
+              />
             </div>
           </div>
         </div>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-brand-border">
+      <div class="mt-6 flex gap-2 border-t border-brand-border pt-4">
         <BaseButton
           variant="primary"
-          class="w-full py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(124,58,237,0.3)] transition-colors"
+          class="flex-1 gap-2"
           :disabled="editingAssetType === 'stock'"
           :loading="isSaving && editingAssetType !== 'stock'"
           @click="handleAddCrypto"
@@ -206,12 +232,17 @@ const { localStockForm, localCryptoForm, handleAddStock, handleAddCrypto } = use
           <BaseIcon name="plus" />
           {{ editingAssetType === 'crypto' ? 'Save crypto changes' : 'Add crypto' }}
         </BaseButton>
+        <BaseButton
+          v-if="editingAssetType === 'crypto'"
+          variant="secondary"
+          :disabled="isSaving"
+          @click="$emit('cancel-edit')"
+        >
+          Cancel edit
+        </BaseButton>
       </div>
     </BaseCard>
-    <div v-if="editingAssetType" class="lg:col-span-2 flex justify-end">
-      <BaseButton variant="secondary" size="sm" @click="$emit('cancel-edit')"
-        >Cancel edit</BaseButton
-      >
-    </div>
   </div>
 </template>
+
+<style src="./PortfolioAddForms.css"></style>

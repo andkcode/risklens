@@ -5,16 +5,16 @@ export function getRiskBadgeClass(level?: string): string {
   const normalized = level?.toLowerCase() || '';
 
   if (normalized.includes('high') || normalized.includes('danger')) {
-    return 'bg-[#ff6978]/20 text-[#ff6978] border border-[#ff6978]/30';
+    return 'bg-market-danger/10 text-market-danger border border-market-danger/30';
   }
   if (normalized.includes('medium') || normalized.includes('warning')) {
-    return 'bg-[#f0ad55]/20 text-[#f0ad55] border border-[#f0ad55]/30';
+    return 'bg-market-warning/10 text-market-warning border border-market-warning/30';
   }
   if (normalized.includes('low') || normalized.includes('protective')) {
-    return 'bg-[#43d6a0]/20 text-[#43d6a0] border border-[#43d6a0]/30';
+    return 'bg-market-success/10 text-market-success border border-market-success/30';
   }
   // Use a neutral color for all other cases.
-  return 'bg-[#222830] text-[#8994a2] border border-[#2b333d]';
+  return 'bg-brand-surface-raised text-brand-secondary border border-brand-border';
 }
 
 /**
@@ -24,12 +24,12 @@ export function getRiskDotClass(severity?: string): string {
   const normalized = severity?.toLowerCase() || '';
 
   if (normalized === 'high') {
-    return 'bg-[#ff6978]';
+    return 'bg-market-danger';
   }
   if (normalized === 'medium') {
-    return 'bg-[#f0ad55]';
+    return 'bg-market-warning';
   }
-  return 'bg-[#43d6a0]';
+  return 'bg-market-success';
 }
 
 /**
@@ -45,7 +45,7 @@ export function isPositiveChange(change?: string): boolean {
  */
 export function getTrendColorClass(change?: string, isPositive?: boolean): string {
   const positive = isPositive ?? isPositiveChange(change);
-  return positive ? 'text-emerald-400' : 'text-rose-400';
+  return positive ? 'text-market-success' : 'text-market-danger';
 }
 
 /**
@@ -55,15 +55,15 @@ export function getActionStatusClass(status?: string): string {
   const normalized = status?.toLowerCase() || '';
 
   if (normalized === 'pending') {
-    return 'bg-[#f0ad55]/20 text-[#f0ad55] border border-[#f0ad55]/30';
+    return 'bg-market-warning/10 text-market-warning border border-market-warning/30';
   }
   if (normalized === 'applied') {
-    return 'bg-[#43d6a0]/20 text-[#43d6a0] border border-[#43d6a0]/30';
+    return 'bg-market-success/10 text-market-success border border-market-success/30';
   }
   if (normalized === 'in review') {
-    return 'bg-[#4c8dff]/20 text-[#4c8dff] border border-[#4c8dff]/30';
+    return 'bg-brand-accent-soft text-brand-accent border border-brand-accent/30';
   }
-  return 'bg-[#222830] text-[#8994a2] border border-[#2b333d]';
+  return 'bg-brand-surface-raised text-brand-secondary border border-brand-border';
 }
 
 /**
@@ -110,18 +110,18 @@ export function getCumulativeOffset(items: Array<{ percentage: number }>, index:
  * Returns a consistent dynamic color class for portfolio badge codes based on a string hash
  */
 export function getPortfolioBadgeColor(code?: string): string {
-  if (!code) return 'text-[#4c8dff]';
+  if (!code) return 'text-brand-accent';
   const upper = code.toUpperCase();
 
   const colorPalette = [
-    'text-[#4386f5]',
-    'text-[#a855f7]',
-    'text-[#38bdf8]',
-    'text-[#fb923c]',
-    'text-[#34d399]',
-    'text-[#f43f5e]',
-    'text-[#fbbf24]',
-    'text-[#a78bfa]',
+    'text-brand-accent',
+    'text-data-violet',
+    'text-market-info',
+    'text-data-orange',
+    'text-market-success',
+    'text-market-danger',
+    'text-data-amber',
+    'text-data-cyan',
   ];
 
   let hash = 0;

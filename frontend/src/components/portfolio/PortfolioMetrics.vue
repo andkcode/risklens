@@ -9,69 +9,120 @@ defineProps<{
 </script>
 
 <template>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
+  <div class="portfolio-metrics-grid my-4 grid min-w-0 grid-cols-2 gap-2 sm:my-5 sm:gap-4">
     <!-- Total Value Card -->
-    <BaseCard variant="standard" class="p-4 flex flex-col justify-between">
-      <div class="text-[10px] text-brand-secondary font-semibold uppercase tracking-wider">
-        Total value
-      </div>
-      <div class="text-2xl font-bold text-white mt-2 font-mono tracking-tight">
-        {{ portfolio.totalValue }}
-      </div>
-      <div
-        class="text-[11px] mt-1 font-semibold flex items-center gap-1"
-        :class="isPositiveChange(portfolio.valueChangeToday) ? 'text-emerald-400' : 'text-rose-400'"
-      >
-        <span>{{ isPositiveChange(portfolio.valueChangeToday) ? '↗' : '↘' }}</span>
-        {{ portfolio.valueChangeToday }}
+    <BaseCard
+      variant="standard"
+      class="portfolio-metric-card metric-card min-w-0"
+      style="--metric-index: 0"
+    >
+      <div class="portfolio-metric-content">
+        <div
+          class="portfolio-metric-label text-[10px] text-brand-secondary font-semibold uppercase tracking-wider"
+        >
+          Total value
+        </div>
+        <div
+          class="portfolio-metric-value break-words text-xl font-bold text-white font-mono tracking-tight sm:text-2xl"
+        >
+          {{ portfolio.totalValue }}
+        </div>
+        <div
+          class="portfolio-metric-footer text-[11px] font-semibold flex items-center gap-1"
+          :class="
+            isPositiveChange(portfolio.valueChangeToday)
+              ? 'text-market-success'
+              : 'text-market-danger'
+          "
+        >
+          <span>{{ isPositiveChange(portfolio.valueChangeToday) ? '↗' : '↘' }}</span>
+          {{ portfolio.valueChangeToday }}
+        </div>
       </div>
     </BaseCard>
 
     <!-- Performance YTD Card -->
-    <BaseCard variant="standard" class="p-4 flex flex-col justify-between">
-      <div class="text-[10px] text-brand-secondary font-semibold uppercase tracking-wider">
-        Performance YTD
-      </div>
-      <div
-        class="text-2xl font-bold mt-2 font-mono tracking-tight"
-        :class="isPositiveChange(portfolio.performanceYtd) ? 'text-emerald-400' : 'text-rose-400'"
-      >
-        {{ portfolio.performanceYtd }}
-      </div>
-      <div class="text-[11px] text-brand-secondary mt-1 font-medium">
-        {{ portfolio.performanceComparison }}
+    <BaseCard
+      variant="standard"
+      class="portfolio-metric-card metric-card min-w-0"
+      style="--metric-index: 1"
+    >
+      <div class="portfolio-metric-content">
+        <div
+          class="portfolio-metric-label text-[10px] text-brand-secondary font-semibold uppercase tracking-wider"
+        >
+          Performance YTD
+        </div>
+        <div
+          class="portfolio-metric-value break-words text-xl font-bold font-mono tracking-tight sm:text-2xl"
+          :class="
+            isPositiveChange(portfolio.performanceYtd)
+              ? 'text-market-success'
+              : 'text-market-danger'
+          "
+        >
+          {{ portfolio.performanceYtd }}
+        </div>
+        <div class="portfolio-metric-footer text-[11px] text-brand-secondary font-medium">
+          {{ portfolio.performanceComparison }}
+        </div>
       </div>
     </BaseCard>
 
     <!-- Risk Score Card -->
-    <BaseCard variant="standard" class="p-4 flex flex-col justify-between">
-      <div class="text-[10px] text-brand-secondary font-semibold uppercase tracking-wider">
-        Risk score
-      </div>
-      <div class="flex items-baseline gap-2 mt-2">
-        <span class="text-2xl font-bold text-white font-mono tracking-tight">{{
-          portfolio.riskScore
-        }}</span>
-        <span class="text-xs text-brand-secondary">/100</span>
-        <span
-          :class="[
-            'ml-auto px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider',
-            getRiskBadgeClass(portfolio.riskLevel),
-          ]"
+    <BaseCard
+      variant="standard"
+      class="portfolio-metric-card metric-card min-w-0"
+      style="--metric-index: 2"
+    >
+      <div class="portfolio-metric-content">
+        <div
+          class="portfolio-metric-label text-[10px] text-brand-secondary font-semibold uppercase tracking-wider"
         >
-          {{ portfolio.riskLevel }}
-        </span>
+          Risk score
+        </div>
+        <div
+          class="portfolio-metric-value flex min-w-0 flex-wrap items-baseline justify-center gap-1 sm:gap-2"
+        >
+          <span
+            class="portfolio-metric-value-number break-words text-xl font-bold text-white font-mono tracking-tight sm:text-2xl"
+          >
+            {{ portfolio.riskScore }}
+          </span>
+          <span class="text-xs text-brand-secondary">/100</span>
+          <span
+            :class="[
+              'portfolio-metric-risk-badge rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider sm:px-2 sm:text-[10px]',
+              getRiskBadgeClass(portfolio.riskLevel),
+            ]"
+          >
+            {{ portfolio.riskLevel }}
+          </span>
+        </div>
+        <div class="portfolio-metric-footer text-[11px] text-brand-secondary font-medium">
+          Comprehensive risk rating
+        </div>
       </div>
-      <div class="text-[11px] text-brand-secondary mt-1 font-medium">Comprehensive risk rating</div>
     </BaseCard>
 
     <!-- Last Analyzed Card -->
-    <BaseCard variant="standard" class="p-4 flex flex-col justify-between">
-      <div class="text-[10px] text-brand-secondary font-semibold uppercase tracking-wider">
-        Last analyzed
-      </div>
-      <div class="text-2xl font-bold text-white mt-2 tracking-tight">
-        {{ portfolio.lastAnalyzed }}
+    <BaseCard
+      variant="standard"
+      class="portfolio-metric-card metric-card min-w-0"
+      style="--metric-index: 3"
+    >
+      <div class="portfolio-metric-content">
+        <div
+          class="portfolio-metric-label text-[10px] text-brand-secondary font-semibold uppercase tracking-wider"
+        >
+          Last analyzed
+        </div>
+        <div
+          class="portfolio-metric-value break-words text-xl font-bold text-white tracking-tight sm:text-2xl"
+        >
+          {{ portfolio.lastAnalyzed }}
+        </div>
+        <div class="portfolio-metric-footer" aria-hidden="true"></div>
       </div>
     </BaseCard>
   </div>

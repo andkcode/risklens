@@ -605,7 +605,7 @@ function createPosition(input: NewPortfolioPosition, currency = 'USD'): Portfoli
   const ticker = input.ticker.trim().toUpperCase();
   return {
     id: crypto.randomUUID(),
-    name: ticker,
+    name: input.name?.trim() || ticker,
     status: input.assetType === 'crypto' ? `${input.network || 'Crypto'} - Active` : 'USD - Active',
     ticker,
     assetType: input.assetType,

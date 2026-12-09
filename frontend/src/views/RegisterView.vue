@@ -36,28 +36,30 @@ const {
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-brand-bg text-brand-primary">
+  <div class="auth-screen flex min-h-screen flex-col bg-brand-bg text-brand-primary">
     <!-- 1. TOP HEADER -->
     <header
-      class="flex h-16 items-center justify-between border-b border-brand-border bg-brand-card px-4 sm:px-6 lg:px-8"
+      class="auth-header flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-brand-border bg-brand-card px-4 py-2 sm:px-6 lg:px-8"
     >
-      <div class="flex items-center gap-3">
+      <div class="flex max-w-full min-w-0 flex-wrap items-center gap-3">
         <AuthIcon name="logo" />
       </div>
 
-      <div class="flex items-center gap-2 text-xs font-medium text-brand-secondary">
-        <AuthIcon name="security" class="text-emerald-500 shrink-0" />
-        <span>256-bit encrypted session</span>
+      <div class="flex min-w-0 items-center gap-2 text-xs font-medium text-brand-secondary">
+        <AuthIcon name="security" class="text-market-success shrink-0" />
+        <span class="min-w-0 overflow-wrap-anywhere">256-bit encrypted session</span>
       </div>
     </header>
 
     <!-- 2. MAIN CONTENT -->
-    <main class="relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-      <BaseCard variant="auth" class="w-full max-w-md">
+    <main
+      class="auth-main auth-register-main relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8"
+    >
+      <BaseCard variant="auth" class="auth-panel auth-register-panel w-full">
         <!-- Card header -->
-        <div class="mb-6 text-center">
+        <div class="auth-intro mb-6 text-center">
           <div
-            class="mx-auto mb-3 grid size-12 place-items-center rounded-xl bg-brand-surface text-brand-accent border border-brand-border"
+            class="auth-brand-icon mx-auto mb-3 grid size-12 place-items-center rounded-xl bg-brand-surface text-brand-accent border border-brand-border"
           >
             <AuthIcon name="user" :size="24" />
           </div>
@@ -76,42 +78,49 @@ const {
         <!-- General error -->
         <div
           v-if="generalError"
-          class="mb-4 rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-500 text-center font-medium"
+          class="mb-4 rounded-lg bg-market-danger/10 border border-market-danger/20 p-3 text-xs text-market-danger text-center font-medium"
         >
           {{ generalError }}
         </div>
 
         <!-- Registration form -->
-        <form class="space-y-4" novalidate @submit.prevent="handleRegister">
+        <form
+          class="auth-form auth-register-form space-y-4"
+          novalidate
+          @submit.prevent="handleRegister"
+        >
           <!-- Full name field -->
-          <div class="space-y-1">
-            <BaseInput v-model="fullName" label="Full name" type="text" placeholder="John Doe">
+          <div class="auth-register-field space-y-1">
+            <BaseInput
+              v-model="fullName"
+              label="Full name"
+              type="text"
+              placeholder="John Doe"
+              :error="fullNameError"
+            >
               <template #prefix>
                 <AuthIcon name="user" :size="16" class="text-brand-secondary mr-2.5 shrink-0" />
               </template>
             </BaseInput>
-            <p v-if="fullNameError" class="text-xs text-rose-500 font-medium">
-              {{ fullNameError }}
-            </p>
           </div>
 
           <!-- Email field -->
-          <div class="space-y-1">
+          <div class="auth-register-field space-y-1">
             <BaseInput
               v-model="email"
               label="Email address"
               type="email"
               placeholder="name@company.com"
+              :error="emailError"
             >
               <template #prefix>
                 <AuthIcon name="mail" :size="16" class="text-brand-secondary mr-2.5 shrink-0" />
               </template>
             </BaseInput>
-            <p v-if="emailError" class="text-xs text-rose-500 font-medium">{{ emailError }}</p>
           </div>
 
           <!-- Password field -->
-          <div class="space-y-1">
+          <div class="auth-register-field space-y-1">
             <!-- Wrapper to track password field focus -->
             <div @focusin="setPasswordFocus(true)" @focusout="setPasswordFocus(false)">
               <BaseInput
@@ -119,6 +128,7 @@ const {
                 label="Password"
                 :type="showPassword ? 'text' : 'password'"
                 placeholder="Minimum 8 characters"
+                :error="passwordError"
               >
                 <template #prefix>
                   <AuthIcon name="lock" :size="16" class="text-brand-secondary mr-2.5 shrink-0" />
@@ -135,27 +145,24 @@ const {
                 </template>
               </BaseInput>
             </div>
-            <p v-if="passwordError" class="text-xs text-rose-500 font-medium">
-              {{ passwordError }}
-            </p>
+            <PasswordRequirements
+              v-if="isPasswordFocused || password.length > 0"
+              class="auth-password-requirements"
+              :has-min-length="hasMinLength"
+              :has-upper-case="hasUpperCase"
+              :has-number="hasNumber"
+              :has-special-char="hasSpecialChar"
+            />
           </div>
 
-          <!-- Password requirements indicator (appears on focus or input) -->
-          <PasswordRequirements
-            v-if="isPasswordFocused || password.length > 0"
-            :has-min-length="hasMinLength"
-            :has-upper-case="hasUpperCase"
-            :has-number="hasNumber"
-            :has-special-char="hasSpecialChar"
-          />
-
           <!-- Confirm password field -->
-          <div class="space-y-1">
+          <div class="auth-register-field space-y-1">
             <BaseInput
               v-model="confirmPassword"
               label="Confirm password"
               :type="showConfirmPassword ? 'text' : 'password'"
               placeholder="Re-enter your password"
+              :error="confirmPasswordError"
             >
               <template #prefix>
                 <AuthIcon name="lock" :size="16" class="text-brand-secondary mr-2.5 shrink-0" />
@@ -171,30 +178,27 @@ const {
                 </button>
               </template>
             </BaseInput>
-            <p v-if="confirmPasswordError" class="text-xs text-rose-500 font-medium">
-              {{ confirmPasswordError }}
-            </p>
           </div>
 
           <!-- Terms agreements checkboxes -->
-          <div class="space-y-2 pt-1">
+          <div class="auth-register-wide space-y-2 pt-1">
             <BaseInput
               v-model="agreeTerms"
               label="I agree to the Terms of Service"
               type="checkbox"
+              :error="termsError"
             />
             <BaseInput
               v-model="agreePrivacy"
               label="I acknowledge the Privacy Policy"
               type="checkbox"
             />
-            <p v-if="termsError" class="text-xs text-rose-500 font-medium">{{ termsError }}</p>
           </div>
 
           <!-- Submit button -->
           <BaseButton
             variant="primary"
-            class="w-full mt-2"
+            class="auth-register-wide w-full mt-2"
             size="md"
             type="submit"
             :disabled="isLoading"
@@ -204,7 +208,7 @@ const {
         </form>
 
         <!-- Navigate to login screen -->
-        <div class="mt-6 text-center text-sm text-brand-secondary">
+        <div class="auth-switch mt-6 text-center text-sm text-brand-secondary">
           <span>Already have an account?</span>
           <button
             type="button"
@@ -218,8 +222,10 @@ const {
     </main>
 
     <!-- 3. FOOTER -->
-    <footer class="py-4 text-center text-xs text-brand-secondary">
+    <footer class="auth-footer py-4 text-center text-xs text-brand-secondary">
       <span>SOC 2 Type II · FINRA-grade security · Privacy-first analytics</span>
     </footer>
   </div>
 </template>
+
+<style src="../assets/styles/auth.css"></style>

@@ -4,80 +4,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="Modify design Login and Registration views, added view Layout, Dashboard from wireframes with uses data from mocs">
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/portfolioList/PortfoliosDeleteDialog.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/portfolioList/PortfoliosSidebar.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/stores/portfoliosList.ts" afterDir="false" />
+    <list default="true" id="0258835a-e506-4a24-8782-f262576bbc62" name="Changes" comment="Fix design, add new fonts, color-gamma. Addaptive app for all displays">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/App.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/api/client.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/client.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/generated/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/generated/api.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/generated/base.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/generated/base.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/generated/common.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/generated/common.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/generated/configuration.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/generated/configuration.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/generated/docs/DefaultApi.md" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/generated/docs/DefaultApi.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/generated/docs/RiskAssessmentCreateRequestDto.md" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/generated/docs/RiskAssessmentCreateRequestDto.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/generated/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/generated/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/portfolioService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/portfolioService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api/riskService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/riskService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/assets/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/assets/main.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/BaseAlert.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/BaseAlert.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/BaseInput.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/BaseInput.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/BaseTable.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/BaseTable.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/PasswordRequirements.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/PasswordRequirements.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/ToastContainer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/ToastContainer.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard/Alerts.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard/Alerts.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard/HistoryLog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard/HistoryLog.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard/MetricsGrid.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard/MetricsGrid.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard/PortfolioAllocation.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard/PortfolioAllocation.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard/Watchlist.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard/Watchlist.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/icons/PortfolioIcons.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/icons/PortfolioIcons.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/icons/RiskIcons.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/icons/RiskIcons.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioAddForms.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioAddForms.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/icons/AuthIcons.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/icons/AuthIcons.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioHeader.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioHeader.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioMetrics.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioMetrics.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioPositionsTable.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/portfolio/PortfolioPositionsTable.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/portfolioList/PortfoliosSidebar.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/portfolioList/PortfoliosSidebar.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/risk/RiskAssistantChat.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/risk/RiskAssistantChat.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/risk/RiskCoreGrid.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/risk/RiskCoreGrid.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/risk/RiskHeader.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/risk/RiskHeader.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/risk/RiskInsightsCard.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/risk/RiskInsightsCard.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/risk/RiskSheduleLabel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/risk/RiskSheduleLabel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/composables/useAppLayout.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/composables/useDashboard.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/composables/useLoginForm.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/composables/usePortfolioDetails.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/composables/usePortfolios.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/composables/useRegisterForm.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/composables/useRisk.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/composables/portfolio/usePortfolios.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/composables/portfolio/usePortfolios.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/layouts/AppLayout.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/layouts/AppLayout.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/mocks/authHandlers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/mocks/authHandlers.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/mocks/browser.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/mocks/browser.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/mocks/init.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/mocks/init.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/mocks/mainHandlers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/mocks/mainHandlers.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/mocks/portfolioHandlers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/mocks/portfolioHandlers.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/mocks/riskHandlers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/mocks/riskHandlers.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/router/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/router/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/services/authService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/services/authService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/services/dashboardService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/services/dashboardService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/services/portfoliosService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/services/portfoliosService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/services/riskService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/services/riskService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/stores/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/stores/auth.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/stores/dashboard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/stores/dashboard.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/stores/portfolios.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/stores/portfolios.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/stores/risk.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/stores/risk.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/stores/toast.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/stores/toast.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/types/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/types/portfolios.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/types/portfolios.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/types/risk.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/types/risk.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/utils/errorMapper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/errorMapper.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/utils/riskStyle.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/riskStyle.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/tools/continuous-resize.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/tools/continuous-resize.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/tools/inspect-text-overflow.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/tools/inspect-text-overflow.mjs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/views/DashboardView.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/views/DashboardView.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/views/LoginView.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/views/LoginView.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/views/PortfolioDetailsView.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/views/PortfolioDetailsView.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/views/PortfoliosView.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/views/PortfoliosView.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/views/RegisterView.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/views/RegisterView.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/views/RiskAnalysisView.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/views/RiskAnalysisView.vue" afterDir="false" />
     </list>
@@ -142,61 +88,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0005806675372975" />
-      <entry key="MS500" value="1.229042036378347" />
-      <entry key="S2" value="2.0953993856024082" />
-      <entry key="S5" value="3.760036362227602" />
-      <entry key="S10" value="5.9652659971949555" />
-      <entry key="S30" value="10.494262694572164" />
-      <entry key="S60" value="14.672616308267218" />
-      <entry key="M2" value="27.23832795487466" />
-      <entry key="M5" value="97.30761439799296" />
-      <entry key="M10" value="236.22695235713977" />
-      <entry key="M15" value="367.2599309636042" />
-      <entry key="M30" value="703.1559152102085" />
-      <entry key="H1" value="1204.505371220946" />
-      <entry key="H2" value="1767.6471470541026" />
-      <entry key="H4" value="2230.316206916829" />
-      <entry key="D1" value="3061.7109826534875" />
-      <entry key="W1" value="3543.173878579775" />
+      <entry key="MS100" value="1.0865762655811697" />
+      <entry key="MS500" value="1.7158242915390223" />
+      <entry key="S2" value="4.248368417199437" />
+      <entry key="S5" value="10.516628386926245" />
+      <entry key="S10" value="16.901507929685977" />
+      <entry key="S30" value="24.937279609250012" />
+      <entry key="S60" value="29.28294037561917" />
+      <entry key="M2" value="39.478801691880925" />
+      <entry key="M5" value="75.2930620912547" />
+      <entry key="M10" value="135.32896167793484" />
+      <entry key="M15" value="200.26837845458246" />
+      <entry key="M30" value="489.52923928213085" />
+      <entry key="H1" value="1285.5800044213063" />
+      <entry key="H2" value="2976.6514786048047" />
+      <entry key="H4" value="5474.817877412671" />
+      <entry key="D1" value="14001.395474379686" />
+      <entry key="W1" value="22885.351330466012" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="5.348417184553411E-241" />
-      <entry key="S30" value="1.183789018475816E-80" />
-      <entry key="S60" value="1.5691135479802623E-40" />
-      <entry key="M2" value="1.9640479079074753E-20" />
-      <entry key="M5" value="2.4420670589357625E-8" />
-      <entry key="M10" value="2.741222998536035E-4" />
-      <entry key="M15" value="0.006857209631949143" />
-      <entry key="M30" value="0.2785872089062043" />
-      <entry key="H1" value="2.553069961497591" />
-      <entry key="H2" value="8.423231557234033" />
-      <entry key="H4" value="15.632842974891267" />
-      <entry key="D1" value="33.58395085535913" />
-      <entry key="W1" value="45.18742262402687" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="3.275079391736755E-237" />
+      <entry key="M10" value="1.003867721840908E-118" />
+      <entry key="M15" value="3.509960066418582E-79" />
+      <entry key="M30" value="1.9931434040959404E-39" />
+      <entry key="H1" value="2.1594910234929004E-19" />
+      <entry key="H2" value="2.449757429011688E-9" />
+      <entry key="H4" value="2.665999952975308E-4" />
+      <entry key="D1" value="5.388097936073151" />
+      <entry key="W1" value="34.7928117634092" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9867935923626713" />
-      <entry key="MS500" value="1.2247012636723262" />
-      <entry key="S2" value="2.0929998205151463" />
-      <entry key="S5" value="3.758177878643203" />
-      <entry key="S10" value="5.963756858261448" />
-      <entry key="S30" value="10.493350402823294" />
-      <entry key="S60" value="14.671942674619823" />
-      <entry key="M2" value="27.23760559431588" />
-      <entry key="M5" value="97.30645668286073" />
-      <entry key="M10" value="236.225811319143" />
-      <entry key="M15" value="367.26530357200147" />
-      <entry key="M30" value="703.4326094027086" />
-      <entry key="H1" value="1207.054833466726" />
-      <entry key="H2" value="1776.0654426893548" />
-      <entry key="H4" value="2245.9446987558317" />
-      <entry key="D1" value="3095.29332079961" />
-      <entry key="W1" value="3588.360972708489" />
+      <entry key="MS100" value="0.9946100072346257" />
+      <entry key="MS500" value="1.6882454000045648" />
+      <entry key="S2" value="4.233536289465208" />
+      <entry key="S5" value="10.50325397435261" />
+      <entry key="S10" value="16.891029511025383" />
+      <entry key="S30" value="24.932174095587897" />
+      <entry key="S60" value="29.279896890183227" />
+      <entry key="M2" value="39.47660765324876" />
+      <entry key="M5" value="75.29120538237221" />
+      <entry key="M10" value="135.32728930187648" />
+      <entry key="M15" value="200.2668354427278" />
+      <entry key="M30" value="489.5277869394181" />
+      <entry key="H1" value="1285.578478374285" />
+      <entry key="H2" value="2976.649876045391" />
+      <entry key="H4" value="5474.8167089894405" />
+      <entry key="D1" value="14006.782669865459" />
+      <entry key="W1" value="22920.1437404751" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -211,47 +157,47 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.CoreApplication.executor": "Run",
-    "Application.Unnamed.executor": "Run",
-    "Maven.core [spotless:apply...].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "frontend",
-    "ignore.virus.scanning.warn.message": "true",
-    "javascript.nodejs.core.library.configured.version": "26.13.0",
-    "javascript.nodejs.core.library.typings.version": "26.6.6",
-    "javascript.preferred.runtime.type.id": "node",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/profi/WebstormProjects/risklens",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "node",
-    "nodejs_package_manager_path": "C:\\Program Files\\nodejs\\npm.cmd",
-    "prettierjs.PrettierConfiguration.Package": "C:\\Users\\profi\\WebstormProjects\\risklens\\frontend\\node_modules\\prettier",
-    "settings.editor.selected.configurable": "com.github.blarc.ai.commits.intellij.plugin.settings.AppSettingsConfigurable",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\Users\\profi\\WebstormProjects\\risklens\\frontend\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.CoreApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.core [spotless:apply...].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;frontend&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;26.13.0&quot;,
+    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;26.6.6&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/profi/WebstormProjects/risklens&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;C:\\Program Files\\nodejs\\npm.cmd&quot;,
+    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;C:\\Users\\profi\\WebstormProjects\\risklens\\frontend\\node_modules\\prettier&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;ml.llm.AcpAgentsConfigurable&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\profi\\WebstormProjects\\risklens\\frontend\\node_modules\\typescript\\lib&quot;
   },
-  "keyToStringList": {
-    "vue.recent.templates": [
-      "Vue Composition API Component"
+  &quot;keyToStringList&quot;: {
+    &quot;vue.recent.templates&quot;: [
+      &quot;Vue Composition API Component&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\profi\WebstormProjects\risklens\frontend\src" />
@@ -300,6 +246,7 @@
       <workItem from="1793965161959" duration="101000" />
       <workItem from="1793965281030" duration="1942000" />
       <workItem from="1793967838144" duration="8525000" />
+      <workItem from="1796586893883" duration="1095000" />
     </task>
     <task id="LOCAL-00001" summary="frontend(merge): Resolve merge conflicts">
       <option name="closed" value="true" />
@@ -373,7 +320,39 @@
       <option name="project" value="LOCAL" />
       <updated>1793970054435</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Fixes delete hardcodes, edit comments on english. Aded: List of portfolios: table, pagination, creation, deletion with confirmation, empty state,Portfolio details: positions, a form for adding/editing/deleting (with validation matching the API), and total value, Risk details: score + color-coded level badge, VaR, method selection, &quot;Calculate&quot; button, and calculation history, chart.js (doughnat) and bars, export buttons with conditions load/error">
+      <option name="closed" value="true" />
+      <created>1796359306826</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796359306827</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Fixes delete hardcodes, edit comments on english. Aded: List of portfolios: table, pagination, creation, deletion with confirmation, empty state,Portfolio details: positions, a form for adding/editing/deleting (with validation matching the API), and total value, Risk details: score + color-coded level badge, VaR, method selection, &quot;Calculate&quot; button, and calculation history, chart.js (doughnat) and bars, export buttons with conditions load/error">
+      <option name="closed" value="true" />
+      <created>1796359390967</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796359390967</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Fixes delete hardcodes, edit comments on english. Aded: List of portfolios: table, pagination, creation, deletion with confirmation, empty state,Portfolio details: positions, a form for adding/editing/deleting (with validation matching the API), and total value, Risk details: score + color-coded level badge, VaR, method selection, &quot;Calculate&quot; button, and calculation history, chart.js (doughnat) and bars, export buttons with conditions load/error">
+      <option name="closed" value="true" />
+      <created>1796359412108</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796359412108</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Fix design, add new fonts, color-gamma. Addaptive app for all displays">
+      <option name="closed" value="true" />
+      <created>1796587146334</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1796587146335</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -436,6 +415,8 @@
     <MESSAGE value="feat(" />
     <MESSAGE value="feat(frontend): add portfolio mock handlers and mock support toggle" />
     <MESSAGE value="Modify design Login and Registration views, added view Layout, Dashboard from wireframes with uses data from mocs" />
-    <option name="LAST_COMMIT_MESSAGE" value="Modify design Login and Registration views, added view Layout, Dashboard from wireframes with uses data from mocs" />
+    <MESSAGE value="Fixes delete hardcodes, edit comments on english. Aded: List of portfolios: table, pagination, creation, deletion with confirmation, empty state,Portfolio details: positions, a form for adding/editing/deleting (with validation matching the API), and total value, Risk details: score + color-coded level badge, VaR, method selection, &quot;Calculate&quot; button, and calculation history, chart.js (doughnat) and bars, export buttons with conditions load/error" />
+    <MESSAGE value="Fix design, add new fonts, color-gamma. Addaptive app for all displays" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix design, add new fonts, color-gamma. Addaptive app for all displays" />
   </component>
 </project>

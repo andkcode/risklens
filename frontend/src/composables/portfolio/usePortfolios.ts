@@ -2,12 +2,18 @@ import { ref, computed, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import { usePortfoliosListStore } from '../../stores/portfoliosList';
+import { usePortfolioSidebar } from './usePortfolioSidebar';
 import type { PortfolioCreationFormData, PortfolioSummary } from '../../types/portfolios';
 
 export function usePortfolios() {
   const router = useRouter();
   const route = useRoute();
   const store = usePortfoliosListStore();
+  const {
+    selectPortfolio,
+    clearSelectedPortfolio,
+    close: closePortfolioSidebar,
+  } = usePortfolioSidebar();
 
   const {
     portfolios,
@@ -32,6 +38,8 @@ export function usePortfolios() {
   const totalPages = computed(() => Math.max(1, storeTotalPages.value));
 
   const handleSelect = (id: string | number) => {
+    selectPortfolio(id);
+    if (window.matchMedia('(max-width: 767px)').matches) closePortfolioSidebar();
     void router.push({ name: 'portfolio-detail', params: { id: String(id) } });
   };
 
@@ -77,6 +85,7 @@ export function usePortfolios() {
 
     try {
       await store.deletePortfolio(targetId);
+      clearSelectedPortfolio(targetId);
       portfolioToDelete.value = null;
       if (String(selectedId.value) === String(targetId)) {
         await router.replace({ name: 'portfolios' });
@@ -87,6 +96,8 @@ export function usePortfolios() {
   };
 
   onMounted(() => {
+    const routePortfolioId = route.params.id;
+    if (typeof routePortfolioId === 'string') selectPortfolio(routePortfolioId);
     void store.fetchPortfolios();
   });
 

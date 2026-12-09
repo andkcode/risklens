@@ -1,0 +1,107 @@
+.app-header {
+  height: calc(4rem + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+.app-header-search {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + (100vw - 100%) / 2);
+  width: min(28rem, calc(100% - 22rem));
+  height: 2.75rem;
+  max-height: 2.75rem;
+  align-self: center;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+.app-header-search > div {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-header-search .base-input-shell {
+  height: 100%;
+  min-height: 0;
+}
+
+.app-header-search .base-input-control {
+  height: 1.5rem;
+  min-height: 0;
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .app-header-search {
+    position: static;
+    left: auto;
+    flex: 1 1 0%;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin-left: clamp(0.75rem, 2vw, 1.25rem);
+    transform: none;
+  }
+}
+
+.app-sidebar {
+  top: calc(4rem + env(safe-area-inset-top, 0px));
+  left: env(safe-area-inset-left, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-main-full {
+  top: calc(4rem + env(safe-area-inset-top, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@media (max-width: 424px) {
+  .app-header {
+    height: calc(4rem + env(safe-area-inset-top, 0px) + 0.5rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  }
+
+  .app-main:not(.app-main-full) {
+    padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (min-width: 320px) and (max-width: 424px) {
+  .app-main .base-card,
+  .app-main .base-card article,
+  .app-main .base-card .dashboard-item-enter {
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  .app-main:not(.app-main-full) > div {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .app-main:not(.app-main-full) > div {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (min-width: 320px) and (max-width: 1280px) {
+  .app-main:has(.dashboard-screen),
+  .app-main:has(.risk-analysis-screen) {
+    height: 100dvh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    direction: rtl;
+  }
+
+  .app-main:has(.dashboard-screen) > div,
+  .app-main:has(.risk-analysis-screen) > div {
+    direction: ltr;
+  }
+}

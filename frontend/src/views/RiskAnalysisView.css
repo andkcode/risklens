@@ -1,0 +1,456 @@
+/* Keep delayed content visible if the browser throttles entrance animations. */
+.risk-analysis-screen .dashboard-content-enter,
+.risk-analysis-screen .risk-module-item-enter,
+.risk-analysis-screen .metric-card {
+  animation-name: risk-content-enter;
+  animation-duration: 180ms;
+  animation-delay: 0ms;
+  animation-fill-mode: none;
+  animation-timing-function: ease-out;
+}
+
+@keyframes risk-content-enter {
+  from {
+    transform: translateY(0.25rem);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 320px) and (max-width: 639px) {
+  .risk-analysis-screen table.risk-history-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .risk-analysis-screen table.risk-history-table th,
+  .risk-analysis-screen table.risk-history-table td {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.625rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(1),
+  .risk-analysis-screen table.risk-history-table td:nth-child(1) {
+    width: 32%;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(2),
+  .risk-analysis-screen table.risk-history-table td:nth-child(2) {
+    width: 22%;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(3),
+  .risk-analysis-screen table.risk-history-table td:nth-child(3) {
+    width: 15%;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(4),
+  .risk-analysis-screen table.risk-history-table td:nth-child(4) {
+    width: 31%;
+  }
+}
+
+@media (max-width: 767px) {
+  .risk-analysis-screen table.risk-history-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+}
+
+.risk-analysis-screen .risk-history-table-wrapper {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.risk-analysis-screen table.risk-history-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.risk-analysis-screen table.risk-history-table th,
+.risk-analysis-screen table.risk-history-table td {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .risk-analysis-screen table.risk-history-table th,
+  .risk-analysis-screen table.risk-history-table td {
+    padding: 0.5rem 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(1),
+  .risk-analysis-screen table.risk-history-table td:nth-child(1) {
+    width: 37%;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(2),
+  .risk-analysis-screen table.risk-history-table td:nth-child(2) {
+    width: 25%;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(3),
+  .risk-analysis-screen table.risk-history-table td:nth-child(3) {
+    width: 14%;
+  }
+
+  .risk-analysis-screen table.risk-history-table th:nth-child(4),
+  .risk-analysis-screen table.risk-history-table td:nth-child(4) {
+    width: 24%;
+  }
+}
+
+@media (min-width: 320px) and (max-width: 639px) {
+  .risk-analysis-screen .risk-page-heading {
+    margin-inline: 0;
+  }
+
+  .risk-analysis-screen .risk-page-heading h1 {
+    font-size: clamp(1.125rem, 5vw, 1.375rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .risk-analysis-screen .risk-page-heading > div:first-child > p:last-child {
+    line-height: 1.4;
+  }
+
+  .risk-analysis-screen .risk-export-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .risk-analysis-screen .risk-export-actions > button {
+    min-width: 0;
+    min-height: 2.75rem;
+    justify-content: center;
+    padding-inline: 0.5rem;
+    white-space: normal;
+  }
+
+  .risk-analysis-screen .risk-export-actions > button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .risk-analysis-screen .risk-calculation-form {
+    gap: 0.75rem;
+  }
+
+  .risk-analysis-screen .risk-calculation-form > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .risk-analysis-screen .risk-history-table-wrapper {
+    min-width: 0;
+    overflow-x: visible;
+  }
+
+  .risk-analysis-screen .risk-history-pagination {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 0.5rem;
+  }
+
+  .risk-analysis-screen .risk-history-pagination > span {
+    grid-column: 1 / -1;
+  }
+
+  .risk-analysis-screen .risk-history-pagination > button {
+    min-height: 2.75rem;
+  }
+
+  .risk-analysis-screen .schedule-toolbar {
+    min-width: 0;
+  }
+
+  .risk-analysis-screen .schedule-mobile-list {
+    display: grid;
+  }
+
+  .risk-analysis-screen .schedule-mobile-item {
+    min-width: 0;
+  }
+
+  .risk-analysis-screen .schedule-table {
+    display: none;
+  }
+}
+
+@media (min-width: 320px) and (max-width: 425px) {
+  .risk-analysis-screen .risk-page-heading {
+    gap: 0.5rem;
+  }
+
+  .risk-analysis-screen .risk-page-heading > div:first-child > p:first-child {
+    margin-bottom: 0.125rem;
+    font-size: 0.625rem;
+    line-height: 1.25;
+  }
+
+  .risk-analysis-screen .risk-page-heading h1 {
+    font-size: clamp(1rem, 4vw, 1.125rem);
+    line-height: 1.2;
+  }
+
+  .risk-analysis-screen .risk-page-heading > div:first-child > p:last-child {
+    max-width: 38rem;
+    margin-top: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .risk-analysis-screen .risk-export-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .risk-analysis-screen .risk-export-actions > button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .risk-analysis-screen .risk-export-actions > button:last-child {
+    grid-column: auto;
+  }
+
+  .risk-analysis-screen .risk-export-actions > button > svg {
+    flex: 0 0 auto;
+    margin: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .risk-analysis-screen .risk-page-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .risk-analysis-screen .risk-export-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .risk-analysis-screen .risk-calculation-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .risk-analysis-screen .risk-calculation-form > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 840px) {
+  .risk-analysis-screen .risk-schedule-card .schedule-mobile-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .risk-analysis-screen .risk-schedule-card .schedule-table {
+    display: none;
+  }
+}
+
+@media (min-width: 2001px) {
+  .risk-analysis-screen .risk-module-layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'calculation assessment assistant'
+      'schedule schedule insights';
+    grid-auto-rows: minmax(30rem, auto);
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .risk-analysis-screen .risk-calculation-history-layout,
+  .risk-analysis-screen .risk-schedule-insights-layout {
+    display: contents;
+  }
+
+  .risk-analysis-screen .risk-calculation-item {
+    grid-area: calculation;
+  }
+
+  .risk-analysis-screen .risk-assessment-item {
+    grid-area: assessment;
+  }
+
+  .risk-analysis-screen .risk-schedule-item {
+    grid-area: schedule;
+  }
+
+  .risk-analysis-screen .risk-calculation-item,
+  .risk-analysis-screen .risk-assessment-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .risk-analysis-screen .risk-calculation-item > div:last-child,
+  .risk-analysis-screen .risk-assessment-item > div:last-child {
+    flex: 1 1 auto;
+  }
+
+  .risk-analysis-screen .risk-calculation-item > div:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .risk-analysis-screen .risk-calculation-form {
+    flex: 1 1 auto;
+    align-content: center;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 2000px) {
+  .risk-analysis-screen .risk-module-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'calculation assessment'
+      'schedule schedule'
+      'insights assistant';
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .risk-analysis-screen .risk-calculation-history-layout,
+  .risk-analysis-screen .risk-schedule-insights-layout {
+    display: contents;
+  }
+
+  .risk-analysis-screen .risk-calculation-item {
+    grid-area: calculation;
+  }
+
+  .risk-analysis-screen .risk-assessment-item {
+    grid-area: assessment;
+    min-width: 0;
+  }
+
+  .risk-analysis-screen .risk-schedule-item {
+    grid-area: schedule;
+  }
+}
+
+@media (min-width: 1024px) {
+  .risk-analysis-screen .risk-calculation-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .risk-analysis-screen .risk-calculation-form > div > label {
+    display: flex;
+    min-height: 2rem;
+    align-items: flex-end;
+    line-height: 1.25;
+  }
+
+  .risk-analysis-screen .risk-calculation-form > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (min-width: 2001px) {
+  .risk-analysis-screen .risk-calculation-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .risk-analysis-screen .risk-calculation-form > button {
+    grid-column: auto;
+  }
+
+  .risk-analysis-screen table.risk-history-table th {
+    padding: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .risk-analysis-screen table.risk-history-table td {
+    padding: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 639px) {
+  .risk-analysis-screen :is(p, label, th, td, button) {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .risk-analysis-screen :is(span, small, dt, dd) {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+
+  .risk-analysis-screen h1 {
+    font-size: 1.125rem;
+  }
+
+  .risk-analysis-screen h2 {
+    font-size: 0.875rem;
+  }
+
+  .risk-analysis-screen h3 {
+    font-size: 0.8125rem;
+  }
+
+  .risk-analysis-screen h4 {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .risk-analysis-screen .risk-page-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .risk-analysis-screen .risk-calculation-item,
+  .risk-analysis-screen .risk-assessment-item,
+  .risk-analysis-screen .risk-schedule-item,
+  .risk-analysis-screen .risk-insights-item,
+  .risk-analysis-screen .risk-assistant-grid-item {
+    grid-area: auto;
+    min-width: 0;
+  }
+
+  .risk-analysis-screen .risk-export-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .risk-analysis-screen .risk-module-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    gap: 1.5rem;
+  }
+
+  .risk-analysis-screen .risk-calculation-history-layout,
+  .risk-analysis-screen .risk-schedule-insights-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

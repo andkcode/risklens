@@ -13,41 +13,41 @@ defineProps<{
     <ul class="space-y-1">
       <li
         class="flex items-center gap-2"
-        :class="hasMinLength ? 'text-emerald-500' : 'text-brand-secondary'"
+        :class="hasMinLength ? 'text-market-success' : 'text-brand-secondary'"
       >
         <span
           class="size-1.5 rounded-full"
-          :class="hasMinLength ? 'bg-emerald-500' : 'bg-brand-border'"
+          :class="hasMinLength ? 'bg-market-success' : 'bg-brand-border'"
         ></span>
         <span>At least 8 characters</span>
       </li>
       <li
         class="flex items-center gap-2"
-        :class="hasUpperCase ? 'text-emerald-500' : 'text-brand-secondary'"
+        :class="hasUpperCase ? 'text-market-success' : 'text-brand-secondary'"
       >
         <span
           class="size-1.5 rounded-full"
-          :class="hasUpperCase ? 'bg-emerald-500' : 'bg-brand-border'"
+          :class="hasUpperCase ? 'bg-market-success' : 'bg-brand-border'"
         ></span>
         <span>At least one uppercase letter</span>
       </li>
       <li
         class="flex items-center gap-2"
-        :class="hasNumber ? 'text-emerald-500' : 'text-brand-secondary'"
+        :class="hasNumber ? 'text-market-success' : 'text-brand-secondary'"
       >
         <span
           class="size-1.5 rounded-full"
-          :class="hasNumber ? 'bg-emerald-500' : 'bg-brand-border'"
+          :class="hasNumber ? 'bg-market-success' : 'bg-brand-border'"
         ></span>
         <span>At least one number</span>
       </li>
       <li
         class="flex items-center gap-2"
-        :class="hasSpecialChar ? 'text-emerald-500' : 'text-brand-secondary'"
+        :class="hasSpecialChar ? 'text-market-success' : 'text-brand-secondary'"
       >
         <span
           class="size-1.5 rounded-full"
-          :class="hasSpecialChar ? 'bg-emerald-500' : 'bg-brand-border'"
+          :class="hasSpecialChar ? 'bg-market-success' : 'bg-brand-border'"
         ></span>
         <span>At least one special character (!@#$%^&*)</span>
       </li>

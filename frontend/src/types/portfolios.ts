@@ -29,6 +29,7 @@ export interface PortfolioPosition {
 export interface NewPortfolioPosition {
   assetType: 'stock' | 'crypto';
   ticker: string;
+  name?: string;
   quantity: number;
   price: number;
   date?: string;
@@ -37,6 +38,7 @@ export interface NewPortfolioPosition {
 
 export interface StockFormModel {
   ticker: string;
+  name: string;
   quantity: string | number;
   price: string | number;
   date: string;
@@ -44,6 +46,7 @@ export interface StockFormModel {
 
 export interface CryptoFormModel {
   search: string;
+  name: string;
   quantity: string | number;
   price: string | number;
   network: string;
