@@ -17,6 +17,9 @@ const {
   togglePasswordVisibility,
   handleSubmit,
   register,
+  mocksEnabled,
+  demoUser,
+  loginAsDemo,
 } = useLoginForm();
 </script>
 
@@ -125,6 +128,27 @@ const {
             <span>{{ isLoading ? 'Authenticating...' : 'Sign in securely' }}</span>
           </BaseButton>
         </form>
+
+        <!-- Mock mode only: one-click login without a backend -->
+        <div
+          v-if="mocksEnabled"
+          class="mt-4 rounded-lg border border-dashed border-brand-accent/40 bg-brand-surface p-3 text-center text-xs text-brand-secondary"
+        >
+          <p class="mb-2">
+            <span class="font-semibold text-brand-accent">Mock mode</span> · {{ demoUser.email }} /
+            {{ demoUser.password }}
+          </p>
+          <BaseButton
+            variant="secondary"
+            class="w-full"
+            size="md"
+            type="button"
+            :disabled="isLoading"
+            @click="loginAsDemo"
+          >
+            <span>Sign in as demo user</span>
+          </BaseButton>
+        </div>
 
         <div class="auth-switch mt-6 text-center text-sm text-brand-secondary">
           <span>Don't have an account?</span>

@@ -2,6 +2,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../stores/auth';
 import { getApiErrorMessage } from '../../utils/apiError';
+import { DEMO_USER, MOCKS_ENABLED } from '../../mocks/config';
 
 export function useLoginForm() {
   const router = useRouter();
@@ -51,6 +52,15 @@ export function useLoginForm() {
   };
 
   /**
+   * Mock mode only: fill in the seeded demo account and sign in
+   */
+  const loginAsDemo = async () => {
+    email.value = DEMO_USER.email;
+    password.value = DEMO_USER.password;
+    await handleSubmit();
+  };
+
+  /**
    * Navigate to registration view
    */
   const register = () => {
@@ -69,5 +79,8 @@ export function useLoginForm() {
     togglePasswordVisibility,
     handleSubmit,
     register,
+    mocksEnabled: MOCKS_ENABLED,
+    demoUser: DEMO_USER,
+    loginAsDemo,
   };
 }

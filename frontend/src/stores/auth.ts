@@ -2,14 +2,15 @@ import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import { authService } from '../services/authService';
 import type { User } from '../types/auth';
+import { MOCKS_ENABLED } from '../mocks/config';
 
 export type { User } from '../types/auth';
 
 export const useAuthStore = defineStore('auth', () => {
-  const mocksEnabled = import.meta.env.DEV;
   const storedToken = localStorage.getItem('access_token');
 
-  if (!mocksEnabled && storedToken?.startsWith('mock-jwt-token-')) {
+  // Drop stale mock tokens when running against the real backend
+  if (!MOCKS_ENABLED && storedToken?.startsWith('mock-jwt-token-')) {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
   }
