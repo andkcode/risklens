@@ -1,17 +1,35 @@
+<script setup lang="ts">
+import { useRouter } from 'vue-router';
+import EmptyState from '../components/feedback/EmptyState.vue';
+import BrandLogo from '../components/layout/BrandLogo.vue';
+
+const router = useRouter();
+
+const goToDashboard = () => {
+  void router.push({ name: 'dashboard' });
+};
+</script>
+
 <template>
-  <main class="grid min-h-screen place-items-center bg-brand-bg px-5">
-    <div class="text-center">
-      <p class="font-mono text-lg font-semibold text-brand-accent">404</p>
-      <h1 class="mt-2 text-2xl font-bold text-brand-primary">Page not found</h1>
-      <p class="mt-2 text-sm text-brand-secondary">
-        This page may have moved or the address may be incorrect.
-      </p>
-      <RouterLink
-        to="/login"
-        class="mt-6 inline-flex min-h-10 items-center rounded-lg bg-brand-action px-4 py-2 text-sm font-semibold text-white hover:bg-brand-action-active"
+  <div class="flex min-h-dvh flex-col bg-brand-bg text-brand-primary">
+    <header
+      class="flex h-[calc(3.5rem+env(safe-area-inset-top,0px))] shrink-0 items-center border-b border-brand-border bg-brand-sidebar/90 px-4 pt-[env(safe-area-inset-top,0px)] backdrop-blur sm:px-6 xl:px-8"
+    >
+      <BrandLogo />
+    </header>
+
+    <main class="grid flex-1 place-items-center px-4 py-8">
+      <EmptyState
+        title="Page not found"
+        :heading-level="1"
+        description="This page may have moved or the address may be incorrect."
+        action-label="Go to dashboard"
+        @action="goToDashboard"
       >
-        Return to sign in
-      </RouterLink>
-    </div>
-  </main>
+        <template #icon>
+          <span class="font-mono text-3xl font-semibold text-brand-accent">404</span>
+        </template>
+      </EmptyState>
+    </main>
+  </div>
 </template>

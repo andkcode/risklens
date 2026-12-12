@@ -1,4 +1,7 @@
 import { http, HttpResponse } from 'msw';
+import { REPORT_MIME, renderReport } from '../reports/build';
+import { buildRiskReport } from '../reports/riskReport';
+import { getMockPortfolioName } from './portfolioHandlers';
 import type {
   RiskMetricsData,
   RiskTimelineItem,
@@ -69,48 +72,127 @@ function createAssessment(portfolioId: string, method: RiskMethod): RiskAssessme
   };
 }
 
-function escapePdfText(value: string): string {
-  return value.replace(/[\\()]/g, '\\$&');
-}
+export const mockRiskMetrics: RiskMetricsData = {
+  overallScore: 20,
+  overallLevel: 'Low',
+  scoreChange: 4,
+  varAmount: '-$14,250',
+  varPercentage: '-3.8%',
+  stressCrashPercent: '-20%',
+  stressAmount: '-$92,840',
+  stressDrawdown: '24.9%',
+  stressRecoveryMonths: '8–14',
+  varConfidence: 95,
+  varHorizonDays: 1,
+  varMethodology: 'Historical simulation · 500 observations',
+  stressScenario: 'Market crash scenario · 2008 / 2020',
+  stressSeverity: 'Severe · historical stress periods',
+  heatmapAssetsCount: 9,
+  heatmapStats: [
+    { level: 'High', percentage: 42, count: 5 },
+    { level: 'Medium', percentage: 33, count: 1 },
+    { level: 'Low', percentage: 25, count: 3 },
+  ],
+};
 
-function createPdfReport(assessment: RiskAssessment): string {
-  const lines = [
-    'Portfolio Risk Assessment Report',
-    `Assessment: ${assessment.id}`,
-    `Portfolio: ${assessment.portfolioId}`,
-    `Calculated: ${assessment.calculatedAt}`,
-    `Method: ${assessment.method || 'SCORING'}`,
-    `Risk score: ${assessment.riskScore}`,
-    `VaR 95%: ${assessment.var95}`,
-    `Volatility: ${assessment.volatility}`,
-    `Maximum drawdown: ${assessment.maxDrawdown}`,
-    `Sharpe ratio: ${assessment.sharpeRatio}`,
-  ];
-  const content = lines
-    .map((line, index) => `BT /F1 12 Tf 50 ${780 - index * 24} Td (${escapePdfText(line)}) Tj ET`)
-    .join('\n');
-  const objects = [
-    '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
-  ];
-  let document = '%PDF-1.4\n';
-  const offsets = [0];
-  objects.forEach((object, index) => {
-    offsets.push(document.length);
-    document += `${index + 1} 0 obj\n${object}\nendobj\n`;
-  });
-  const xrefOffset = document.length;
-  document += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  document += offsets
-    .slice(1)
-    .map((offset) => `${String(offset).padStart(10, '0')} 00000 n \n`)
-    .join('');
-  document += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
-  return document;
-}
+export const mockRiskTimeline: RiskTimelineItem[] = [
+  {
+    id: '1',
+    name: 'Bitcoin',
+    category: 'Crypto',
+    ticker: 'BTC',
+    badgeLetter: 'B',
+    liquidityScore: 92,
+    volatility: '68.4%',
+    scheduleLabel: 'Liquid · No lockup',
+    scheduleProgressPercent: 100,
+    riskLevel: 'High',
+  },
+  {
+    id: '2',
+    name: 'NVIDIA',
+    category: 'Stock',
+    ticker: 'NVDA',
+    badgeLetter: 'N',
+    liquidityScore: 96,
+    volatility: '52.1%',
+    scheduleLabel: 'Liquid · T+1',
+    scheduleProgressPercent: 85,
+    riskLevel: 'High',
+  },
+  {
+    id: '3',
+    name: 'Ethereum',
+    category: 'Crypto',
+    ticker: 'ETH',
+    badgeLetter: 'E',
+    liquidityScore: 88,
+    volatility: '61.7%',
+    scheduleLabel: '12.4 ETH unlock · 48d',
+    scheduleProgressPercent: 70,
+    riskLevel: 'High',
+  },
+  {
+    id: '4',
+    name: 'Tesla',
+    category: 'Stock',
+    ticker: 'TSLA',
+    badgeLetter: 'T',
+    liquidityScore: 94,
+    volatility: '46.8%',
+    scheduleLabel: 'Liquid · T+1',
+    scheduleProgressPercent: 60,
+    riskLevel: 'Medium',
+  },
+  {
+    id: '5',
+    name: 'Apple',
+    category: 'Stock',
+    ticker: 'AAPL',
+    badgeLetter: 'A',
+    liquidityScore: 98,
+    volatility: '24.2%',
+    scheduleLabel: 'Liquid · T+1',
+    scheduleProgressPercent: 40,
+    riskLevel: 'Low',
+  },
+];
+
+export const mockRiskInsights: RiskInsightsData = {
+  primaryTitle: 'What is driving your portfolio risk?',
+  primaryDescription:
+    'Your portfolio has a 42% risk concentration in highly volatile crypto assets. Bitcoin and Ethereum contribute $8,420—or 59%—of total daily VaR. During stressed markets, their correlation with NVDA rises from 0.34 to 0.81, reducing the diversification you expect.',
+  items: [
+    {
+      id: '01',
+      number: '01',
+      title: 'Concentration exposure',
+      impact: 'High impact',
+      impactType: 'danger',
+      description:
+        'Three positions create 68% of downside risk despite representing 51% of market value.',
+    },
+    {
+      id: '02',
+      number: '02',
+      title: 'Stress correlation',
+      impact: 'High impact',
+      impactType: 'warning',
+      description:
+        'Crypto and growth equities increasingly move together during high-volatility periods.',
+    },
+    {
+      id: '03',
+      number: '03',
+      title: 'Liquidity resilience',
+      impact: 'Protective',
+      impactType: 'success',
+      description:
+        'Core positions remain highly liquid, supporting rapid execution if risk limits trigger.',
+    },
+  ],
+  recommendedActions: ['Rebalance recommended', 'High correlation alert', 'Set VaR limit'],
+};
 
 export const riskHandlers = [
   http.get('/api/risks/assessments', ({ request }) => {
@@ -144,7 +226,7 @@ export const riskHandlers = [
     return HttpResponse.json(assessment, { status: 201 });
   }),
 
-  http.get('/api/risks/assessments/:id/export', ({ params, request }) => {
+  http.get('/api/risks/assessments/:id/export', async ({ params, request }) => {
     const assessment = Object.values(assessmentHistory)
       .flat()
       .find((item) => item.id === String(params.id));
@@ -155,25 +237,22 @@ export const riskHandlers = [
     if (format !== 'csv' && format !== 'pdf') {
       return HttpResponse.json({ message: 'Unsupported report format.' }, { status: 400 });
     }
-    const isPdf = format === 'pdf';
-    const body = isPdf
-      ? createPdfReport(assessment)
-      : [
-          'Metric,Value',
-          `Assessment ID,${assessment.id}`,
-          `Portfolio ID,${assessment.portfolioId}`,
-          `Calculated at,${assessment.calculatedAt}`,
-          `Method,${assessment.method || 'SCORING'}`,
-          `Risk score,${assessment.riskScore}`,
-          `VaR 95%,${assessment.var95}`,
-          `Volatility,${assessment.volatility}`,
-          `Maximum drawdown,${assessment.maxDrawdown}`,
-          `Sharpe ratio,${assessment.sharpeRatio}`,
-        ].join('\r\n');
-    return new HttpResponse(body, {
+
+    // The same report builder the dashboard and portfolio exports use: every figure of the
+    // risk screen goes into the file, not just the headline numbers.
+    const report = buildRiskReport({
+      portfolioName: getMockPortfolioName(assessment.portfolioId),
+      assessment,
+      history: assessmentHistory[assessment.portfolioId] ?? [assessment],
+      metrics: mockRiskMetrics,
+      timeline: mockRiskTimeline,
+      insights: mockRiskInsights,
+    });
+    const blob = await renderReport(report, format);
+    return new HttpResponse(blob, {
       headers: {
-        'Content-Type': isPdf ? 'application/pdf' : 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="risk-assessment-${assessment.id}.${format}"`,
+        'Content-Type': REPORT_MIME[format],
+        'Content-Disposition': `attachment; filename="${report.fileBase}.${format}"`,
       },
     });
   }),
@@ -185,131 +264,11 @@ export const riskHandlers = [
     }),
   ),
 
-  http.get('/api/risks/metrics', () => {
-    const data: RiskMetricsData = {
-      overallScore: 20,
-      overallLevel: 'Low',
-      scoreChange: 4,
-      varAmount: '-$14,250',
-      varPercentage: '-3.8%',
-      stressCrashPercent: '-20%',
-      stressAmount: '-$92,840',
-      stressDrawdown: '24.9%',
-      stressRecoveryMonths: '8–14',
-      heatmapAssetsCount: 9,
-      heatmapStats: [
-        { level: 'High', percentage: 42, count: 5 },
-        { level: 'Medium', percentage: 33, count: 1 },
-        { level: 'Low', percentage: 25, count: 3 },
-      ],
-    };
-    return HttpResponse.json(data);
-  }),
+  http.get('/api/risks/metrics', () => HttpResponse.json(mockRiskMetrics)),
 
-  http.get('/api/risks/timeline', () => {
-    const data: RiskTimelineItem[] = [
-      {
-        id: '1',
-        name: 'Bitcoin',
-        category: 'Crypto',
-        ticker: 'BTC',
-        badgeLetter: 'B',
-        liquidityScore: 92,
-        volatility: '68.4%',
-        scheduleLabel: 'Liquid · No lockup',
-        scheduleProgressPercent: 100,
-        riskLevel: 'High',
-      },
-      {
-        id: '2',
-        name: 'NVIDIA',
-        category: 'Stock',
-        ticker: 'NVDA',
-        badgeLetter: 'N',
-        liquidityScore: 96,
-        volatility: '52.1%',
-        scheduleLabel: 'Liquid · T+1',
-        scheduleProgressPercent: 85,
-        riskLevel: 'High',
-      },
-      {
-        id: '3',
-        name: 'Ethereum',
-        category: 'Crypto',
-        ticker: 'ETH',
-        badgeLetter: 'E',
-        liquidityScore: 88,
-        volatility: '61.7%',
-        scheduleLabel: '12.4 ETH unlock · 48d',
-        scheduleProgressPercent: 70,
-        riskLevel: 'High',
-      },
-      {
-        id: '4',
-        name: 'Tesla',
-        category: 'Stock',
-        ticker: 'TSLA',
-        badgeLetter: 'T',
-        liquidityScore: 94,
-        volatility: '46.8%',
-        scheduleLabel: 'Liquid · T+1',
-        scheduleProgressPercent: 60,
-        riskLevel: 'Medium',
-      },
-      {
-        id: '5',
-        name: 'Apple',
-        category: 'Stock',
-        ticker: 'AAPL',
-        badgeLetter: 'A',
-        liquidityScore: 98,
-        volatility: '24.2%',
-        scheduleLabel: 'Liquid · T+1',
-        scheduleProgressPercent: 40,
-        riskLevel: 'Low',
-      },
-    ];
-    return HttpResponse.json(data);
-  }),
+  http.get('/api/risks/timeline', () => HttpResponse.json(mockRiskTimeline)),
 
-  http.get('/api/risks/insights', () => {
-    const data: RiskInsightsData = {
-      primaryTitle: 'What is driving your portfolio risk?',
-      primaryDescription:
-        'Your portfolio has a 42% risk concentration in highly volatile crypto assets. Bitcoin and Ethereum contribute $8,420—or 59%—of total daily VaR. During stressed markets, their correlation with NVDA rises from 0.34 to 0.81, reducing the diversification you expect.',
-      items: [
-        {
-          id: '01',
-          number: '01',
-          title: 'Concentration exposure',
-          impact: 'High impact',
-          impactType: 'danger',
-          description:
-            'Three positions create 68% of downside risk despite representing 51% of market value.',
-        },
-        {
-          id: '02',
-          number: '02',
-          title: 'Stress correlation',
-          impact: 'High impact',
-          impactType: 'warning',
-          description:
-            'Crypto and growth equities increasingly move together during high-volatility periods.',
-        },
-        {
-          id: '03',
-          number: '03',
-          title: 'Liquidity resilience',
-          impact: 'Protective',
-          impactType: 'success',
-          description:
-            'Core positions remain highly liquid, supporting rapid execution if risk limits trigger.',
-        },
-      ],
-      recommendedActions: ['Rebalance recommended', 'High correlation alert', 'Set VaR limit'],
-    };
-    return HttpResponse.json(data);
-  }),
+  http.get('/api/risks/insights', () => HttpResponse.json(mockRiskInsights)),
 
   http.get('/api/risks/chat', () => {
     const data: RiskChatMessage[] = [

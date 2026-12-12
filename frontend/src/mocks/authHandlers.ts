@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import type { RegisterData, LoginCredentials, AuthResponse, User } from '../types/auth';
+import { DEMO_USER } from './config';
 
 // Key for browser localStorage to persist mock users between reloads
 const MOCK_USERS_STORAGE_KEY = 'risk_lens_mock_db_users';
@@ -18,17 +19,15 @@ const getInitialUsers = (): MockUser[] => {
       console.warn('Unable to restore mock users from local storage.', error);
     }
   }
-  return [
-    {
-      id: '1',
-      email: 'john@company.com',
-      password: 'Password123!',
-      fullName: 'John Doe',
-    },
-  ];
+  return [{ ...DEMO_USER }];
 };
 
 let mockUsers: MockUser[] = getInitialUsers();
+
+// Guarantee the demo account exists even if localStorage holds an older user list
+if (!mockUsers.some((u) => u.email === DEMO_USER.email)) {
+  mockUsers = [{ ...DEMO_USER }, ...mockUsers];
+}
 
 // Helper to save users state
 const saveMockUsers = (users: MockUser[]) => {

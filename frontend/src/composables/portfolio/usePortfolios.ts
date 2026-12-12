@@ -9,11 +9,7 @@ export function usePortfolios() {
   const router = useRouter();
   const route = useRoute();
   const store = usePortfoliosListStore();
-  const {
-    selectPortfolio,
-    clearSelectedPortfolio,
-    close: closePortfolioSidebar,
-  } = usePortfolioSidebar();
+  const { selectPortfolio, clearSelectedPortfolio } = usePortfolioSidebar();
 
   const {
     portfolios,
@@ -39,7 +35,6 @@ export function usePortfolios() {
 
   const handleSelect = (id: string | number) => {
     selectPortfolio(id);
-    if (window.matchMedia('(max-width: 767px)').matches) closePortfolioSidebar();
     void router.push({ name: 'portfolio-detail', params: { id: String(id) } });
   };
 

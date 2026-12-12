@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router';
+import { computed } from 'vue';
 import { usePortfolios } from '../composables/portfolio/usePortfolios';
 import { usePortfolioSidebar } from '../composables/portfolio/usePortfolioSidebar';
-import PortfoliosSidebar from '../components/portfolioList/PortfoliosSidebar.vue';
-import PortfoliosAddModal from '../components/portfolioList/PortfoliosAddModal.vue';
-import PortfoliosDeleteDialog from '../components/portfolioList/PortfoliosDeleteDialog.vue';
+import PortfoliosSidebar from '../components/portfolio/list/PortfoliosSidebar.vue';
+import PortfoliosAddModal from '../components/portfolio/list/PortfoliosAddModal.vue';
+import PortfoliosDeleteDialog from '../components/portfolio/list/PortfoliosDeleteDialog.vue';
+import EmptyState from '../components/feedback/EmptyState.vue';
+import PortfolioListToggle from '../components/portfolio/list/PortfolioListToggle.vue';
 
 const {
   portfolios,
@@ -28,35 +30,28 @@ const {
   promptDelete,
   confirmDelete,
 } = usePortfolios();
-const {
-  isOpen: isPortfolioSidebarOpen,
-  open: openPortfolioSidebar,
-  close: closePortfolioSidebar,
-} = usePortfolioSidebar();
-const route = useRoute();
+const { isOpen: isListOpen, open: openList } = usePortfolioSidebar();
 
-if (route.params.id) {
-  if (window.matchMedia('(max-width: 767px)').matches) closePortfolioSidebar();
-}
+const hasSelection = computed(() => Boolean(selectedId.value));
+const hasPortfolios = computed(() => portfolios.value.length > 0);
+
+// < md: list and details are stacked (one at a time).
+// md and up: the list is a side panel (w-72, lg w-80, 2xl w-88) that can be hidden on every width.
+const listPaneClass = computed(() => [
+  'h-full min-h-0 min-w-0 w-full shrink-0 flex-col',
+  hasSelection.value ? 'hidden' : 'flex',
+  isListOpen.value ? 'md:flex md:w-72 lg:w-80 2xl:w-88' : 'md:hidden',
+]);
+
+const detailPaneClass = computed(() => [
+  'min-h-0 min-w-0 flex-1 flex-col',
+  hasSelection.value ? 'flex' : 'hidden md:flex',
+]);
 </script>
 
 <template>
-  <div class="relative flex h-full min-h-0">
-    <div
-      v-if="error"
-      class="absolute right-6 top-20 z-10 rounded-lg border border-market-danger/20 bg-market-danger/10 p-3 text-xs text-market-danger"
-      role="alert"
-    >
-      {{ error }}
-    </div>
-    <!-- Sidebar Component with Paginated Portfolios -->
-    <div
-      class="h-full shrink-0 overflow-hidden md:transition-[width,opacity] md:duration-300 md:ease-in-out motion-reduce:transition-none"
-      :class="
-        isPortfolioSidebarOpen ? 'w-full md:w-80 opacity-100 portfolio-list-open' : 'w-0 opacity-0'
-      "
-      :aria-hidden="!isPortfolioSidebarOpen"
-    >
+  <div class="flex h-full min-h-0 w-full min-w-0 overflow-hidden">
+    <div id="portfolio-list-pane" :class="listPaneClass">
       <PortfoliosSidebar
         :portfolios="portfolios"
         :active-count="activeCount"
@@ -64,45 +59,46 @@ if (route.params.id) {
         :combined-change="combinedChange"
         :selected-id="selectedId"
         :is-loading="isLoadingList"
+        :error="error"
         :current-page="currentPage"
         :total-pages="totalPages"
         @select="handleSelect"
         @create="handleCreate"
         @delete="promptDelete"
         @page-change="handlePageChange"
-        @close="closePortfolioSidebar"
+        @retry="handlePageChange(currentPage)"
       />
     </div>
 
-    <!-- Main Content Area / RouterView for Portfolio Details -->
-    <main class="h-full min-w-0 flex-1 flex flex-col bg-brand-bg overflow-y-auto">
-      <RouterView v-if="selectedId" />
+    <section aria-label="Portfolio details" :class="detailPaneClass">
+      <!-- With a selection the list controls live in the details header (PortfolioHeader). -->
       <div
-        v-else-if="!isLoadingList && portfolios.length"
-        class="hidden flex-1 items-center justify-center p-8 text-center md:flex"
+        v-if="!hasSelection && !isListOpen"
+        class="flex h-12 shrink-0 items-center border-b border-brand-border bg-brand-sidebar/60 px-4 sm:px-6"
       >
-        <div>
-          <p class="text-sm font-semibold text-white">
-            {{ isPortfolioSidebarOpen ? 'Select a portfolio' : 'Portfolio list is closed' }}
-          </p>
-          <p class="mt-1 text-xs text-brand-secondary">
-            {{
-              isPortfolioSidebarOpen
-                ? 'Choose a portfolio from the sidebar to view its details.'
-                : 'Open the portfolio list to choose a portfolio.'
-            }}
-          </p>
-          <button
-            v-if="!isPortfolioSidebarOpen"
-            class="mt-4 rounded-lg border border-brand-border bg-brand-surface px-3 py-2 text-xs font-medium text-brand-primary transition-colors hover:border-brand-accent hover:text-brand-accent"
-            type="button"
-            @click="openPortfolioSidebar"
-          >
-            Open portfolio list
-          </button>
-        </div>
+        <PortfolioListToggle />
       </div>
-    </main>
+
+      <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <RouterView v-if="hasSelection" />
+        <EmptyState
+          v-else-if="hasPortfolios"
+          class="my-auto"
+          title="Select a portfolio"
+          description="Choose a portfolio from the list to see its value, risk and positions."
+          :action-label="isListOpen ? undefined : 'Open portfolio list'"
+          @action="openList"
+        />
+        <EmptyState
+          v-else-if="!isLoadingList && !error"
+          class="my-auto"
+          title="No portfolios yet"
+          description="Create your first portfolio to start tracking its value, risk and positions."
+          action-label="Create portfolio"
+          @action="handleCreate"
+        />
+      </div>
+    </section>
 
     <!-- Creation Modal Component -->
     <PortfoliosAddModal
@@ -121,5 +117,3 @@ if (route.params.id) {
     />
   </div>
 </template>
-
-<style src="./PortfoliosView.css"></style>

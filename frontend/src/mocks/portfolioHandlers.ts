@@ -622,6 +622,10 @@ function createPosition(input: NewPortfolioPosition, currency = 'USD'): Portfoli
 
 restorePortfolios();
 
+export function getMockPortfolioName(id: string): string {
+  return portfoliosData[id]?.name ?? 'Portfolio';
+}
+
 export const portfolioHandlers = [
   http.get('/api/portfolios', ({ request }) => {
     const url = new URL(request.url);

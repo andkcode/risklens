@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8" />
+      <stop offset="1" stop-color="#38a3ff" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#g)" />
+  <!-- Three climbing candlesticks in risk-light colours: red, amber, green. Solid colours keep it crisp at 16px. -->
+  <g stroke-width="2.4" stroke-linecap="round">
+    <line x1="8" y1="14" x2="8" y2="26" stroke="#ee7b86" />
+    <line x1="16" y1="8" x2="16" y2="23" stroke="#eccb6b" />
+    <line x1="24" y1="4.5" x2="24" y2="19" stroke="#43d6a0" />
+  </g>
+  <rect x="5" y="17" width="6" height="7" rx="1.6" fill="#ee7b86" />
+  <rect x="13" y="11" width="6" height="8.5" rx="1.6" fill="#eccb6b" />
+  <rect x="21" y="6.5" width="6" height="9" rx="1.6" fill="#43d6a0" />
+</svg>

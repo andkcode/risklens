@@ -1,8 +1,9 @@
-import { onMounted, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import { useRiskStore } from '../../stores/risk';
 import { downloadBlob } from '../../utils/downloadCsv';
+import { useExport } from '../shared/useExport';
 
 export function useRisk() {
   const route = useRoute();
@@ -23,10 +24,11 @@ export function useRisk() {
     isLoading,
     isLoadingHistory,
     isCalculating,
-    isExporting,
     error,
     actionError,
   } = storeToRefs(riskStore);
+  const { isExporting, runExport } = useExport();
+  const exportingFormat = ref<'pdf' | 'csv' | null>(null);
 
   onMounted(() => {
     const portfolioId = route.query.portfolioId;
@@ -43,14 +45,16 @@ export function useRisk() {
   );
 
   const exportReport = async (format: 'pdf' | 'csv') => {
-    const blob = await riskStore.exportAssessment(format);
-    if (blob && currentAssessment.value) {
-      try {
-        downloadBlob(blob, `risk-assessment-${currentAssessment.value.id}.${format}`);
-      } catch (error: unknown) {
-        actionError.value = error instanceof Error ? error.message : 'Failed to download report.';
-      }
-    }
+    exportingFormat.value = format;
+    await runExport(
+      async () => {
+        const { blob, filename } = await riskStore.exportAssessment(format);
+        downloadBlob(blob, filename);
+        return filename;
+      },
+      { failure: `Failed to export ${format.toUpperCase()} report.`, title: 'Risk report' },
+    );
+    exportingFormat.value = null;
   };
 
   const handleExportPdf = () => exportReport('pdf');
@@ -87,7 +91,10 @@ export function useRisk() {
     handleSendMessage(suggestion);
   };
 
+  const reload = () => riskStore.fetchRiskData(selectedPortfolioId.value);
+
   return {
+    reload,
     header,
     portfolios,
     selectedPortfolioId,
@@ -104,6 +111,7 @@ export function useRisk() {
     isLoadingHistory,
     isCalculating,
     isExporting,
+    exportingFormat,
     error,
     actionError,
     handleExportPdf,

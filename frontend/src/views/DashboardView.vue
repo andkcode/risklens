@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { useDashboard } from '../composables/dashboard/useDashboard';
-import BaseButton from '../components/BaseButton.vue';
+import BaseButton from '../components/base/BaseButton.vue';
+import BaseCard from '../components/base/BaseCard.vue';
+import EmptyState from '../components/feedback/EmptyState.vue';
+import ErrorState from '../components/feedback/ErrorState.vue';
+import PageHeader from '../components/layout/PageHeader.vue';
+import ExportMenu, { type ExportMenuItem } from '../components/ui/ExportMenu.vue';
+import type { ReportFormat } from '../reports/types';
+import SkeletonBlock from '../components/feedback/SkeletonBlock.vue';
 import DashboardIcon from '../components/icons/DashboardIcons.vue';
 
 import DashboardMetricsGrid from '../components/dashboard/MetricsGrid.vue';
@@ -17,124 +24,95 @@ const {
   allocation,
   isLoading,
   error,
+  isExporting,
+  exportingFormat,
+  canExport,
   handleExportReport,
   handleManagePositions,
+  reload,
 } = useDashboard();
+
+const exportItems: ExportMenuItem[] = [
+  { key: 'pdf', label: 'Export PDF', description: 'Formatted report · .pdf' },
+  { key: 'csv', label: 'Export CSV', description: 'All figures as tables · .csv' },
+];
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-brand-bg text-brand-primary">
-    <!-- Main Content Area -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <!-- Dashboard Body -->
-      <main
-        class="dashboard-screen flex-1 px-0 py-2 space-y-4 overflow-y-auto sm:space-y-6 sm:p-6 min-[768px]:max-[1024px]:space-y-4 min-[768px]:max-[1024px]:px-3"
-      >
-        <!-- Title & Action Buttons -->
-        <div
-          class="dashboard-page-header dashboard-content-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-[425px]:px-4"
-          style="--dashboard-enter-delay: 0ms"
-        >
-          <div class="dashboard-page-heading min-w-0">
-            <div class="text-[9px] font-semibold uppercase tracking-wider text-brand-accent">
-              Risk Intelligence / Overview
-            </div>
-            <h1 class="text-xl font-bold tracking-tight text-white mt-0.5">Dashboard</h1>
-            <p class="text-xs text-brand-secondary mt-0.5">
-              Portfolio health, market exposure, and historical risk intelligence.
-            </p>
-          </div>
-          <div class="dashboard-header-actions flex shrink-0 items-center gap-2 sm:gap-3">
-            <BaseButton
-              variant="secondary"
-              size="md"
-              class="dashboard-header-action max-[425px]:size-11 max-[425px]:p-0 min-[640px]:max-[900px]:size-11 min-[640px]:max-[900px]:p-0"
-              aria-label="Export report"
-              @click="handleExportReport"
-            >
-              <DashboardIcon
-                name="download"
-                :size="14"
-                class="dashboard-header-action-icon mr-2 max-[425px]:mr-0 min-[640px]:max-[900px]:mr-0"
-              />
-              <span
-                class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden"
-                >Export report</span
-              >
-            </BaseButton>
-            <BaseButton
-              variant="primary"
-              size="md"
-              class="dashboard-header-action max-[425px]:size-11 max-[425px]:p-0 min-[640px]:max-[900px]:size-11 min-[640px]:max-[900px]:p-0"
-              aria-label="Manage positions"
-              @click="handleManagePositions"
-            >
-              <DashboardIcon
-                name="plus"
-                :size="14"
-                class="dashboard-header-action-icon mr-2 max-[425px]:mr-0 min-[640px]:max-[900px]:mr-0"
-              />
-              <span
-                class="dashboard-header-action-label max-[425px]:hidden min-[640px]:max-[900px]:hidden"
-                >Manage positions</span
-              >
-            </BaseButton>
-          </div>
-        </div>
+  <div class="flex flex-col gap-6">
+    <PageHeader
+      overline="Overview"
+      title="Dashboard"
+      description="Portfolio health, market exposure, and historical risk intelligence."
+    >
+      <template #actions>
+        <ExportMenu
+          :items="exportItems"
+          :loading="isExporting"
+          :loading-label="`Preparing ${exportingFormat?.toUpperCase() ?? 'file'}…`"
+          :disabled="!canExport"
+          :title="canExport ? undefined : 'Nothing to export yet'"
+          @select="(format) => handleExportReport(format as ReportFormat)"
+        />
+        <BaseButton variant="primary" @click="handleManagePositions">
+          <DashboardIcon name="plus" :size="14" class="shrink-0" aria-hidden="true" />
+          <!-- Shorter on the narrowest phones so both buttons fit one row -->
+          <span class="@[22rem]:hidden">Positions</span>
+          <span class="hidden @[22rem]:inline">Manage positions</span>
+        </BaseButton>
+      </template>
+    </PageHeader>
 
-        <!-- Loading State -->
-        <div v-if="isLoading" class="flex items-center justify-center py-24">
-          <div
-            class="size-8 rounded-full border-2 border-brand-accent border-t-transparent animate-spin"
-          ></div>
-        </div>
+    <!-- Loading: skeletons that match the final layout -->
+    <template v-if="isLoading">
+      <p class="sr-only" role="status">Loading dashboard data</p>
+      <div class="grid grid-cols-1 gap-4 md:gap-6 xs:grid-cols-2 xl:grid-cols-4" aria-hidden="true">
+        <SkeletonBlock v-for="n in 4" :key="n" height="7rem" rounded="rounded-xl" />
+      </div>
+      <SkeletonBlock height="20rem" rounded="rounded-xl" />
+      <SkeletonBlock height="16rem" rounded="rounded-xl" />
+    </template>
 
-        <!-- Error State -->
-        <div
-          v-else-if="error"
-          class="p-4 text-xs text-market-danger bg-market-danger/10 border border-market-danger/20 rounded-lg"
-        >
-          {{ error }}
-        </div>
+    <!-- Error: no retry, because useDashboard does not expose its load function -->
+    <ErrorState v-else-if="error" :message="error" @retry="reload" />
 
-        <!-- Loaded Content Grid -->
-        <template v-else>
-          <!-- 1. Top Metrics Cards -->
-          <DashboardMetricsGrid :metrics="metrics" />
+    <template v-else>
+      <!-- 1. KPI strip -->
+      <DashboardMetricsGrid v-if="metrics.length > 0" :metrics="metrics" />
+      <BaseCard v-else as="section">
+        <EmptyState
+          title="No portfolio data yet"
+          description="Add a portfolio and positions to see value, risk metrics and alerts here."
+          action-label="Create portfolio"
+          @action="handleManagePositions"
+        />
+      </BaseCard>
 
-          <!-- 2. Watchlist, Portfolio Allocation & Alerts Row -->
-          <div
-            class="dashboard-modules-row grid grid-cols-1 gap-6 xl:grid-cols-12 min-[768px]:max-[1024px]:gap-3"
-          >
-            <div
-              class="dashboard-full-width-card dashboard-content-enter"
-              style="--dashboard-enter-delay: 420ms"
-            >
-              <DashboardWatchlist :stocks="watchlist.stocks" :crypto="watchlist.crypto" />
-            </div>
-            <DashboardPortfolioAllocation
-              :allocation="allocation"
-              class="dashboard-content-enter xl:col-span-3"
-              style="--dashboard-enter-delay: 520ms"
-            />
-            <DashboardAlerts
-              :alerts="alerts"
-              class="dashboard-content-enter xl:col-span-3"
-              style="--dashboard-enter-delay: 620ms"
-            />
-          </div>
+      <!--
+        2. Modules. Below lg the order follows what a phone user needs first: Alerts (what to
+        act on), Allocation, then the long Watchlist. From lg the Watchlist leads, full width.
+      -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-12">
+        <DashboardWatchlist
+          class="ui-enter order-3 md:col-span-2 lg:order-none lg:col-span-12"
+          style="--enter-delay: 60ms"
+          :stocks="watchlist.stocks"
+          :crypto="watchlist.crypto"
+        />
+        <DashboardPortfolioAllocation
+          class="ui-enter order-2 lg:order-none lg:col-span-6"
+          style="--enter-delay: 120ms"
+          :allocation="allocation"
+        />
+        <DashboardAlerts
+          class="ui-enter order-1 lg:order-none lg:col-span-6"
+          style="--enter-delay: 120ms"
+          :alerts="alerts"
+        />
+      </div>
 
-          <!-- 3. Analysis History Log -->
-          <div
-            class="dashboard-full-width-card dashboard-content-enter"
-            style="--dashboard-enter-delay: 720ms"
-          >
-            <DashboardHistoryLog :history="history" />
-          </div>
-        </template>
-      </main>
-    </div>
+      <!-- 3. Analysis history -->
+      <DashboardHistoryLog class="ui-enter" style="--enter-delay: 180ms" :history="history" />
+    </template>
   </div>
 </template>
-
-<style src="./DashboardView.css"></style>

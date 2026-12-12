@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../stores/auth';
 import { getApiErrorMessage } from '../../utils/apiError';
@@ -43,6 +43,11 @@ export function useRegisterForm() {
     isPasswordFocused.value = focused;
   };
 
+  // The warning goes away as soon as the missing agreements are ticked
+  watch([agreeTerms, agreePrivacy], ([terms, privacy]) => {
+    if (terms && privacy) termsError.value = '';
+  });
+
   /**
    * Handle registration form submission
    */
@@ -71,7 +76,11 @@ export function useRegisterForm() {
       return;
     }
     if (!agreeTerms.value || !agreePrivacy.value) {
-      termsError.value = 'You must agree to the terms and privacy policy';
+      termsError.value = !agreeTerms.value
+        ? agreePrivacy.value
+          ? 'Accept the Terms of Service to create an account.'
+          : 'Accept the Terms of Service and the Privacy Policy to create an account.'
+        : 'Acknowledge the Privacy Policy to create an account.';
       return;
     }
 

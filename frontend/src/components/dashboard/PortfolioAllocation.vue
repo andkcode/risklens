@@ -1,127 +1,135 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
-import {
-  ArcElement,
-  Chart as ChartJS,
-  Legend,
-  Tooltip,
-  type ChartData,
-  type ChartOptions,
-} from 'chart.js';
-import { computed } from 'vue';
-import { Doughnut as DoughnutChart } from 'vue-chartjs';
+import { computed, ref } from 'vue';
 import type { PortfolioAllocationData } from '../../types/dashboard';
-import BaseCard from '../BaseCard.vue';
-
-ChartJS.register(ArcElement, Legend, Tooltip);
+import BaseCard from '../base/BaseCard.vue';
+import EmptyState from '../feedback/EmptyState.vue';
+import DashboardIcon from '../icons/DashboardIcons.vue';
+import AllocationDonut from '../ui/AllocationDonut.vue';
 
 const props = defineProps<{
   allocation: PortfolioAllocationData;
 }>();
 
-const chartSurfaceColor = getComputedStyle(document.documentElement)
-  .getPropertyValue('--color-bg-app')
-  .trim();
+/** Legend row or ring segment that is hovered or focused; both highlight together. */
+const activeIndex = ref<number | null>(null);
 
-function resolveChartColor(color: string): string {
-  const tokenMatch = color.match(/^var\((--[^)]+)\)$/);
-  return tokenMatch
-    ? getComputedStyle(document.documentElement).getPropertyValue(tokenMatch[1]).trim()
-    : color;
-}
+// Segments take their colours from the allocation palette (design tokens), in order
+const PALETTE = [
+  'var(--app-color-alloc-1)',
+  'var(--app-color-alloc-2)',
+  'var(--app-color-alloc-3)',
+  'var(--app-color-alloc-4)',
+  'var(--app-color-alloc-5)',
+];
 
-const chartData = computed<ChartData<'doughnut'>>(() => ({
-  labels: props.allocation.items.map((item) => item.label),
-  datasets: [
-    {
-      data: props.allocation.items.map((item) => item.percentage),
-      backgroundColor: props.allocation.items.map((item) => resolveChartColor(item.color)),
-      borderColor: chartSurfaceColor,
-      borderWidth: 3,
-      hoverOffset: 8,
-      hoverBorderWidth: 3,
-      spacing: 2,
-    },
-  ],
-}));
+const slices = computed(() =>
+  props.allocation.items.map((item, index) => ({
+    id: item.label,
+    label: item.label,
+    percent: item.percentage,
+    amount: item.amount,
+    color: PALETTE[index % PALETTE.length],
+  })),
+);
 
-const chartOptions: ChartOptions<'doughnut'> = {
-  responsive: true,
-  maintainAspectRatio: false,
-  cutout: '72%',
-  animation: {
-    delay: 520,
-    duration: 700,
-    easing: 'easeOutQuart',
-  },
-  plugins: {
-    legend: { display: false },
-    tooltip: {
-      callbacks: {
-        label: (context) => {
-          const item = props.allocation.items[context.dataIndex];
-          return item ? ` ${item.label}: ${item.percentage}% (${item.amount})` : '';
-        },
-      },
-    },
-  },
-};
+const chartSummary = computed(() => {
+  const parts = props.allocation.items.map((item) => `${item.label} ${item.percentage}%`);
+  const total = props.allocation.totalValue ? `, total ${props.allocation.totalValue}` : '';
+  return `Portfolio allocation${total}: ${parts.join(', ')}`;
+});
 </script>
 
 <template>
   <BaseCard
-    variant="standard"
+    as="section"
     title="Portfolio allocation"
     subtitle="By asset class"
-    class="lg:col-span-3 flex flex-col"
+    class="flex min-w-0 flex-col"
   >
-    <template #header-actions>
-      <button
-        class="inline-flex size-9 shrink-0 items-center justify-center text-brand-secondary transition-colors hover:text-brand-accent"
-        aria-label="Portfolio allocation details"
-      >
-        <svg class="block size-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-          />
-        </svg>
-      </button>
+    <template #icon>
+      <DashboardIcon name="pie" :size="16" />
     </template>
 
-    <p v-if="allocation.items.length === 0" class="py-12 text-center text-xs text-brand-secondary">
-      No allocation data is available.
-    </p>
-    <div v-else>
-      <div class="relative mx-auto h-52 w-full max-w-56">
-        <DoughnutChart :data="chartData" :options="chartOptions" />
-        <div
-          class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
-        >
-          <span class="text-lg font-bold text-brand-primary tracking-tight">
-            {{ allocation.totalValue }}
-          </span>
-          <span class="text-xs text-brand-secondary">Total value</span>
-        </div>
+    <EmptyState
+      v-if="allocation.items.length === 0"
+      title="No allocation data is available."
+      heading-level="3"
+    />
+
+    <div v-else class="flex flex-1 flex-col gap-6">
+      <!-- Thick ring; the centre shows the total, or the hovered segment -->
+      <div class="mx-auto w-full max-w-56 shrink-0">
+        <AllocationDonut v-model:active="activeIndex" :slices="slices" :label="chartSummary">
+          <template #default="{ slice }">
+            <template v-if="slice">
+              <span
+                class="font-mono text-xl font-semibold tracking-tight text-brand-primary tabular-nums"
+              >
+                {{ slice.amount }}
+              </span>
+              <span class="mt-1.5 flex items-center gap-1.5 text-xs text-brand-secondary">
+                <span class="size-2 rounded-full" :style="{ backgroundColor: slice.color }" />
+                {{ slice.label }} · {{ slice.percent }}%
+              </span>
+            </template>
+            <template v-else>
+              <span
+                class="font-mono text-xl font-semibold tracking-tight text-brand-primary tabular-nums"
+              >
+                {{ allocation.totalValue }}
+              </span>
+              <span class="mt-1.5 text-xs text-brand-secondary">Total value</span>
+            </template>
+          </template>
+        </AllocationDonut>
       </div>
 
-      <div class="grid grid-cols-1 gap-x-4 gap-y-2.5 pt-4 text-xs">
-        <div
-          v-for="item in allocation.items"
+      <!-- Legend pinned to the card bottom. Narrow: share bar on its own line; wide: one row -->
+      <ul class="mt-auto space-y-1 text-sm">
+        <li
+          v-for="(item, index) in allocation.items"
           :key="item.label"
-          class="flex items-center justify-between gap-1"
+          tabindex="0"
+          class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg px-2 py-2 transition-colors hover:bg-brand-surface-hover focus-visible:bg-brand-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-focus @md:flex-nowrap"
+          :class="activeIndex === index && 'bg-brand-surface-hover'"
+          @mouseenter="activeIndex = index"
+          @mouseleave="activeIndex = null"
+          @focus="activeIndex = index"
+          @blur="activeIndex = null"
         >
-          <div class="flex min-w-0 items-center gap-1">
-            <span
-              class="size-2 shrink-0 rounded-full"
-              :style="{ backgroundColor: item.color }"
-            ></span>
-            <span class="min-w-0 break-words text-brand-secondary">{{ item.label }}</span>
+          <span
+            class="size-2.5 shrink-0 rounded-full"
+            :style="{ backgroundColor: slices[index].color }"
+            aria-hidden="true"
+          />
+          <span class="min-w-16 flex-1 text-brand-secondary @md:w-24 @md:min-w-0 @md:flex-none">
+            {{ item.label }}
+          </span>
+
+          <!-- Share bar in the segment colour: same markup and motion as MeterBar (.ui-meter-fill) -->
+          <div
+            class="order-last ml-5.5 h-1.5 shrink-0 basis-[calc(100%-1.375rem)] overflow-hidden rounded-full bg-brand-surface-raised @md:order-none @md:ml-0 @md:flex-1 @md:basis-auto"
+            aria-hidden="true"
+          >
+            <div
+              class="ui-meter-fill h-full rounded-full"
+              :style="{ width: `${item.percentage}%`, background: slices[index].color }"
+            />
           </div>
-          <span class="shrink-0 font-semibold text-brand-primary">{{ item.percentage }}%</span>
-        </div>
-      </div>
+
+          <span
+            class="shrink-0 text-right font-mono text-xs tabular-nums text-brand-secondary @md:w-24"
+          >
+            {{ item.amount }}
+          </span>
+          <span
+            class="w-14 shrink-0 text-right font-mono font-semibold tabular-nums text-brand-primary"
+          >
+            {{ item.percentage }}%
+          </span>
+        </li>
+      </ul>
     </div>
   </BaseCard>
 </template>

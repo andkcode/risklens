@@ -1,60 +1,96 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
+import { computed } from 'vue';
 import type { RiskAlert } from '../../types/dashboard';
-import { getRiskDotClass } from '../../utils/riskStyle';
-import BaseCard from '../BaseCard.vue';
+import { rowEnter } from '../../composables/dashboard/rowEnter';
+import { riskLevelTone, toneStyle, type KpiTone } from '../kpi/kpiTone';
+import BaseCard from '../base/BaseCard.vue';
+import EmptyState from '../feedback/EmptyState.vue';
+import DashboardIcon from '../icons/DashboardIcons.vue';
+import UiBadge from '../ui/UiBadge.vue';
 
-defineProps<{
+const props = defineProps<{
   alerts: RiskAlert[];
 }>();
+
+const severityLabels: Record<RiskAlert['severity'], string> = {
+  high: 'High',
+  medium: 'Medium',
+  low: 'Low',
+};
+
+/** Each severity has its own glyph, so the feed reads without relying on colour alone. */
+const severityIcons: Record<RiskAlert['severity'], string> = {
+  high: 'alert-octagon',
+  medium: 'alert',
+  low: 'info',
+};
+
+const severityRank: Record<RiskAlert['severity'], number> = { low: 0, medium: 1, high: 2 };
+
+/** The counter takes the tone of the most severe alert in the feed. */
+const headerTone = computed<KpiTone>(() => {
+  let top: RiskAlert['severity'] | null = null;
+  for (const alert of props.alerts) {
+    if (top === null || severityRank[alert.severity] > severityRank[top]) top = alert.severity;
+  }
+  return top === null ? 'neutral' : riskLevelTone(top);
+});
 </script>
 
 <template>
   <BaseCard
-    variant="standard"
+    as="section"
+    flush
     title="Recent risk alerts"
     subtitle="Last 24 hours"
-    class="lg:col-span-3 flex flex-col"
+    class="flex min-w-0 flex-col"
   >
+    <template #icon>
+      <DashboardIcon name="bell" :size="16" />
+    </template>
     <template #header-actions>
-      <span
-        class="size-5 rounded-full bg-market-danger/10 text-market-danger text-[10px] font-bold grid place-items-center"
-      >
+      <UiBadge mono :tone="headerTone">
         {{ alerts.length }}
-      </span>
+        <span class="sr-only">alerts</span>
+      </UiBadge>
     </template>
 
-    <div
-      v-if="alerts.length"
-      class="alerts-list space-y-3"
-      role="region"
-      aria-label="Recent risk alerts"
-      tabindex="0"
-    >
-      <div
+    <EmptyState v-if="alerts.length === 0" title="No risk alerts to display." heading-level="3" />
+
+    <!-- Every alert is listed; rows share the card height beside Allocation -->
+    <ul v-else class="flex flex-1 flex-col divide-y divide-brand-border">
+      <li
         v-for="(alert, index) in alerts"
         :key="alert.id"
-        class="dashboard-item-enter p-3 bg-brand-surface border border-brand-border rounded-lg space-y-2"
-        :style="{ '--dashboard-item-index': Math.min(index, 8) }"
+        v-bind="rowEnter(index)"
+        class="flex flex-1 items-start gap-3 px-4 py-3.5 transition-colors hover:bg-brand-surface-hover md:px-5"
       >
-        <div class="flex items-start justify-between gap-3">
-          <span class="min-w-0 text-xs font-semibold text-white flex items-center gap-2">
-            <span class="size-2 rounded-full" :class="getRiskDotClass(alert.severity)"></span>
-            {{ alert.title }}
-          </span>
-          <span class="shrink-0 text-[9px] text-brand-muted-2">{{ alert.timeAgo }}</span>
-        </div>
-        <p class="pl-4 text-[11px] leading-relaxed text-brand-secondary">{{ alert.description }}</p>
-      </div>
-    </div>
-    <p v-else class="py-8 text-center text-xs text-brand-secondary">No risk alerts to display.</p>
+        <span
+          class="kpi-tone-text mt-0.5 inline-flex shrink-0"
+          :style="toneStyle(riskLevelTone(alert.severity))"
+          aria-hidden="true"
+        >
+          <DashboardIcon :name="severityIcons[alert.severity]" :size="16" />
+        </span>
 
-    <div class="mt-4 text-center">
-      <button class="text-xs font-medium text-brand-accent hover:underline">
-        View all alerts →
-      </button>
-    </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+            <h3 class="min-w-0 text-sm leading-snug font-semibold text-brand-primary">
+              {{ alert.title }}
+            </h3>
+            <UiBadge :tone="riskLevelTone(alert.severity)">
+              {{ severityLabels[alert.severity] }}
+            </UiBadge>
+          </div>
+          <p class="mt-1 text-sm leading-relaxed text-brand-secondary">
+            {{ alert.description }}
+          </p>
+          <p class="mt-1.5 font-mono text-xs tabular-nums text-brand-secondary">
+            {{ alert.timeAgo }}
+          </p>
+        </div>
+      </li>
+    </ul>
   </BaseCard>
 </template>
-
-<style src="./Alerts.css"></style>

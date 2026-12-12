@@ -1,7 +1,26 @@
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
-const isOpen = ref(true);
+// The open/closed state of the portfolio list panel (md and up) is remembered between visits.
+const STORAGE_KEY = 'risklens:portfolio-list-open';
+
+function readStoredOpen(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
+const isOpen = ref(readStoredOpen());
 const selectedPortfolioId = ref<string | null>(null);
+
+watch(isOpen, (value) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(value));
+  } catch {
+    // Storage can be unavailable (private mode); the state then lasts for the session only.
+  }
+});
 
 export function usePortfolioSidebar() {
   const open = () => {

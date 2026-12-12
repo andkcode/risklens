@@ -52,6 +52,12 @@ const routes: RouteRecordRaw[] = [
         meta: { requiresAuth: true },
         props: true,
       },
+      {
+        path: 'settings',
+        name: 'settings',
+        component: () => import('../views/SettingsView.vue'),
+        meta: { requiresAuth: true },
+      },
     ],
   },
   {
@@ -65,6 +71,14 @@ const routes: RouteRecordRaw[] = [
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  // A new section opens at the top; back/forward restores the old position. Moving inside one
+  // section (e.g. /portfolios/1 -> /portfolios/2) keeps the scroll as it is.
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.hash) return { el: to.hash };
+    if (to.matched[1]?.path && to.matched[1].path === from.matched[1]?.path) return false;
+    return { top: 0, left: 0 };
+  },
 });
 
 router.beforeEach((to, from, next) => {

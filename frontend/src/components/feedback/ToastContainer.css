@@ -1,0 +1,15 @@
+.toast-container {
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(
+    384px,
+    calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))
+  );
+}
+
+/* Phones: stay above the bottom tab bar (4rem + 1px border) */
+@media (width < 48rem) {
+  .toast-container {
+    bottom: calc(4rem + 1px + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
