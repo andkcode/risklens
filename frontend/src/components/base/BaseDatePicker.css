@@ -14,4 +14,7 @@
     min-height: 0;
   }
 }
-.date-picker-quick { min-height: 16.3rem; grid-auto-rows: 1fr; }
+.date-picker-quick {
+  min-height: 16.3rem;
+  grid-auto-rows: 1fr;
+}

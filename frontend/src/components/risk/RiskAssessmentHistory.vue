@@ -8,12 +8,7 @@ import SkeletonBlock from '../feedback/SkeletonBlock.vue';
 import MeterBar from '../ui/MeterBar.vue';
 import UiBadge from '../ui/UiBadge.vue';
 import { toneStyle } from '../kpi/kpiTone';
-import {
-  formatMethod,
-  rowEnterStyle,
-  scoreLevel,
-  scoreTone,
-} from '../../utils/riskFormat';
+import { formatMethod, rowEnterStyle, scoreLevel, scoreTone } from '../../utils/riskFormat';
 import type { RiskAssessment } from '../../types/risk';
 
 const props = defineProps<{
