@@ -3,7 +3,8 @@ import { createPinia } from 'pinia';
 import App from './App.vue';
 import { router } from './router';
 import './assets/main.css';
-import './components/MetricStyles.css';
+// Tone utilities (kpi-tone-text / -tile / -chip, --kpi-tone) are used app-wide, not only in KPI cards
+import './components/kpi/kpi.css';
 import { initMocks } from './mocks/init';
 import { MOCKS_ENABLED } from './mocks/config';
 import { axiosInstance } from './api/client';

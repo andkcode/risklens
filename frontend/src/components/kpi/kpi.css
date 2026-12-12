@@ -1,0 +1,156 @@
+/*
+ * KPI kit styles. Every rule reads the tone from --kpi-tone, set on the KpiCard root.
+ * color-mix keeps a single source colour for text, soft fills and gradients.
+ */
+
+.kpi-card {
+  --kpi-tone: var(--color-text-muted);
+  /* Visuals start animating once their row has revealed */
+  --kpi-visual-delay: calc(var(--enter-delay, 0ms) + 320ms);
+  transition: border-color var(--app-motion-fast) var(--app-easing-standard);
+}
+
+@media (hover: hover) {
+  .kpi-card:hover {
+    border-color: var(--color-border-strong);
+  }
+}
+
+.kpi-tone-text {
+  color: var(--kpi-tone);
+}
+
+/* Tinted tile for icons and avatars; also used outside the KPI cards (alerts, insights, assets) */
+.kpi-tone-tile {
+  color: var(--kpi-tone);
+  background: color-mix(in srgb, var(--kpi-tone) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kpi-tone) 28%, transparent);
+}
+
+/* Badge: tinted pill without a border, quiet next to the chart */
+.kpi-tone-chip {
+  color: var(--kpi-tone);
+  background: color-mix(in srgb, var(--kpi-tone) 13%, transparent);
+}
+
+/* Area chart fill: a whisper of tone that fades out before the baseline */
+.kpi-area-fill-start {
+  stop-color: var(--kpi-tone);
+  stop-opacity: 0.22;
+}
+
+.kpi-area-fill-end {
+  stop-color: var(--kpi-tone);
+  stop-opacity: 0;
+}
+
+/* Columns: muted tint for history, full tone for the latest value */
+.kpi-bar {
+  transform-origin: bottom;
+  background: color-mix(in srgb, var(--kpi-tone) 30%, transparent);
+  transition:
+    background-color var(--app-motion-fast) var(--app-easing-standard),
+    opacity var(--app-motion-fast) var(--app-easing-standard);
+  animation: kpi-bar-rise 520ms var(--app-easing-standard) both;
+  animation-delay: calc(var(--kpi-visual-delay) + var(--kpi-bar-index, 0) * 35ms);
+}
+
+.kpi-bar[data-last='true'] {
+  background: var(--kpi-tone);
+}
+
+.kpi-bar[data-active='true'] {
+  background: color-mix(in srgb, var(--kpi-tone) 75%, transparent);
+}
+
+.kpi-bar[data-last='true'][data-active='true'] {
+  background: var(--kpi-tone);
+}
+
+@keyframes kpi-bar-rise {
+  from {
+    transform: scaleY(0.05);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Sparkline: line and area are revealed left to right, then the end point pops in */
+.kpi-line-wipe {
+  animation: kpi-wipe 900ms var(--app-easing-standard) both;
+  animation-delay: var(--kpi-visual-delay);
+}
+
+@keyframes kpi-wipe {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+.kpi-line-end {
+  animation: kpi-pop 320ms var(--app-easing-standard) both;
+  animation-delay: calc(var(--kpi-visual-delay) + 850ms);
+}
+
+@keyframes kpi-pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Soft halo that breathes around the latest point */
+.kpi-pulse {
+  background: var(--kpi-tone);
+  animation: kpi-pulse 2.6s var(--app-easing-standard) 1.8s infinite;
+}
+
+@keyframes kpi-pulse {
+  0% {
+    opacity: 0.35;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+
+/* Rows inside the card appear one after another, following the card entrance */
+.kpi-reveal {
+  animation: ui-fade-up var(--app-motion-standard) var(--app-easing-standard) both;
+  animation-delay: calc(var(--enter-delay, 0ms) + 80ms + var(--kpi-step, 0) * 70ms);
+}
+
+/* Segment bar and meter grow from the left */
+.kpi-segments,
+.kpi-meter-fill {
+  transform-origin: left;
+  animation: kpi-grow-x 700ms var(--app-easing-standard) both;
+  animation-delay: var(--kpi-visual-delay);
+}
+
+@keyframes kpi-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}

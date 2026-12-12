@@ -1,16 +1,28 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useRouter } from 'vue-router';
 import { useRisk } from '../composables/risk/useRisk';
+import { formatDateTime } from '../utils/riskFormat';
 import RiskHeader from '../components/risk/RiskHeader.vue';
 import RiskCoreGrid from '../components/risk/RiskCoreGrid.vue';
 import RiskSheduleLabel from '../components/risk/RiskSheduleLabel.vue';
 import RiskInsightsCard from '../components/risk/RiskInsightsCard.vue';
 import RiskAssistantChat from '../components/risk/RiskAssistantChat.vue';
-import BaseButton from '../components/BaseButton.vue';
-import BaseCard from '../components/BaseCard.vue';
-import BaseSelect from '../components/BaseSelect.vue';
+import RiskAssessmentHistory from '../components/risk/RiskAssessmentHistory.vue';
+import RiskIcons from '../components/icons/RiskIcons.vue';
+import BaseButton from '../components/base/BaseButton.vue';
+import BaseCard from '../components/base/BaseCard.vue';
+import BaseSelect from '../components/base/BaseSelect.vue';
+import EmptyState from '../components/feedback/EmptyState.vue';
+import ErrorState from '../components/feedback/ErrorState.vue';
+import SkeletonBlock from '../components/feedback/SkeletonBlock.vue';
+import UiSegmented from '../components/ui/UiSegmented.vue';
+import type { RiskMethod } from '../types/risk';
+
+const router = useRouter();
 
 const {
+  reload,
   header,
   portfolios,
   selectedPortfolioId,
@@ -27,6 +39,7 @@ const {
   isLoadingHistory,
   isCalculating,
   isExporting,
+  exportingFormat,
   error,
   actionError,
   handleExportPdf,
@@ -43,111 +56,124 @@ const {
 const portfolioOptions = computed(() =>
   portfolios.value.map((portfolio) => ({ label: portfolio.name, value: portfolio.id })),
 );
-const riskMethodOptions = [
+const riskMethodOptions: { label: string; value: RiskMethod }[] = [
   { label: 'Scoring', value: 'SCORING' },
   { label: 'Historical VaR', value: 'HISTORICAL_VAR' },
 ];
 
-function formatRiskAmount(amount: number): string {
-  const currency =
+const selectedCurrency = computed(
+  () =>
     portfolios.value.find((portfolio) => portfolio.id === selectedPortfolioId.value)
-      ?.baseCurrency || 'USD';
-  return `-${new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: 2,
-  }).format(Math.abs(amount))}`;
+      ?.baseCurrency || 'USD',
+);
+
+// Shown only when the data carries a real calculation time (the latest assessment).
+const lastCalculatedAt = computed(() => currentAssessment.value?.calculatedAt ?? null);
+
+function goToPortfolios() {
+  void router.push({ name: 'portfolios' });
 }
 </script>
 
 <template>
-  <div
-    class="risk-analysis-screen min-h-screen min-w-0 space-y-4 px-0 py-2 text-brand-primary sm:space-y-6 sm:p-6"
-  >
-    <!-- Loading State -->
-    <div v-if="isLoading" class="flex items-center justify-center py-24">
-      <div
-        class="size-8 rounded-full border-2 border-brand-accent border-t-transparent animate-spin"
-      ></div>
+  <div class="risk-analysis-page min-w-0 space-y-6">
+    <!-- Loading: skeletons that mirror the final layout -->
+    <div v-if="isLoading" role="status" aria-live="polite" class="space-y-6">
+      <span class="sr-only">Loading risk analytics…</span>
+      <div class="space-y-6" aria-hidden="true">
+        <div class="flex flex-col gap-2">
+          <SkeletonBlock width="6rem" height="0.75rem" />
+          <SkeletonBlock width="min(18rem, 80%)" height="2rem" />
+          <SkeletonBlock width="min(24rem, 90%)" height="0.875rem" />
+        </div>
+        <SkeletonBlock height="7rem" rounded="rounded-xl" />
+        <div class="grid grid-cols-1 gap-4 xs:grid-cols-2 md:gap-6 xl:grid-cols-4">
+          <SkeletonBlock v-for="n in 4" :key="n" height="9rem" rounded="rounded-xl" />
+        </div>
+        <div class="grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-12 xl:items-start">
+          <SkeletonBlock class="xl:col-span-8" height="22rem" rounded="rounded-xl" />
+          <SkeletonBlock class="xl:col-span-4" height="32rem" rounded="rounded-xl" />
+        </div>
+      </div>
     </div>
 
-    <!-- Error State -->
-    <div
-      v-else-if="error"
-      class="p-4 text-xs text-market-danger bg-market-danger/10 border border-market-danger/20 rounded-lg"
-      role="alert"
-    >
-      {{ error }}
-    </div>
-
-    <!-- Content -->
     <template v-else>
       <RiskHeader
         :portfolio-name="header.portfolioName"
         :is-exporting="isExporting"
+        :exporting-format="exportingFormat"
         :can-export="Boolean(currentAssessment)"
-        class="dashboard-content-enter"
-        style="--dashboard-enter-delay: 0ms"
         @export-pdf="handleExportPdf"
         @export-csv="handleExportCsv"
         @print-report="handlePrint"
       />
 
-      <div
-        v-if="!portfolios.length"
-        class="dashboard-content-enter rounded-xl border border-brand-border bg-brand-surface p-8 text-center text-xs text-brand-secondary"
-        style="--dashboard-enter-delay: 80ms"
-      >
-        No portfolios are available. Create a portfolio before running a risk calculation.
-      </div>
+      <ErrorState v-if="error" :message="error" @retry="reload" />
 
-      <RiskCoreGrid v-if="metrics" :metrics="metrics" />
       <BaseCard
-        v-else-if="portfolios.length"
-        variant="standard"
-        class="dashboard-content-enter text-center"
-        style="--dashboard-enter-delay: 0ms"
+        v-else-if="!portfolios.length"
+        as="section"
+        aria-label="No portfolios"
+        class="ui-enter"
+        style="--enter-delay: 0ms"
       >
-        <p class="text-sm font-semibold text-white">No risk assessment yet</p>
-        <p class="mt-1 text-xs text-brand-secondary">
-          Choose a method and calculate risk to see score and VaR.
-        </p>
+        <EmptyState
+          title="No portfolios yet"
+          description="Create a portfolio before running a risk calculation."
+          action-label="Go to portfolios"
+          @action="goToPortfolios"
+        />
       </BaseCard>
 
-      <div
-        v-if="actionError"
-        class="dashboard-content-enter rounded-lg border border-market-danger/20 bg-market-danger/10 p-3 text-xs text-market-danger"
-        style="--dashboard-enter-delay: 420ms"
-        role="alert"
-      >
-        {{ actionError }}
-      </div>
-
-      <div class="risk-module-layout">
-        <div
-          class="risk-calculation-history-layout grid grid-cols-1 gap-4 min-[1024px]:grid-cols-2 sm:gap-6"
+      <template v-else>
+        <!--
+          Parameters: one compact panel that scrolls with the page. Title and last run on
+          top; below, portfolio picker, method switch and the action in one row from lg up.
+        -->
+        <BaseCard
+          as="section"
+          aria-labelledby="risk-params-title"
+          class="ui-enter"
+          style="--enter-delay: 0ms"
         >
-          <BaseCard
-            v-if="portfolios.length"
-            variant="standard"
-            title="Risk calculation"
-            subtitle="Select a portfolio and model to run an assessment"
-            class="dashboard-content-enter risk-calculation-item risk-calculation-card"
-            style="--dashboard-enter-delay: 520ms"
-          >
-            <div
-              class="risk-calculation-form grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
-            >
-              <div
-                class="risk-module-item-enter flex min-w-0 flex-col gap-2"
-                style="--risk-item-delay: 0ms"
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="shrink-0 text-brand-muted-2 [&>svg]:size-4" aria-hidden="true">
+                  <RiskIcons name="sliders" :size="16" />
+                </span>
+                <div class="min-w-0">
+                  <h2
+                    id="risk-params-title"
+                    class="text-sm font-semibold tracking-tight text-brand-primary"
+                  >
+                    Risk parameters
+                  </h2>
+                  <p class="text-xs text-brand-secondary">
+                    Choose a portfolio and method, then run the calculation.
+                  </p>
+                </div>
+              </div>
+              <p
+                v-if="lastCalculatedAt"
+                class="inline-flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-sidebar px-2.5 py-1 text-xs text-brand-secondary"
               >
-                <label
-                  id="risk-portfolio-label"
-                  class="text-[10px] font-semibold uppercase tracking-wider text-brand-secondary"
+                <RiskIcons name="clock" :size="12" aria-hidden="true" />
+                Last run
+                <time
+                  :datetime="lastCalculatedAt"
+                  class="font-mono tabular-nums text-brand-primary"
                 >
-                  Portfolio
-                </label>
+                  {{ formatDateTime(lastCalculatedAt) }}
+                </time>
+              </p>
+            </div>
+
+            <div
+              class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-4 lg:grid-cols-[minmax(0,1fr)_auto_auto]"
+            >
+              <div class="flex min-w-0 flex-col gap-1.5">
+                <span id="risk-portfolio-label" class="ui-field-label">Portfolio</span>
                 <BaseSelect
                   v-model="selectedPortfolioId"
                   :options="portfolioOptions"
@@ -156,140 +182,97 @@ function formatRiskAmount(amount: number): string {
                 />
               </div>
 
-              <div
-                class="risk-module-item-enter flex min-w-0 flex-col gap-2"
-                style="--risk-item-delay: 80ms"
-              >
-                <label
-                  id="risk-method-label"
-                  class="text-[10px] font-semibold uppercase tracking-wider text-brand-secondary"
-                >
-                  Calculation method
-                </label>
-                <BaseSelect
+              <div class="flex min-w-0 flex-col gap-1.5">
+                <span id="risk-method-label" class="ui-field-label">Calculation method</span>
+                <UiSegmented
                   v-model="riskMethod"
                   :options="riskMethodOptions"
-                  aria-labelledby="risk-method-label"
+                  label="Calculation method"
+                  mode="radio"
+                  class="min-h-11 w-full items-stretch *:flex-1 *:justify-center md:w-auto"
                 />
               </div>
 
               <BaseButton
                 variant="primary"
-                type="button"
-                class="risk-module-item-enter h-11 w-full rounded-lg px-5 text-xs md:w-auto"
-                style="--risk-item-delay: 160ms"
+                size="md"
+                class="h-11 w-full gap-2 md:col-span-2 lg:col-span-1 lg:w-auto"
                 :loading="isCalculating"
                 :disabled="!selectedPortfolioId"
                 @click="calculateRisk()"
               >
+                <RiskIcons v-if="!isCalculating" name="activity" :size="16" aria-hidden="true" />
                 Calculate risk
               </BaseButton>
             </div>
-          </BaseCard>
+          </div>
+        </BaseCard>
 
-          <BaseCard
-            v-if="portfolios.length"
-            variant="standard"
-            title="Assessment history"
-            subtitle="Saved risk calculations"
-            class="dashboard-content-enter risk-assessment-item"
-            style="--dashboard-enter-delay: 620ms"
-          >
-            <p
-              v-if="isLoadingHistory"
-              class="py-8 text-center text-xs text-brand-secondary"
-              role="status"
-            >
-              Loading assessment history…
-            </p>
-            <div v-else-if="assessments.length" class="risk-history-table-wrapper">
-              <table class="risk-history-table w-full text-left text-xs">
-                <thead
-                  class="risk-module-item-enter text-[9px] uppercase tracking-wider text-brand-secondary"
-                  style="--risk-item-delay: 0ms"
-                >
-                  <tr>
-                    <th class="p-3">Calculated</th>
-                    <th class="p-3">Method</th>
-                    <th class="p-3">Risk score</th>
-                    <th class="p-3">VaR (95%)</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-brand-border">
-                  <tr
-                    v-for="(assessment, index) in assessments"
-                    :key="assessment.id"
-                    class="risk-module-item-enter text-white"
-                    :style="{ '--risk-item-delay': `${80 + Math.min(index, 6) * 55}ms` }"
-                  >
-                    <td class="p-3">{{ new Date(assessment.calculatedAt).toLocaleString() }}</td>
-                    <td class="p-3">
-                      {{ assessment.method === 'HISTORICAL_VAR' ? 'Historical VaR' : 'Scoring' }}
-                    </td>
-                    <td class="p-3">{{ assessment.riskScore }}</td>
-                    <td class="p-3 font-mono">{{ formatRiskAmount(assessment.var95) }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p v-else class="py-8 text-center text-xs text-brand-secondary">
-              No calculations recorded for this portfolio.
-            </p>
-            <div
-              v-if="totalPages > 1"
-              class="risk-history-pagination mt-4 flex justify-end items-center gap-3 text-xs text-brand-secondary"
-            >
-              <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
-              <BaseButton
-                size="sm"
-                variant="secondary"
-                :disabled="currentPage === 0 || isLoadingHistory"
-                @click="changeHistoryPage(currentPage - 1)"
-                >Previous</BaseButton
-              >
-              <BaseButton
-                size="sm"
-                variant="secondary"
-                :disabled="currentPage + 1 >= totalPages || isLoadingHistory"
-                @click="changeHistoryPage(currentPage + 1)"
-                >Next</BaseButton
-              >
-            </div>
-          </BaseCard>
-        </div>
+        <ErrorState v-if="actionError" :message="actionError" :retryable="false" />
 
-        <div class="risk-schedule-insights-layout grid grid-cols-1 gap-6">
-          <RiskSheduleLabel
-            :items="timelineAssets"
-            class="dashboard-content-enter risk-schedule-item"
-            style="--dashboard-enter-delay: 820ms"
+        <!-- KPIs -->
+        <RiskCoreGrid v-if="metrics" :metrics="metrics" />
+        <BaseCard
+          v-else
+          as="section"
+          aria-label="Risk score and VaR"
+          class="ui-enter"
+          style="--enter-delay: 60ms"
+        >
+          <EmptyState
+            title="No risk assessment yet"
+            description="Choose a method and calculate risk to see the score and VaR."
           />
+        </BaseCard>
 
-          <div
-            class="dashboard-content-enter risk-insights-item"
-            style="--dashboard-enter-delay: 920ms"
-          >
+        <!--
+          Content. Below xl: one column, Insights, Assistant, Timeline, then History (the
+          column wrapper uses display: contents so the assistant can sit between them).
+          On xl: the left column (8/12) holds Insights, Timeline, History; the assistant is a
+          sticky right column (4/12) that fills the viewport height and scrolls internally.
+          Each section runs its own entrance (ui-enter) with a short stagger.
+        -->
+        <div class="grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-12 xl:items-start">
+          <div class="flex min-w-0 flex-col gap-4 max-xl:contents md:gap-6 xl:col-span-8">
             <RiskInsightsCard
               v-if="insights"
+              class="order-1 ui-enter xl:order-1"
+              style="--enter-delay: 60ms"
               :insights="insights"
               @action-click="handleActionClick"
             />
+
+            <RiskAssessmentHistory
+              class="order-4 ui-enter xl:order-3"
+              style="--enter-delay: 120ms"
+              :assessments="assessments"
+              :current-page="currentPage"
+              :total-pages="totalPages"
+              :is-loading="isLoadingHistory"
+              :currency="selectedCurrency"
+              @page-change="changeHistoryPage"
+            />
+
+            <RiskSheduleLabel
+              class="order-3 ui-enter xl:order-2"
+              style="--enter-delay: 180ms"
+              :items="timelineAssets"
+            />
           </div>
 
-          <div
-            class="dashboard-content-enter risk-assistant-grid-item"
-            style="--dashboard-enter-delay: 720ms"
+          <aside
+            class="ui-enter order-2 min-w-0 xl:order-none xl:sticky xl:top-20 xl:col-span-4 xl:h-[calc(100dvh_-_6.5rem)]"
+            style="--enter-delay: 180ms"
           >
             <RiskAssistantChat
+              class="h-[32rem] xl:h-full"
               :messages="chatMessages"
               @send="handleSendMessage"
               @suggest-click="handleSuggestClick"
             />
-          </div>
+          </aside>
         </div>
-      </div>
+      </template>
     </template>
   </div>
 </template>
-
-<style src="./RiskAnalysisView.css"></style>

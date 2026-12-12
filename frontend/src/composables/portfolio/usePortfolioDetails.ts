@@ -3,7 +3,10 @@ import { useRoute } from 'vue-router';
 import { useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import { usePortfoliosStore } from '../../stores/portfolios';
-import { downloadCsv } from '../../utils/downloadCsv';
+import { downloadReport } from '../../reports/build';
+import { buildPortfolioReport } from '../../reports/portfolioReport';
+import type { ReportFormat } from '../../reports/types';
+import { useExport } from '../shared/useExport';
 import { getApiErrorMessage } from '../../utils/apiError';
 import type {
   CryptoFormModel,
@@ -39,7 +42,8 @@ export function usePortfolioDetails() {
     network: '',
   });
   const actionError = ref<string | null>(null);
-  const isExporting = ref(false);
+  const { isExporting, runExport } = useExport();
+  const exportingFormat = ref<ReportFormat | null>(null);
   const editingPositionId = ref<string | null>(null);
 
   const loadPortfolioData = async (id: string | string[]) => {
@@ -180,43 +184,36 @@ export function usePortfolioDetails() {
     }
   };
 
-  const handleExport = () => {
-    if (!portfolio.value) return;
-    isExporting.value = true;
-    actionError.value = null;
-    try {
-      downloadCsv(
-        `portfolio-${portfolio.value.code}.csv`,
-        portfolio.value.positions.map((position) => ({
-          ticker: position.ticker,
-          name: position.name,
-          purchaseDate: position.purchaseDate,
-          quantity: position.quantity,
-          averagePurchasePrice: position.avgPurchasePrice,
-          marketValue: position.currentMarketValue,
-          allocationPercent: position.allocationPercent,
-          riskRating: position.riskRating,
-          profitLoss: position.profitLoss,
-        })),
-      );
-    } catch (error: unknown) {
-      actionError.value = getApiErrorMessage(error, 'Failed to export portfolio CSV.');
-    } finally {
-      isExporting.value = false;
-    }
+  /** Portfolio summary plus every position, as a CSV or a formatted PDF. */
+  const handleExport = async (format: ReportFormat) => {
+    const current = portfolio.value;
+    if (!current) return false;
+    exportingFormat.value = format;
+    const done = await runExport(() => downloadReport(buildPortfolioReport(current), format), {
+      failure: `Failed to export the portfolio ${format.toUpperCase()}.`,
+      title: 'Portfolio export',
+    });
+    exportingFormat.value = null;
+    return done;
   };
 
   const handleRunAnalysis = () => {
     void router.push({ name: 'risk-analysis', query: { portfolioId: store.selectedId } });
   };
 
+  const reloadPortfolio = () => {
+    if (route.params.id) void loadPortfolioData(route.params.id);
+  };
+
   return {
     portfolio,
     isLoading,
     errorMessage,
+    reloadPortfolio,
     actionError,
     isSavingPosition,
     isExporting,
+    exportingFormat,
     editingPositionId,
     stockForm,
     cryptoForm,

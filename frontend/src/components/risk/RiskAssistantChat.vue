@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import { computed, nextTick, ref, watch } from 'vue';
 import { useRiskAssistantChat } from '../../composables/risk/useRiskAssistantChat';
 import type { ChatMessage } from '../../types/risk';
-import BaseCard from '../BaseCard.vue';
-import BaseButton from '../BaseButton.vue';
-import BaseInput from '../BaseInput.vue';
+import BaseCard from '../base/BaseCard.vue';
+import BaseInput from '../base/BaseInput.vue';
 import RiskIcons from '../icons/RiskIcons.vue';
+import UiBadge from '../ui/UiBadge.vue';
 
-defineProps<{
+const props = defineProps<{
   messages: ChatMessage[];
 }>();
 
@@ -15,102 +16,116 @@ const emit = defineEmits<{
   (e: 'suggest-click', suggestion: string): void;
 }>();
 
+const suggestions = ['How can I lower my VaR?', 'Model a 20% crash'];
+
 const { inputMessage, handleSend } = useRiskAssistantChat((text) => emit('send', text));
+const canSend = computed(() => inputMessage.value.trim().length > 0);
+
+const messageList = ref<HTMLElement | null>(null);
+
+// Keep the newest message in view; the list itself scrolls, the card does not.
+watch(
+  () => props.messages.length,
+  async () => {
+    await nextTick();
+    const list = messageList.value;
+    if (list) list.scrollTop = list.scrollHeight;
+  },
+);
 </script>
 
 <template>
-  <BaseCard variant="standard" class="risk-assistant-card flex flex-col justify-between h-full">
-    <!-- Header -->
-    <div class="risk-chat-conversation">
-      <div
-        class="risk-module-item-enter risk-chat-header flex items-center justify-between mb-3"
-        style="--risk-item-delay: 0ms"
-      >
-        <div>
-          <h2 class="text-sm font-bold text-white tracking-tight">Risk Assistant Demo</h2>
-          <p class="text-[11px] text-brand-secondary mt-0.5">
-            Sample conversation only; no AI analysis is connected.
-          </p>
-        </div>
-        <div class="flex items-center gap-1.5 text-xs text-brand-secondary">
-          <span class="size-2 rounded-full bg-market-success inline-block"></span>
-          <span class="text-[10px] uppercase font-semibold">Demo</span>
-        </div>
-      </div>
+  <BaseCard
+    as="section"
+    title="Risk assistant"
+    subtitle="Sample conversation. No AI analysis is connected."
+    aria-label="Risk assistant"
+    class="min-h-0 min-w-0"
+  >
+    <template #icon>
+      <RiskIcons name="message" :size="16" aria-hidden="true" />
+    </template>
+    <template #header-actions>
+      <UiBadge tone="accent" dot>Demo</UiBadge>
+    </template>
 
-      <!-- Messages History Container -->
-      <div class="risk-chat-messages space-y-3 my-4 max-h-70 overflow-y-auto pr-1">
+    <div class="flex min-h-0 flex-1 flex-col gap-3">
+      <div
+        ref="messageList"
+        class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain pr-1 [&>:first-child]:mt-auto"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Conversation"
+        tabindex="0"
+      >
         <div
-          v-for="(msg, index) in messages"
-          :key="msg.id"
-          class="risk-module-item-enter flex flex-col"
-          :style="{ '--risk-item-delay': `${100 + Math.min(index, 6) * 55}ms` }"
-          :class="msg.sender === 'user' ? 'items-end' : 'items-start'"
+          v-if="!messages.length"
+          class="m-auto flex max-w-56 flex-col items-center gap-2 py-6 text-center"
         >
-          <div
-            class="max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed"
-            :class="
-              msg.sender === 'user'
-                ? 'bg-brand-action text-white rounded-br-none'
-                : 'bg-brand-sidebar border border-brand-border text-brand-secondary rounded-bl-none'
-            "
-          >
-            <div
-              v-if="msg.sender === 'ai'"
-              class="flex items-center gap-1 text-[10px] font-bold text-brand-accent uppercase mb-1"
-            >
-              <span>AI</span>
-            </div>
-            <p :class="msg.sender === 'ai' ? 'text-white font-medium' : ''">{{ msg.text }}</p>
-          </div>
+          <RiskIcons name="sparkles" :size="16" class="text-brand-muted-2" aria-hidden="true" />
+          <p class="text-sm text-brand-secondary">Ask a question about this portfolio's risk.</p>
         </div>
-      </div>
-    </div>
 
-    <!-- Suggested & Input Area -->
-    <div class="risk-chat-footer pt-3 border-t border-brand-border">
+        <!-- Flat bubbles: the assistant on a raised surface, you in the action colour -->
+        <p
+          v-for="msg in messages"
+          :key="msg.id"
+          class="ui-enter max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed"
+          :class="
+            msg.sender === 'user'
+              ? 'self-end rounded-br-md bg-brand-action text-brand-on-accent'
+              : 'self-start rounded-bl-md bg-brand-surface-raised text-brand-primary'
+          "
+        >
+          <span class="sr-only">{{ msg.sender === 'user' ? 'You: ' : 'Assistant: ' }}</span>
+          {{ msg.text }}
+        </p>
+      </div>
+
+      <!-- One horizontal row; bleeds to the card edges so chips scroll under the padding -->
       <div
-        class="risk-module-item-enter risk-chat-suggestions flex items-center gap-2 mt-3 flex-wrap"
-        style="--risk-item-delay: 300ms"
+        class="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-0.5 md:-mx-5 md:px-5"
+        role="group"
+        aria-label="Suggested questions"
       >
-        <span class="text-[10px] text-brand-secondary uppercase font-semibold mr-1">Suggested</span>
         <button
-          v-for="suggestion in ['How can I lower my VaR?', 'Model a 20% crash']"
+          v-for="suggestion in suggestions"
           :key="suggestion"
-          class="text-[11px] px-2.5 py-1 bg-brand-sidebar border border-brand-border rounded-lg text-brand-secondary hover:text-white hover:border-brand-accent transition-colors"
+          type="button"
+          class="shrink-0 snap-start whitespace-nowrap rounded-full bg-brand-surface-raised px-3 py-1.5 text-xs text-brand-secondary transition-colors hover:bg-brand-surface-hover hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent pointer-coarse:min-h-11 pointer-coarse:text-sm"
           @click="emit('suggest-click', suggestion)"
         >
           {{ suggestion }}
         </button>
       </div>
 
-      <div
-        class="risk-module-item-enter risk-chat-composer flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap"
-        style="--risk-item-delay: 380ms"
-      >
+      <!-- The send button lives inside the field, so it shares its radius, border and focus ring -->
+      <form class="mt-auto" @submit.prevent="handleSend">
         <BaseInput
           v-model="inputMessage"
           type="text"
           placeholder="Ask about risk..."
           aria-label="Ask about portfolio risk"
-          class="min-w-0 flex-1"
-          @keyup.enter="handleSend"
+          auto-complete="off"
         >
           <template #suffix>
-            <BaseButton
-              variant="primary"
-              size="icon"
-              class="risk-chat-send-button ml-2 shrink-0"
+            <button
+              type="submit"
+              :disabled="!canSend"
               aria-label="Send message"
-              @click="handleSend"
+              class="-mr-1.5 grid size-8 shrink-0 place-items-center rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-accent pointer-coarse:size-9"
+              :class="
+                canSend
+                  ? 'bg-brand-action text-brand-on-accent hover:bg-brand-action-hover'
+                  : 'cursor-not-allowed text-brand-muted-2'
+              "
             >
-              <RiskIcons name="send" :size="18" />
-            </BaseButton>
+              <RiskIcons name="send" :size="16" aria-hidden="true" />
+            </button>
           </template>
         </BaseInput>
-      </div>
+      </form>
     </div>
   </BaseCard>
 </template>
-
-<style src="./RiskAssistantChat.css"></style>

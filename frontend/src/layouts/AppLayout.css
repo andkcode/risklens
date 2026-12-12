@@ -1,107 +1,79 @@
-.app-header {
-  height: calc(4rem + env(safe-area-inset-top, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
-  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+/*
+ * App shell chrome: bar heights (incl. safe areas and the 1px border) and the full-width height.
+ * The top bar is shown on every width. Below md the bottom tab bar is shown instead of the rail.
+ */
+.app-shell {
+  --app-topbar-h: calc(3.5rem + 1px + env(safe-area-inset-top, 0px));
+  --app-tabbar-h: calc(4rem + 1px + env(safe-area-inset-bottom, 0px));
 }
 
-.app-header-search {
-  position: absolute;
-  top: 50%;
-  left: calc(50% + (100vw - 100%) / 2);
-  width: min(28rem, calc(100% - 22rem));
-  height: 2.75rem;
-  max-height: 2.75rem;
-  align-self: center;
-  margin: 0;
-  transform: translate(-50%, -50%);
-}
-
-.app-header-search > div {
-  width: 100%;
-  min-width: 0;
-}
-
-.app-header-search .base-input-shell {
-  height: 100%;
-  min-height: 0;
-}
-
-.app-header-search .base-input-control {
-  height: 1.5rem;
-  min-height: 0;
-}
-
-@media (min-width: 768px) and (max-width: 899px) {
-  .app-header-search {
-    position: static;
-    left: auto;
-    flex: 1 1 0%;
-    width: auto;
-    max-width: none;
-    min-width: 0;
-    margin-left: clamp(0.75rem, 2vw, 1.25rem);
-    transform: none;
+@media (width >= 48rem) {
+  .app-shell {
+    --app-topbar-h: calc(3.5rem + 1px);
+    --app-tabbar-h: 0px;
   }
 }
 
-.app-sidebar {
-  top: calc(4rem + env(safe-area-inset-top, 0px));
-  left: env(safe-area-inset-left, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-.app-main-full {
-  top: calc(4rem + env(safe-area-inset-top, 0px));
+/* content-box: 3.5rem row + safe-area padding + 1px border-bottom */
+.app-topbar {
+  box-sizing: content-box;
+  height: 3.5rem;
+  padding-top: env(safe-area-inset-top, 0px);
+  /* Landscape phones: keep the logo and avatar out of the notch */
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-@media (max-width: 424px) {
-  .app-header {
-    height: calc(4rem + env(safe-area-inset-top, 0px) + 0.5rem);
-    padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
-  }
+/* content-box: 4rem row + safe-area padding + 1px border-top */
+.app-tabbar {
+  box-sizing: content-box;
+  height: 4rem;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  /* Landscape phones: keep the tabs out of the notch and the rounded corners */
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
 
-  .app-main:not(.app-main-full) {
-    padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+/*
+ * Landscape phones at md and up: the rail sits against the notch. It grows by the inset
+ * (overrides w-20 / xl:w-60 and the main column's md:pl-20 / xl:pl-60), so nothing hides under it.
+ */
+@media (width >= 48rem) {
+  .app-rail {
+    width: calc(5rem + env(safe-area-inset-left, 0px));
+    padding-left: calc(0.375rem + env(safe-area-inset-left, 0px));
+  }
+  .app-main {
+    padding-left: calc(5rem + env(safe-area-inset-left, 0px));
   }
 }
 
-@media (min-width: 320px) and (max-width: 424px) {
-  .app-main .base-card,
-  .app-main .base-card article,
-  .app-main .base-card .dashboard-item-enter {
-    border-radius: 0;
+@media (width >= 80rem) {
+  .app-rail {
+    width: calc(15rem + env(safe-area-inset-left, 0px));
+  }
+  .app-main {
+    padding-left: calc(15rem + env(safe-area-inset-left, 0px));
   }
 }
 
-@media (min-width: 1440px) {
-  .app-main:not(.app-main-full) > div {
-    width: 100%;
-    max-width: none;
-  }
+.app-main {
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
-@media (min-width: 1024px) and (max-width: 1440px) {
-  .app-main:not(.app-main-full) > div {
-    width: 100%;
-    max-width: none;
-  }
+/* Normal pages: the document scrolls; reserve room so nothing hides behind the tab bar */
+.app-main-flow {
+  padding-bottom: var(--app-tabbar-h);
 }
 
-@media (min-width: 320px) and (max-width: 1280px) {
-  .app-main:has(.dashboard-screen),
-  .app-main:has(.risk-analysis-screen) {
-    height: 100dvh;
-    min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    direction: rtl;
-  }
+/* Full-width master-detail pages (portfolios): the view manages its own panes */
+.app-main-full {
+  height: calc(100dvh - var(--app-topbar-h) - var(--app-tabbar-h));
+  /* clip (not hidden): the area must never become a programmatic scroll container */
+  overflow: clip;
+}
 
-  .app-main:has(.dashboard-screen) > div,
-  .app-main:has(.risk-analysis-screen) > div {
-    direction: ltr;
-  }
+/* Account sheet (< md) bottom padding clears the home indicator */
+.app-sheet {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }

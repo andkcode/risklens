@@ -1,5 +1,0 @@
-.toast-container {
-  right: 16px;
-  bottom: 16px;
-  width: min(384px, calc(100vw - 32px));
-}

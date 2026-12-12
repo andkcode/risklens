@@ -61,6 +61,16 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  // Restore the profile after a page reload, when only the token is persisted
+  async function fetchCurrentUser(): Promise<void> {
+    if (!token.value || user.value) return;
+    try {
+      user.value = await authService.getMe();
+    } catch (error) {
+      console.error('Failed to load current user:', error);
+    }
+  }
+
   function logout(): void {
     token.value = null;
     user.value = null;
@@ -75,5 +85,6 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     register,
     logout,
+    fetchCurrentUser,
   };
 });

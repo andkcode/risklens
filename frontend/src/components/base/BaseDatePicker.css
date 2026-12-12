@@ -1,0 +1,17 @@
+.date-picker-popover {
+  max-width: calc(100vw - var(--app-space-unit) * 8);
+  animation: date-picker-enter var(--app-motion-fast) var(--app-easing-standard) both;
+}
+
+.date-picker-day:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+  .date-picker-day {
+    min-width: 0;
+    min-height: 0;
+  }
+}
+.date-picker-quick { min-height: 16.3rem; grid-auto-rows: 1fr; }

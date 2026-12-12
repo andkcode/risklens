@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
+import { riskLevelFromScore } from '../components/kpi/kpiTone';
+import { readSettings } from '../composables/settings/useSettings';
 import { portfolioService } from '../services/portfoliosService';
 import { riskService } from '../services/riskService';
 import type {
@@ -7,7 +9,6 @@ import type {
   RiskAssessment,
   RiskHeaderData,
   RiskInsightsData,
-  RiskLevel,
   RiskMetricsData,
   RiskMethod,
   RiskTimelineItem,
@@ -21,19 +22,13 @@ const emptyMetrics: RiskMetricsData = {
   scoreChange: 0,
   varAmount: '$0',
   varPercentage: '0%',
-  stressCrashPercent: '-20%',
+  stressCrashPercent: '—',
   stressAmount: '$0',
   stressDrawdown: '0%',
   stressRecoveryMonths: '—',
   heatmapAssetsCount: 0,
   heatmapStats: [],
 };
-
-function getRiskLevel(score: number): RiskLevel {
-  if (score < 30) return 'Low';
-  if (score < 70) return 'Medium';
-  return 'High';
-}
 
 function parseAmount(value: string): number {
   const amount = Number(value.replace(/[^\d.-]/g, ''));
@@ -43,7 +38,8 @@ function parseAmount(value: string): number {
 export const useRiskStore = defineStore('risk', () => {
   const portfolios = ref<PortfolioSummary[]>([]);
   const selectedPortfolioId = ref('');
-  const riskMethod = ref<RiskMethod>('HISTORICAL_VAR');
+  // Preselected method comes from Settings → Preferences
+  const riskMethod = ref<RiskMethod>(readSettings().defaultMethod);
   const assessments = ref<RiskAssessment[]>([]);
   const currentAssessment = ref<RiskAssessment | null>(null);
   const currentPage = ref(0);
@@ -60,7 +56,6 @@ export const useRiskStore = defineStore('risk', () => {
   const isLoading = ref(false);
   const isLoadingHistory = ref(false);
   const isCalculating = ref(false);
-  const isExporting = ref(false);
   const error = ref<string | null>(null);
   const actionError = ref<string | null>(null);
 
@@ -81,7 +76,7 @@ export const useRiskStore = defineStore('risk', () => {
     metrics.value = {
       ...currentMetrics,
       overallScore: score,
-      overallLevel: getRiskLevel(score),
+      overallLevel: riskLevelFromScore(score),
       varAmount: `-${formattedVar}`,
       varPercentage: totalValue > 0 ? `-${((varAmount / totalValue) * 100).toFixed(1)}%` : '—',
     };
@@ -210,24 +205,14 @@ export const useRiskStore = defineStore('risk', () => {
     }
   }
 
-  async function exportAssessment(format: 'pdf' | 'csv'): Promise<Blob | null> {
+  /** Throws when there is nothing to export or the download fails; the caller reports it. */
+  async function exportAssessment(
+    format: 'pdf' | 'csv',
+  ): Promise<{ blob: Blob; filename: string }> {
     if (!currentAssessment.value) {
-      actionError.value = 'Run a risk calculation before exporting a report.';
-      return null;
+      throw new Error('Run a risk calculation before exporting a report.');
     }
-    isExporting.value = true;
-    actionError.value = null;
-    try {
-      return await riskService.exportAssessment(currentAssessment.value.id, format);
-    } catch (err: unknown) {
-      actionError.value = getApiErrorMessage(
-        err,
-        `Failed to export ${format.toUpperCase()} report.`,
-      );
-      return null;
-    } finally {
-      isExporting.value = false;
-    }
+    return riskService.exportAssessment(currentAssessment.value.id, format);
   }
 
   return {
@@ -247,7 +232,6 @@ export const useRiskStore = defineStore('risk', () => {
     isLoading,
     isLoadingHistory,
     isCalculating,
-    isExporting,
     error,
     actionError,
     fetchRiskData,

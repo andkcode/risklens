@@ -38,6 +38,16 @@ export interface RiskMetricsData {
   stressAmount: string;
   stressDrawdown: string;
   stressRecoveryMonths: string;
+  /** VaR confidence level in percent, e.g. 95 */
+  varConfidence?: number;
+  /** VaR horizon in days, e.g. 1 */
+  varHorizonDays?: number;
+  /** How VaR was estimated, e.g. "Historical simulation · 500 observations" */
+  varMethodology?: string;
+  /** Stress scenario description, e.g. "Market crash scenario · 2008 / 2020" */
+  stressScenario?: string;
+  /** Severity note under the stress test, e.g. "Severe · historical stress periods" */
+  stressSeverity?: string;
   heatmapAssetsCount: number;
   heatmapStats: HeatmapStat[];
 }

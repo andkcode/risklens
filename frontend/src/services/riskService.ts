@@ -1,4 +1,6 @@
 import { axiosInstance } from '../api/client';
+import { readBlobErrorMessage } from '../utils/apiError';
+import { filenameFromDisposition } from '../utils/downloadCsv';
 import type {
   RiskHeaderData,
   RiskMetricsData,
@@ -51,11 +53,27 @@ export const riskService = {
     return data;
   },
 
-  async exportAssessment(assessmentId: string, format: 'pdf' | 'csv'): Promise<Blob> {
-    const { data } = await axiosInstance.get<Blob>(
-      `/api/risks/assessments/${assessmentId}/export`,
-      { params: { format }, responseType: 'blob' },
-    );
-    return data;
+  /** Downloads the report file; errors carry the server's message, not a blob. */
+  async exportAssessment(
+    assessmentId: string,
+    format: 'pdf' | 'csv',
+  ): Promise<{ blob: Blob; filename: string }> {
+    const fallbackName = `risk-assessment-${assessmentId}.${format}`;
+    const failure = `Failed to export ${format.toUpperCase()} report.`;
+    try {
+      const response = await axiosInstance.get<Blob>(
+        `/api/risks/assessments/${assessmentId}/export`,
+        { params: { format }, responseType: 'blob' },
+      );
+      const blob = response.data;
+      // A JSON or HTML body with status 200 is an error page, not a report
+      if (/json|html/i.test(blob.type)) throw new Error(failure);
+      return {
+        blob,
+        filename: filenameFromDisposition(response.headers['content-disposition'], fallbackName),
+      };
+    } catch (error: unknown) {
+      throw new Error(await readBlobErrorMessage(error, failure));
+    }
   },
 };

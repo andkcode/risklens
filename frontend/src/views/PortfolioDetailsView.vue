@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 import { usePortfolioDetails } from '../composables/portfolio/usePortfolioDetails';
-import PortfolioHeader from '../components/portfolio/PortfolioHeader.vue';
-import PortfolioMetrics from '../components/portfolio/PortfolioMetrics.vue';
-import PortfolioPositionsTable from '../components/portfolio/PortfolioPositionsTable.vue';
-import PortfolioAddForms from '../components/portfolio/PortfolioAddForms.vue';
-import PortfolioCharts from '../components/portfolio/PortfolioCharts.vue';
-import PositionDeleteDialog from '../components/portfolio/PositionDeleteDialog.vue';
+import PortfolioHeader from '../components/portfolio/details/PortfolioHeader.vue';
+import PortfolioMetrics from '../components/portfolio/details/PortfolioMetrics.vue';
+import PortfolioPositionsTable from '../components/portfolio/details/PortfolioPositionsTable.vue';
+import PortfolioAddForms from '../components/portfolio/details/PortfolioAddForms.vue';
+import PortfolioCharts from '../components/portfolio/details/PortfolioCharts.vue';
+import PositionDeleteDialog from '../components/portfolio/details/PositionDeleteDialog.vue';
+import ErrorState from '../components/feedback/ErrorState.vue';
+import SkeletonBlock from '../components/feedback/SkeletonBlock.vue';
 import type { PortfolioPosition } from '../types/portfolios';
 
 const {
@@ -16,9 +18,11 @@ const {
   actionError,
   isSavingPosition,
   isExporting,
+  exportingFormat,
   editingPositionId,
   stockForm,
   cryptoForm,
+  reloadPortfolio,
   handleAddStock,
   handleAddCrypto,
   handleEditPosition,
@@ -37,8 +41,10 @@ const editingAssetType = computed(() => {
 const addFormsSection = ref<HTMLElement | null>(null);
 const positionToDelete = ref<PortfolioPosition | null>(null);
 
-async function editPosition(position: NonNullable<typeof portfolio.value>['positions'][number]) {
+async function editPosition(position: PortfolioPosition) {
   handleEditPosition(position);
+  // Below lg the form opens as a sheet by itself; scrolling is only for the inline section
+  if (window.matchMedia('(width < 64rem)').matches) return;
   await nextTick();
   addFormsSection.value?.scrollIntoView({
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -55,68 +61,58 @@ async function confirmDeletePosition() {
 
 <template>
   <div
-    class="portfolio-details-screen mx-auto h-full min-h-0 w-full max-w-[1600px] overflow-x-hidden overflow-y-auto px-3 pb-4 pt-4 text-brand-primary sm:px-4 sm:pb-6 sm:pt-5 lg:px-5 xl:px-6"
+    class="mx-auto flex w-full min-w-0 max-w-[1680px] flex-col gap-4 p-4 max-lg:pb-24 md:gap-6 md:p-5 xl:p-6"
   >
     <!-- Loading State -->
-    <div
-      v-if="isLoading"
-      class="flex min-h-[calc(100dvh-5rem)] items-start justify-center pt-6"
-      role="status"
-      aria-label="Loading portfolio"
-    >
-      <div
-        class="size-8 rounded-full border-2 border-brand-accent border-t-transparent animate-spin"
-      ></div>
+    <div v-if="isLoading" class="flex flex-col gap-4 md:gap-6" role="status" aria-live="polite">
+      <span class="sr-only">Loading portfolio…</span>
+      <SkeletonBlock height="3.5rem" width="60%" />
+      <div class="grid grid-cols-2 gap-4 md:gap-6 xl:grid-cols-4">
+        <SkeletonBlock v-for="card in 4" :key="card" height="7.5rem" rounded="rounded-xl" />
+      </div>
+      <div class="grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-2">
+        <SkeletonBlock v-for="card in 2" :key="card" height="18rem" rounded="rounded-xl" />
+      </div>
     </div>
 
     <!-- Error State -->
-    <div
-      v-else-if="errorMessage"
-      class="rounded-lg border border-market-danger/20 bg-market-danger/10 p-3 text-xs text-market-danger sm:p-4"
-      role="alert"
-    >
-      {{ errorMessage }}
-    </div>
+    <ErrorState v-else-if="errorMessage" :message="errorMessage" @retry="reloadPortfolio" />
 
-    <!-- Content Components -->
+    <!-- Content -->
     <template v-else-if="portfolio">
-      <div
-        v-if="actionError"
-        class="rounded-lg border border-market-danger/20 bg-market-danger/10 p-3 text-xs text-market-danger"
-        role="alert"
-      >
-        {{ actionError }}
-      </div>
+      <ErrorState v-if="actionError" :message="actionError" :retryable="false" />
+
+      <!-- Below lg the positions come right after the KPIs and the charts follow (order-1/2). -->
+      <!-- One entrance per top-level section, staggered by 60ms (max 180ms) -->
       <PortfolioHeader
         :portfolio="portfolio"
         :is-exporting="isExporting"
-        class="dashboard-content-enter"
-        style="--dashboard-enter-delay: 0ms"
+        :exporting-format="exportingFormat"
+        class="ui-enter"
+        style="--enter-delay: 0ms"
         @export="handleExport"
         @run-analysis="handleRunAnalysis"
       />
-      <PortfolioMetrics :portfolio="portfolio" />
+      <PortfolioMetrics :portfolio="portfolio" class="ui-enter" style="--enter-delay: 60ms" />
       <PortfolioCharts
         :positions="portfolio.positions"
-        class="dashboard-content-enter"
-        style="--dashboard-enter-delay: 520ms"
+        class="ui-enter max-lg:order-1"
+        style="--enter-delay: 120ms"
       />
       <PortfolioPositionsTable
         :portfolio="portfolio"
         :is-saving="isSavingPosition"
-        class="dashboard-content-enter"
-        style="--dashboard-enter-delay: 720ms"
+        class="ui-enter"
+        style="--enter-delay: 180ms"
         @edit="editPosition"
         @delete="positionToDelete = $event"
       />
-      <div ref="addFormsSection" class="min-w-0 scroll-mt-6">
+      <div ref="addFormsSection" class="min-w-0 scroll-mt-4 max-lg:order-2">
         <PortfolioAddForms
           :stock-form="stockForm"
           :crypto-form="cryptoForm"
           :editing-asset-type="editingAssetType"
           :is-saving="isSavingPosition"
-          class="dashboard-content-enter"
-          style="--dashboard-enter-delay: 720ms"
           @add-stock="handleAddStock"
           @add-crypto="handleAddCrypto"
           @cancel-edit="cancelEditPosition"
@@ -132,5 +128,3 @@ async function confirmDeletePosition() {
     </template>
   </div>
 </template>
-
-<style src="./PortfolioDetailsView.css"></style>
